@@ -730,3 +730,15 @@
 - **影响范围**：`src/styles/*.css`、`src/components/{SettingsPanel,SettingsForm,CategoryFilter,UrlSection,InputPanel,OutputPreview,OutputPanel}.tsx`、`src/hooks/{useUrlManager,useHomeController}.ts`、`src/utils/urlValidation.ts`、`src/locales/*.json`、测试与版本/文档产物。
 - **验收标准**：桌面 1440×900 与移动 390×844 实测首屏与触控改善；浅/深主题核心对比度仍 ≥4.5:1；`npm run verify:local -- --full` 与 `check:a11y` 全通过；版本与文档同步一致。
 - **完成摘要**：移动端 Hero 压缩留白（308px 高）并改三步横排紧凑卡片（44px），≤767px 控件 44px 触控目标（关闭按钮 44×44），桌面收紧顶栏/Hero/面板间距并将编辑器收敛为 300px 使「生成规则」主操作在 1440×900 首屏可见（y≈858–898，修正 layout.css lg 覆盖级联顺序）；设置弹窗独立滚动区且语言/外观分组上移首屏（深浅主题对比度实测 5.09–17.71:1）；分类筛选口径说明与 0 计数弱化；URL 校验拆为纯函数并常驻表单错误（含 role=alert / aria-invalid / aria-errormessage 关联）；预览横向滚动提示、键盘焦点环与打印静态副本；`--fs-*` 字号阶梯令牌落位；样式拆分 `hero-quickstart.css` / `preview.css`（13 模块）；locale 三键 16 语补齐（218 键）；全量测试 83 套件 / 521 用例。
+
+## 二十五、UI-AUDIT-02 P3 剩余项清理、UI 回归断言固化与统计口径校准归档（v3.23.36，2026-12-26）
+
+> 自本轮工作记录归档；完成后 `docs/tasks.md` 未完成任务为 **0 项**。当前指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **目标**：清理 UI 审计 P3 剩余项（纯图标按钮提示、加载骨架屏、外部脚本失败降级、CSS 预取警告），把布局/触控/口径约定固化为可执行回归断言，并校准输出读数带「个域名」与输入区黑/白名单及规则文件头「唯一域名」的口径差异。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **实际完成时间**：2026-12-26
+- **影响范围**：`src/components/{google-analytics,OutputPanel.parts,OutputPanel,InputPanel,SettingsPanel,RuleTesterModal,ScriptGeneratorModal,UrlSection,Footer}.tsx`、`src/components/OutputPanel.types.ts`、`src/app/{Home,layout}.tsx`、`src/styles/{skeleton,stats,output,editor}.css`、`src/locales/*.json`、`e2e/ui-regression.spec.ts`、单元测试、版本与文档。
+- **验收标准**：`npm run verify:local -- --full`、`check:locales`、`check:doc-facts`、`check:task-drift`、`check:openapi`、`sync-facts --check` 全通过；Playwright 17/17（axe 4 + 视觉契约 6 + UI 回归 7）；全量单测 85 套件 / 525 用例；覆盖率四层门槛保持达标。
+- **完成摘要**：纯图标按钮补齐描述性 `title`；新增 `skeleton.css` 与统计条/输出读数带/预览区加载骨架（`aria-busy`、固定最小高度、`prefers-reduced-motion` 降级）；GA4 `/gtag/js` 失败 `onError` 静默降级（`AnalyticsScripts` 卸载脚本并跳过初始化）；页脚 `/about/` Link 加 `prefetch={false}` 消除预取重复预加载全局 CSS 的 unused-preload 警告；`psDomains` 改「域名合计」并附「黑名单 + 白名单 + 改道」拆分 `title` / 读屏说明（16 语同步，键数仍 218）；移动端工具栏图标按钮宽高 44px、桌面编辑器 280px；新增 `e2e/ui-regression.spec.ts`、`OutputPanel.parts.test.ts`、`google-analytics.test.ts`，全量测试 **85 套件 / 525 用例**、覆盖率 94.39 / 88.15 / 95.63 / 96.44，Playwright 17/17 通过。

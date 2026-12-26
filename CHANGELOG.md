@@ -5,7 +5,25 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.35 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.36 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.36] - 2026-12-26
+
+### Added
+- 加载骨架屏：统计条（`#stats-bar` 每项 `.stat-skeleton` 骨架条，`#stats-loading` 仅读屏）、输出读数带（`#preview-stats` 4 格骨架 + `aria-busy`）与预览区（`#output-preview-skeleton`）加载占位；新增 `src/styles/skeleton.css`（流动微光 + `prefers-reduced-motion` 降级），统计条 `min-height`、读数带 `min-height` 与编辑器固定高度避免首屏布局跳动
+- 新增 `e2e/ui-regression.spec.ts`（随 `npm run check:a11y` 执行）：桌面 1440×900 首屏「生成规则」可见、设置弹窗语言/外观免滚动可见、统计口径一致、移动端 390×844 Hero 紧凑与 3 列统计网格/无横向溢出、可见按钮链接选择控件 ≥44×44、设置关闭按钮 44×44、加载骨架占位与数据返回后移除
+
+### Changed
+- 统计口径校准：输出读数带 `psDomains` 由「个域名」改为「域名合计」，域名总数附 `title` 与读屏拆分「黑名单 + 白名单 + 改道」，避免与规则文件头「唯一域名」（仅黑名单）误读；16 语词条同步（键数仍 218）
+- 纯图标按钮补齐描述性 `title`：设置弹窗 / 规则测试 / 路由器脚本关闭按钮与 URL 移除按钮
+- GA4 外部脚本 `onError` 静默降级（卸载注入脚本并跳过初始化）；页脚 `/about/` Link 关闭预取，避免预取时重复预加载全局 CSS 触发浏览器 unused-preload 警告
+- 移动端输出工具栏图标按钮宽高统一 44px；桌面编辑器高度 300px → 280px，为 1440×900 首屏主操作留出余量
+
+### Tests
+- 新增 `OutputPanel.parts.test.ts`（3 用例）与 `google-analytics.test.ts`（1 用例），扩充 `InputPanel.loading.test.ts` 骨架与 sr-only 断言；全量测试 **85 套件 / 525 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` §4.4（加载态骨架 / 纯图标按钮 / 统计口径 / 编辑器高度 / e2e 清单）与样式目录（14 模块）；`docs/tasks.md` 第六十七轮与指标；本轮归档至 `docs/tasks-done.md` §二十五
 
 ## [3.23.35] - 2026-12-26
 

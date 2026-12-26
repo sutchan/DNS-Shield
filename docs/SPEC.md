@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-26（与 package.json v3.23.35 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-26（与 package.json v3.23.36 对齐） · 文档集版本：v3.23.17
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.35 |
+| 当前版本 | v3.23.36 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -209,10 +209,11 @@ dns-shield/
 │   │   ├── hi.json, id.json, it.json, nl.json
 │   │   ├── pl.json, ru.json, sv.json, th.json
 │   │   ├── tr.json, vi.json, zh-cn.json, zh-tw.json
-│   ├── styles/                     # 设计系统样式模块（13 个，按职责拆分）
+│   ├── styles/                     # 设计系统样式模块（14 个，按职责拆分）
 │   │   ├── tokens.css              # design tokens（:root 浅色 / .dark 深色，未分层，含 --fs-* 字号阶梯）
 │   │   ├── layout.css              # 布局骨架与面板容器
 │   │   ├── stats.css               # 统计胶囊与 Worker 进度条
+│   │   ├── skeleton.css            # 加载骨架屏（统计条 / 读数带 / 预览区，v3.23.36）
 │   │   ├── input.css               # URL 导入区 / 预设标签 / 分类筛选
 │   │   ├── editor.css              # 输入编辑器 / 预览空态与操作按钮
 │   │   ├── preview.css             # 规则预览滚动提示 / 焦点环 / 打印静态副本（v3.23.35）
@@ -259,7 +260,7 @@ dns-shield/
 │       ├── lineSlice.ts           # 行偏移表与按需行切片（虚拟预览，v3.23.26）
 │       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
 │       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
-├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约，npm run check:a11y）
+├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径回归，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
 ├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
 ├── .gitattributes                  # Git 行尾与属性配置
@@ -348,7 +349,7 @@ dns-shield/
 | 格式转换 | 粘贴任意格式清单，自动解析为统一域名条目结构后再输出为目标格式，实现不同格式互转 |
 | 自动保存 | 每 30 秒与页面隐藏（pagehide / visibilitychange hidden）时自动保存到 IndexedDB（降级 localStorage）；**仅保存用户真实编辑过的内容**，预设/URL 导入的清单不写草稿（v3.23.32），避免刷新后被当成草稿恢复；预设/URL 导入同时清除已有草稿（v3.23.34） |
 | 自动恢复 | 页面加载时恢复未保存内容；**草稿优先契约**：本地草稿始终优先于内置/远端预设清单——草稿无条件恢复，数据源加载完成后若检测到草稿已恢复（或用户编辑/预设导入已接管）即放弃该内容（两种网络/存储时序下用户编辑都不得被内置清单覆盖，见 T-P1-11）；草稿仅含用户真实编辑，预设/URL 清单不会落入草稿（v3.23.32）；旧版无编辑标记草稿读取时不再恢复并自动清理（v3.23.34） |
-| 隐私统计 | 可选接入 Google Analytics 4（衡量 ID 仅从环境变量 `NEXT_PUBLIC_GA_MEASUREMENT_ID` 注入，源码不硬编码；须形如 `G-XXXXXXXXXX`，留空或格式非法则不注入统计脚本并输出开发期诊断日志；CSP 已放通 gtag 域名） |
+| 隐私统计 | 可选接入 Google Analytics 4（衡量 ID 仅从环境变量 `NEXT_PUBLIC_GA_MEASUREMENT_ID` 注入，源码不硬编码；须形如 `G-XXXXXXXXXX`，留空或格式非法则不注入统计脚本并输出开发期诊断日志；CSP 已放通 gtag 域名；外部脚本加载失败（如 503）经 `onError` 静默降级，卸载注入脚本并跳过初始化，v3.23.36） |
 
 ### 4.2 输出功能
 
@@ -371,7 +372,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.35 |
+| 版本号 | 3.23.36 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -393,13 +394,15 @@ dns-shield/
 | 首屏本地化与主题 | `layout.tsx` 在 body 起始处用内联脚本按 localStorage 设置 `<html lang>` / `dir` / `.dark`；`useLanguage` 同步 `lang`+`dir`，`useTheme` 初始化只读偏好、**仅用户显式切换时写盘**，保留「跟随系统」语义，禁止把默认值写回 localStorage（v3.19.0） |
 | 可读性 | 辅助文本 ≥12px、正文 14px；`--muted-foreground` 与背景对比度 ≥4.5:1，禁止在灰字上叠加 `/70` 等透明度；分组标签不用全大写；`aria-live` 只在容器上声明一次，禁止逐项播报（v3.19.0） |
 | CTA 唯一性 | 主「生成规则」按钮固定为输入区 `#parse-btn`；输出区同类按钮只能是次级变体并明确写「刷新预览」，不得出现两个同名主按钮（v3.19.0） |
-| 统计口径 | 输入区 `#stats-bar` 只展示**输入解析结果**，输出区 `#preview-stats` 只展示**产物统计**；不得重复呈现黑名单/白名单/改道，行数标签须写清口径（输入行 vs 规则行）；`merge-info` 已移除（v3.19.0） |
+| 统计口径 | 输入区 `#stats-bar` 只展示**输入解析结果**，输出区 `#preview-stats` 只展示**产物统计**；不得重复呈现黑名单/白名单/改道，行数标签须写清口径（输入行 vs 规则行）；输出读数带域名数标签为「域名合计」（`psDomains`），数值 = 黑名单 + 白名单 + 改道，并在 `#preview-stat-domains` 的 `title` 与 `.sr-only` 给出拆分说明，避免与规则文件头「唯一域名」（仅黑名单）混淆（v3.23.36）；`merge-info` 已移除（v3.19.0） |
 | 引导与折叠 | Hero 快速入门三步必须是可聚焦锚点（分别定位 `#source-editor` / `#output-format-select-btn` / `#download-btn`）；FAQ 用 `details/summary` 折叠且答案保留在 SSR HTML；折叠控件用 Lucide 图标而非字符（v3.19.0） |
 | 主题入口 | 仅在设置弹窗「外观」分组内提供明暗二态分段控件（`#theme-seg-light` / `#theme-seg-dark`，主题偏好初始化只读，用户显式切换才写盘）；`v3.22.1` 起顶栏已移除 `#theme-toggle-btn` 与语言下拉，只保留「分享 / 设置」入口；`v3.23.35` 起语言与外观分组上移至弹窗首屏可见区（见 CHANGELOG v3.22.1 / v3.23.35） |
-| 触控与响应式 | 移动端（≤767px）交互控件最小触控目标 44px（`min-height: 2.75rem`：Hero CTA、快速入门步骤、预设/分类芯片、URL 操作与移除按钮、编辑器操作按钮、格式下拉、页脚链接、设置弹窗关闭/语言/主题/选项）；Hero 移动端压缩留白且三步改横排紧凑卡片（标题 sr-only 保留语义）；桌面（≥1024px）收紧顶栏/Hero/面板/预设与筛选区间距并将编辑器高度收敛为 300px，使「生成规则」主操作在 1440×900 首屏可见；统计条窄屏 3 列栅格（v3.23.35） |
+| 触控与响应式 | 移动端（≤767px）交互控件最小触控目标 44px（`min-height: 2.75rem`：Hero CTA、快速入门步骤、预设/分类芯片、URL 操作与移除按钮、编辑器操作按钮、格式下拉、页脚链接、设置弹窗关闭/语言/主题/选项）；Hero 移动端压缩留白且三步改横排紧凑卡片（标题 sr-only 保留语义）；桌面（≥1024px）收紧顶栏/Hero/面板/预设与筛选区间距并将编辑器高度收敛为 280px，使「生成规则」主操作在 1440×900 首屏可见；统计条窄屏 3 列栅格（v3.23.35 / v3.23.36） |
 | 表单错误与校验反馈 | URL 校验区分 `urlEnter` / `invalidUrl` / `urlHostNotAllowed`（`src/utils/urlValidation.ts` 纯函数），输入框下方 `#url-error` 常驻错误并关联 `aria-invalid` / `aria-errormessage` / `aria-describedby`，输入变更即清除；帮助文案 `#url-help` 常驻可见（v3.23.35） |
 | 预览提示与打印 | 规则预览横向溢出时右下角显示 `preview-scroll-hint` 提示；预览容器可聚焦（`tabIndex=0` + 内描边焦点环）；打印时隐藏虚拟列表与提示，改由 `print-only-preview` 静态副本完整展开（≤20 万字符，v3.23.35） |
 | 字号阶梯 | `tokens.css` 定义 `--fs-caption` / `--fs-secondary` / `--fs-body` / `--fs-lead` / `--fs-h2` / `--fs-h1`，统计值 / 标签 / 预设芯片 / 分类说明 / 面板标题 / Hero 标题统一引用，减少 12–13px 混用（v3.23.35） |
+| 纯图标按钮 | 纯图标按钮（顶栏「分享/设置」、输出工具栏「规则测试/路由器脚本」、弹窗关闭、URL 移除等）必须同时提供 `aria-label` 与描述性 `title` 提示（v3.23.36） |
+| 加载态骨架 | 首屏加载期间 `#stats-bar` 数值以骨架条占位（`aria-busy`，`.sr-only` 保留 `—` 与 `#stats-loading`），`#preview-stats` 同步骨架并固定最小高度，`#output-preview-area` 显示 `#output-preview-skeleton`；统计条 `min-height: 1.5rem`、编辑器固定高度（桌面 280px / 移动 360px）避免跳动，加载完成后移除（v3.23.36） |
 | 空状态 | 统一使用 `src/components/ui/EmptyState.tsx`，带语义化 `id` 与 `role="status"`，禁止各处内联空态（v3.19.0） |
 | 视觉层级与栅格 | 设计方向为「信号控制台」：Hero 为深墨色仪表顶罩（蓝图网格 + 浅蓝强调 + 浅色实底主 CTA，快速入门为细线列表与等宽序号）；工作台为浅色纸质底 + 1px 细线分层，输出面板以 3px 钴蓝顶线标识产物角色；唯一强调色为品牌钴蓝，等宽字体仅用于代码/数据/版本号；圆角收紧至 4–12px（`--radius-*` 映射到 Tailwind），编辑器使用凹陷代码纸表面 `--code-bg`；工作台双栏等宽（`md` 起 1:1，两列 `minmax(0,1fr)` 防内容撑破），窄屏单列；中文标题统一 sans 700 + 负字距，Hero 标题按标点断行（`word-break: keep-all`）；暗色主按钮用深墨文字保证 ≥4.5:1；窄屏输出工具栏的格式下拉与图标按钮保持同排（v3.23.25）；v3.23.35 收紧面板内边距与 Hero 间距并将 Hero/预览/字号令牌纳入移动端优化 |
 
