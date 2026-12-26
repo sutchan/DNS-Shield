@@ -9,8 +9,9 @@
 # 特点：
 #   - 可选门禁，不阻断 PR / push；只做线上与 main 的漂移告警
 #   - 无需安装依赖：check-online-consistency.mjs 仅用 Node 内置 fetch 与仓库文件
-#   - 检查：首页页脚版本、/domains.txt 内容一致、/category-index.txt 覆盖线上
-#     黑名单、/adguard.txt 条目计数与线上黑白名单自洽
+#   - 检查：首页页脚 #version-display 文本格式与 <meta name="version"> 一致、#footer-content
+#     同排结构（#footer-top + #footer-meta）、/domains.txt 内容一致、/category-index.txt
+#     覆盖线上黑名单、/adguard.txt 条目计数与线上黑白名单自洽（v3.23.39 起覆盖页脚版本）
 # ---------------------------------------------------------------------------
 name: Online Consistency Check
 

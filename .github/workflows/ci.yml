@@ -90,6 +90,10 @@ jobs:
       - name: Verify prototype semantic ids
         run: node scripts/checks/check-prototype-ids.mjs
 
+      # 测试类文件不得被 .gitignore 隐藏或漏提交（v3.23.39 起）
+      - name: Verify test files are tracked
+        run: node scripts/checks/check-tests-tracked.mjs
+
   # ----------------------------------------------------------- typecheck
   typecheck:
     name: TypeScript

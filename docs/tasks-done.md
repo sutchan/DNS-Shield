@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-25T09:40:00+08:00**。第四十八轮 任务文档补齐（v3.23.17）：`docs/tasks-done.md` 补录第四十至四十七轮（v3.23.6～v3.23.16）归档（下方 §二十三），同步头部时间戳与最后审查行，并将活跃文档头部版本元数据统一校准至 v3.23.17；`tasks.md` 未完成任务仍为 **0 项**。上一轮（2026-12-25T00:30:00+08:00）第四十七轮 状态口径并入唯一源（v3.23.16）：应用户「创建 `docs/STATE.md`」诉求，为守住单一状态源纪律不新建独立文件，改为在 `docs/tasks.md` 头部新增「当前状态速览（替代 `docs/STATE.md`）」记录上轮停在哪 / 下一步 / 已知坑；`tasks.md` 未完成任务仍为 0 项。上一轮（2026-12-23T23:45:00+08:00）第三十八轮 代码冗余清理（2026-12-23）：删除未使用导入/死导出、收敛 3 个私有导出、合并 4 处重复实现（写事务、退出挂载、外链图标、测试基础设置），随实现直接闭环，归档至下方 §十九；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.2。上一轮（2026-12-23T20:05:00+08:00）第三十七轮 `useRules` 派生化（2026-12-23）：本轮交付（规则文本 `useMemo` 化、删除最后一处 `set-state-in-effect` 豁免、点击不再重复生成）随实现直接闭环，归档至下方 §十八；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.1。上一轮（2026-12-23T19:25:00+08:00）第三十六轮 框架大版本升级与白名单口径统一（2026-12-23）：本轮交付（Next 16.5.3 + React 19.3.1 + vite 8 + vitest 5 + ESLint 9 flat config 升级、白名单子域继承豁免统一、覆盖率口径调整、3 个新测试套件与 `idb` TDZ 真实缺陷修复、`rulesGenerator.test.ts` 拆分）随实现直接闭环，归档至下方 §十七；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.0。上一轮（2026-12-23T19:45:00+08:00）第三十五轮 代码审查与缺陷修复（2026-12-23）：本轮交付（4 个缺陷修复 + id 门禁扩展 + postcss 安全升级 + 28 文件格式规范化）随实现直接闭环，归档至下方 §十六；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.14。上一轮（2026-12-23T16:15:00+08:00）第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+> **本次同步时间戳：2026-12-26T23:55:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -900,3 +900,50 @@
 > - ~~`vercel.json` 双源 CSP 差异~~：**已解决**——`vercel.json` 文件已删除，安全响应头现为 `next.config.js` 单一来源（见 §11 与 T-DOC-01）；是否启用 `require-trusted-types-for` 转为安全增强评估项（T-SEC-01，评估已闭环）。
 > - `NEXT_PUBLIC_APP_VERSION` 环境变量：已在 v3.18.1 从代码/文档移除（DEPLOYMENT.md 改为 `APP_VERSION` 单一来源），不属遗留项。
 > - 第十九轮审计新增 11 项待办已全部闭环并归档，见 [tasks-done.md](./tasks-done.md)。
+
+### 头部历史日志（第四十八轮及更早，2026-12-25 及之前同步记录，冻结原文）
+
+> 原 `docs/tasks-done.md` 第 6 行移除的混合日志，按原文保留：
+>
+> 第四十八轮 任务文档补齐（v3.23.17）：`docs/tasks-done.md` 补录第四十至四十七轮（v3.23.6～v3.23.16）归档（下方 §二十三），同步头部时间戳与最后审查行，并将活跃文档头部版本元数据统一校准至 v3.23.17；`tasks.md` 未完成任务仍为 **0 项**。上一轮（2026-12-25T00:30:00+08:00）第四十七轮 状态口径并入唯一源（v3.23.16）：应用户「创建 `docs/STATE.md`」诉求，为守住单一状态源纪律不新建独立文件，改为在 `docs/tasks.md` 头部新增「当前状态速览（替代 `docs/STATE.md`）」记录上轮停在哪 / 下一步 / 已知坑；`tasks.md` 未完成任务仍为 0 项。上一轮（2026-12-23T23:45:00+08:00）第三十八轮 代码冗余清理（2026-12-23）：删除未使用导入/死导出、收敛 3 个私有导出、合并 4 处重复实现（写事务、退出挂载、外链图标、测试基础设置），随实现直接闭环，归档至下方 §十九；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.2。上一轮（2026-12-23T20:05:00+08:00）第三十七轮 `useRules` 派生化（2026-12-23）：本轮交付（规则文本 `useMemo` 化、删除最后一处 `set-state-in-effect` 豁免、点击不再重复生成）随实现直接闭环，归档至下方 §十八；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.1。上一轮（2026-12-23T19:25:00+08:00）第三十六轮 框架大版本升级与白名单口径统一（2026-12-23）：本轮交付（Next 16.5.3 + React 19.3.1 + vite 8 + vitest 5 + ESLint 9 flat config 升级、白名单子域继承豁免统一、覆盖率口径调整、3 个新测试套件与 `idb` TDZ 真实缺陷修复、`rulesGenerator.test.ts` 拆分）随实现直接闭环，归档至下方 §十七；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.23.0。上一轮（2026-12-23T19:45:00+08:00）第三十五轮 代码审查与缺陷修复（2026-12-23）：本轮交付（4 个缺陷修复 + id 门禁扩展 + postcss 安全升级 + 28 文件格式规范化）随实现直接闭环，归档至下方 §十六；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.14。上一轮（2026-12-23T16:15:00+08:00）第三十四轮 分类索引覆盖门禁（2026-12-23）：本轮交付（`check:category-index` 门禁 + CI 接入）随实现直接闭环，归档至下方 §十五；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.13。上一轮（2026-12-23T13:40:00+08:00）第三十三轮 环境与仓库整洁度（2026-12-23）：本轮无已完成任务需要迁移（`tasks.md` 未完成任务仍为 0 项），清理与运行环境落地情况归档至下方 §十四；版本升至 v3.22.12（本轮同时修复 `public/category-index.txt` 缺失导致的 CI 连锁失败）。上一轮（2026-12-21T22:15:00+08:00）第三十二轮 工程门禁补强（2026-12-21）：本轮两项交付（容器语义化 id 门禁、任务文档漂移巡检）随实现直接闭环，归档至下方 §十三；`tasks.md` 未完成任务仍为 0 项。版本升至 v3.22.10。上一轮（2026-11-27T17:07:06+08:00）第三十一轮 Vercel 配置治理：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目（含 T-CI-01 的 `v3.22.4` tag / Release 14 资产实证）按冻结快照原样保留。因配置同步触发最小版本升级，当前版本展示位由 v3.22.5 升至 v3.22.6，历史发布事实不改写。上一轮（2026-11-27T15:34:17+08:00）第三十轮任务台账复核：`tasks.md` 未完成任务仍为 0 项，本轮无已完成任务需要迁移；下方全部归档条目按冻结快照原样保留。上一轮（2026-11-27T09:09:31+08:00）归档 T-CI-01（CI→Deploy→Release 全绿，`v3.22.4` tag 与 Release 已生成），并更新 T-A11Y-01 的 CI 实跑实证；`tasks.md` 未完成任务归零。
+
+
+## 二十八、发布同步与文档 / 测试 / 巡检治理收口归档（v3.23.39，2026-12-26）
+
+> 本轮按用户选定的 P0→P3 四个目标顺序完成；`docs/tasks.md` 未完成任务为 **0 项**，实时指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+### REL-SYNC-01 · 发布同步与线上复核（P0）
+
+- **目标**：确认 v3.23.38 推送后的 CI→Deploy→Release 链路状态并复核线上部署与数据一致性。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **影响范围**：GitHub Actions（`ci.yml` / `deploy.yml` / `release.yml` / `online-consistency.yml`）、线上 `https://dns.appti.cn`、`docs/tasks.md`。
+- **验收标准**：`main` 已推送；CI 全绿 → Deploy 成功 → Release 按 `package.json` 版本打 tag 发版；线上 `<meta name="version">`、页脚 `#version-display` 文本与同排结构、`/domains.txt` / `/category-index.txt` / `/adguard.txt` 与仓库一致。
+- **结果与证据**：`a875d32` 已推送（绕过失效代理 `192.168.10.100:20172`，以 `-c http.proxy=` 等覆盖直连）；CI run `51970925167` 失败于 Data Integrity 的 `Verify document facts match code`（本地 85 套件、CI 仅检出 83 套件，根因即 TEST-TRACK-01），Deploy run `51971091418` / Release run `51971113595` 因此 skipped，GitHub Release 仍停在 v3.23.34；Vercel Git 集成自动部署已将 `a875d32` 上线（线上当前 `<meta name="version" content="3.23.38">`、`#version-display` 为 `V3.23.38· build 2612261551`，`check:online` 对线上 v3.23.38 通过）。修复随 v3.23.39 提交推送后重跑 CI→Deploy→Release。
+
+### TEST-TRACK-01 · 测试文件入库防漏治理（P2）
+
+- **目标**：解决 `.gitignore` 测试类忽略块导致新建测试默认不入库、CI 套件数少于本地的问题。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **影响范围**：`.gitignore`、`scripts/checks/check-tests-tracked.mjs`、`scripts/checks/verify-local.mjs`、`.github/workflows/ci.yml`、`package.json`、`src/components/__tests__/{OutputPanel.parts,google-analytics}.test.ts`、`docs/SPEC.md` §7.2、`docs/README.md` §4、`docs/CHECKLIST.md`。
+- **验收标准**：2 个未跟踪组件测试入库；`.gitignore` 不再忽略测试类文件；`npm run check:tests-tracked` 通过并接入 `verify:local` 与 CI lint job；CI 可检出完整 85 套件 / 525 用例。
+- **完成摘要**：撤销 v3.23.20 的 `**/__tests__/`、`**/*.test.*`、`e2e/` 等忽略块（测试运行产物仍由 `coverage` / `test-results` / `playwright-report` / `.tmp` 忽略）；新增 `check-tests-tracked.mjs`（扫描磁盘测试代码/辅助/配置对照 `git ls-files`，报出未入库项及 `git check-ignore` 来源），以 `npm run check:tests-tracked` 接入 `verify:local` 首步与 CI `lint` job；两个组件测试内容未改（v3.23.36 编写）直接补入库。
+
+### DOC-HEADER-01 · 文档头与归档口径收口（P1）
+
+- **目标**：统一活跃文档头部「最后审查 / 文档集版本」元数据，消除版本漂移；收敛 `docs/tasks-done.md` 第 6 行万字符混合日志。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **影响范围**：`scripts/sync-facts.mjs`、`README.md`、`README.en.md`、`DEPLOYMENT.md`、`docs/{README,01-overview,03-modules,04-api,05-security-assessment-csp,05-user-guide,06-faq-troubleshooting,07-improvements,TEMP-FILES,SPEC,CHECKLIST,tasks}.md`、`docs/{config,openapi}.yaml`、`docs/tasks-done.md`。
+- **验收标准**：`node scripts/sync-facts.mjs --check` 对 12 处展示位 + 17 处活跃文档头元数据全部一致；活跃文档头部日期统一 2026-12-26；`tasks-done.md` 第 6 行收敛为指针且原日志原文完整归档；`check:task-drift` 通过。
+- **完成摘要**：`sync-facts.mjs` 新增 `HEADER_RULES`（17 个活跃文档：README/README.en 对齐版本、DEPLOYMENT 对齐版本、docs 头部「文档集版本」、config/openapi 头部），以对象条目实现、不计入 `check:doc-facts` 的 12 处展示位统计；活跃文档头部「文档集版本」由 v3.23.17 统一至 v3.23.39、审查日期统一 2026-12-26；`docs/README.md` §4 同步声明口径（头部元数据纳入 sync-facts）；`docs/tasks-done.md` 第 6 行 2064 字符混合日志原文移入 §二十七「头部历史日志（冻结原文）」。
+
+### ONLINE-FOOTER-01 · 线上巡检覆盖页脚版本（P3）
+
+- **目标**：扩展 `check:online` 覆盖页脚版本元素、`meta version` 与同排结构，防页脚/版本元数据退化。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **影响范围**：`scripts/checks/check-online-consistency.mjs`、`.github/workflows/online-consistency.yml`、`PROMPT.md`、`docs/SPEC.md` §7.2。
+- **验收标准**：巡检校验 `#version-display` 文本匹配 `^V\d+\.\d+\.\d+· build \d{10}$`、`<meta name="version">` 与页脚版本一致、`#footer-content` 内同时含 `#footer-top` 与 `#footer-meta` 且版本号位于 `#footer-meta`；线上实跑通过，格式错误 / 缺 meta / meta 不一致 / 结构异常四类 mock 负例均以退出码 1 拦截。
+- **完成摘要**：`check-online-consistency.mjs` 版本检查由全文正则升级为结构化解析（去 HTML 注释与标签后校验 `#version-display` 文本与 `meta`，并检查页脚同排结构信号）；本机对 `https://dns.appti.cn` 实跑通过（v3.23.38），本地 HTTP mock 4 个负例全部按预期失败退出；`online-consistency.yml` 注释、`PROMPT.md` 与 `SPEC` §7.2 说明同步。

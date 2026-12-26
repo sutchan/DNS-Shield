@@ -5,7 +5,26 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.38 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.39 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.39] - 2026-12-26
+
+### Fixed
+- CI Data Integrity 失败根因：v3.23.20 的 `.gitignore` 测试忽略块把 `src/components/__tests__/OutputPanel.parts.test.ts` 与 `google-analytics.test.ts` 挡在版本库外，CI 仅检出 83 套件（本地 85 套件），`check:doc-facts` 失败导致 `a875d32` 的 Deploy / Release 跳过（GitHub Release 仍停在 v3.23.34；线上由 Vercel 自动部署为 v3.23.38）
+- 撤销 `.gitignore` 测试类忽略块（`**/__tests__/`、`**/test-utils/`、`**/__snapshots__/`、`e2e/`、`**/*.test.*`、`**/*.spec.*`、`**/*.bench.*`、`vitest*.config.*`、`playwright*.config.*`），测试文件与测试配置恢复入库
+- 补入库上述 2 个组件测试（内容保持 v3.23.36 版本）
+
+### Added
+- `scripts/checks/check-tests-tracked.mjs` 与 `npm run check:tests-tracked`：扫描磁盘测试类文件对照 `git ls-files`，拦截未跟踪 / 被忽略的测试；接入 `verify:local` 首步与 CI `lint` job
+- `check-online-consistency.mjs` 覆盖页脚版本：`#version-display` 文本须匹配 `V<semver>· build <10 位>`，与 `<meta name="version">` 一致，且 `#footer-content` 同时包含 `#footer-top` 与 `#footer-meta`（版本号位于 `#footer-meta`）
+
+### Changed
+- `scripts/sync-facts.mjs` 新增 `HEADER_RULES`：同步与校验 17 处活跃文档头部「最后审查…对齐 / 文档集版本」元数据（不计入 12 处展示位统计），修复文档头部长期停在 v3.23.17 的漂移
+- 活跃文档头部版本统一至 v3.23.39、审查日期统一 2026-12-26；`docs/README.md` §4 口径同步、`docs/SPEC.md` §7.2 门禁与测试文件约定、`docs/CHECKLIST.md`、`PROMPT.md`、`online-consistency.yml` 注释同步
+- `docs/tasks-done.md` 第 6 行 2064 字符混合日志原文移入 §二十七「头部历史日志（冻结原文）」，头部行收敛为指针；本轮 `REL-SYNC-01` / `DOC-HEADER-01` / `TEST-TRACK-01` / `ONLINE-FOOTER-01` 归档至 §二十八
+
+### Docs
+- 版本三源（`package.json` / `package-lock.json` / `src/config/version.ts`）、`docs/openapi.yaml`、12 处文档展示位与 12 格式产物头统一升至 v3.23.39
 
 ## [3.23.38] - 2026-12-26
 

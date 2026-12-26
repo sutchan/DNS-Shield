@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// scripts/checks/check-online-consistency.mjs v3.23.19
+// scripts/checks/check-online-consistency.mjs v3.23.39
 // 线上数据一致性巡检（可选门禁，需联网）：比对 https://dns.appti.cn 线上产物与仓库当前状态。
 //
 // 检查项：
-//   1. 首页可访问且页脚版本号与 package.json 一致（暴露部署滞后 / 旧版本页面）
+//   1. 首页页脚 #version-display 文本符合 `V<semver>· build <10 位>`，与 <meta name="version">
+//      及 package.json 一致；#footer-content 同时含 #footer-top 与 #footer-meta（同排结构前提）
 //   2. 线上 /domains.txt 与仓库 public/domains.txt 内容一致（暴露数据漂移）
 //   3. 线上 /category-index.txt 覆盖线上全部生效黑名单域名（无遗漏、无多余）
 //   4. 线上 /adguard.txt 拦截条目数与线上生效黑名单 / 白名单数一致
@@ -78,18 +79,36 @@ const main = async () => {
     fetchText('/adguard.txt'),
   ]);
 
-  // 1. 线上页面版本
+  // 1. 线上页面版本（meta / 页脚 #version-display / 同排结构信号）
   let onlineVersion = null;
   if (html) {
     const plain = html.replace(/<!--[\s\S]*?-->/g, '');
-    const match = plain.match(/V(\d+\.\d+\.\d+)· build (\d{10})/);
-    if (!match) {
-      fail('线上首页未找到页脚版本标识（期望 `V<semver>· build <10 位>`）');
+    const span = plain.match(/<span[^>]*id="version-display"[^>]*>([\s\S]*?)<\/span>/);
+    const footerText = span ? span[1].replace(/<[^>]+>/g, '').trim() : '';
+    const versionMatch = footerText.match(/^V(\d+\.\d+\.\d+)· build (\d{10})$/);
+    if (!span) {
+      fail('线上首页缺少页脚版本元素 #version-display');
+    } else if (!versionMatch) {
+      fail(`线上页脚 #version-display 文本「${footerText.slice(0, 40)}」不符合 V<semver>· build <10 位> 格式`);
     } else {
-      onlineVersion = match[1];
-      if (onlineVersion !== pkg.version) {
-        warn(`线上版本 v${onlineVersion} 与仓库 package.json v${pkg.version} 不一致（线上滞后或未部署）`);
-      }
+      onlineVersion = versionMatch[1];
+    }
+    const metaMatch = plain.match(/<meta\s+name="version"\s+content="([^"]*)"/);
+    if (!metaMatch) {
+      fail('线上首页缺少 <meta name="version">');
+    } else if (onlineVersion && metaMatch[1] !== onlineVersion) {
+      fail(`线上 meta version=${metaMatch[1]} 与页脚版本 v${onlineVersion} 不一致`);
+    }
+    const contentMatch = plain.match(/id="footer-content"[\s\S]*<\/footer>/);
+    const footerHtml = contentMatch ? contentMatch[0] : '';
+    const topAt = footerHtml.indexOf('id="footer-top"');
+    const metaAt = footerHtml.indexOf('id="footer-meta"');
+    const versionAt = footerHtml.indexOf('id="version-display"');
+    if (topAt < 0 || metaAt < 0 || versionAt < metaAt) {
+      fail('线上页脚结构异常：#footer-content 内应包含 #footer-top 与 #footer-meta，且版本号位于 #footer-meta');
+    }
+    if (onlineVersion && onlineVersion !== pkg.version) {
+      warn(`线上版本 v${onlineVersion} 与仓库 package.json v${pkg.version} 不一致（线上滞后或未部署）`);
     }
   }
 

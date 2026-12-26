@@ -1,4 +1,4 @@
-// scripts/sync-facts.mjs v3.23.3
+// scripts/sync-facts.mjs v3.23.39
 // 事实同步脚本：把 package.json 的 version 写入所有文档展示位。
 // 存在理由：版本号曾分散在 40+ 处手工维护（README 徽章、DEPLOYMENT、SPEC、config.yaml 等），
 // 每次 bump 都要手工逐处改，极易漏改（历史上 archive/prototype/ 停在 3.9.3、DEPLOYMENT 停在 3.8.8）。
@@ -32,8 +32,36 @@ const RULES = [
   ['docs/CHECKLIST.md', /(> 最后审查：[^\n]*与 package\.json v)[0-9.]+( 对齐)/g, `$1${version}$2`],
 ];
 
+// 文档头元数据（v3.23.39 起纳入同步与校验）：活跃文档头部的「文档集版本」与「最后审查…对齐」
+// 此前未受 sync-facts 约束，产品多次 bump 后仍停留在 v3.23.17，出现「最后审查 v3.23.38 /
+// 文档集版本 v3.23.17」自相矛盾。用对象条目书写（不以数组行开头），不计入 check-doc-facts
+// 统计的 RULES 展示位数（仍为 12 处）。日期「最后审查」不自动改写，由审查时人工更新。
+const HEADER_RULES = [
+  { file: 'README.md', re: /(> 最后审查：[^\n]*与 package\.json v)[0-9.]+/g },
+  { file: 'README.en.md', re: /(Last reviewed: [^\n]*aligned with package\.json v)[0-9.]+/g },
+  { file: 'DEPLOYMENT.md', re: /(> 最后审查：[^\n]*与 package\.json v)[0-9.]+/g },
+  { file: 'docs/README.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/01-overview.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/03-modules.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/04-api.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/05-security-assessment-csp.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/05-user-guide.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/06-faq-troubleshooting.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/07-improvements.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/TEMP-FILES.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/SPEC.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/tasks.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/CHECKLIST.md', re: /(文档集版本：v)[0-9.]+/g },
+  { file: 'docs/config.yaml', re: /(文档集版本 v)[0-9.]+/g },
+  { file: 'docs/openapi.yaml', re: /(文档集版本 v)[0-9.]+/g },
+];
+
 const drift = [];
-for (const [file, pattern, template] of RULES) {
+const ALL_RULES = [
+  ...RULES.map(([file, pattern, template]) => ({ file, pattern, template })),
+  ...HEADER_RULES.map(({ file, re }) => ({ file, pattern: re, template: `$1${version}` })),
+];
+for (const { file, pattern, template } of ALL_RULES) {
   const path = join(root, file);
   const before = readFileSync(path, 'utf8');
   const matches = before.match(pattern);

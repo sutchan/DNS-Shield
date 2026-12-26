@@ -3,14 +3,14 @@
 > **本文件是项目「未完成任务」与「实时指标」的唯一来源（Single Source of Truth）**。
 > 已完成任务条目、历轮变更详情与开发进度全景已归档至 [tasks-done.md](./tasks-done.md)（含全部 T-P0/P1/P2/P3/P4 结构化任务、专项整改、验收标准与诊断证据、完成度快照），本文件不再重复维护已完成条目与历史叙述，避免两处口径漂移。
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
-> **本次同步时间戳：2026-12-26T23:27:00+08:00**。历轮进度更新日志与已闭环遗留疑问/审计结论已完整归档至 [tasks-done.md](./tasks-done.md) §二十七（`UI-DOC-CLEAN-01`）；本文件仅保留未完成任务、实时指标与维护/发布清单，不再维护历史进度叙述。
+> **本次同步时间戳：2026-12-26T23:55:00+08:00**。历轮进度更新日志与已闭环遗留疑问/审计结论已完整归档至 [tasks-done.md](./tasks-done.md) §二十七（`UI-DOC-CLEAN-01`）；本轮 `REL-SYNC-01` / `DOC-HEADER-01` / `TEST-TRACK-01` / `ONLINE-FOOTER-01` 已完成并归档至 [tasks-done.md](./tasks-done.md) §二十八；本文件仅保留未完成任务、实时指标与维护/发布清单，不再维护历史进度叙述。
 
-> 最后审查：2026-12-26（与 package.json v3.23.38 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.17
+> 最后审查：2026-12-26（与 package.json v3.23.39 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.39
 > 维护团队：Sut / ArcesTeam
 
 ### 当前状态速览（替代 `docs/STATE.md`，本项目不另建状态文档）
 
-- **上轮停在**：v3.23.38 完成 `docs/tasks.md` 文档清洁——历轮进度日志（第六十六→第四十三轮共 27 条）与已闭环「遗留疑问/审计结论」分轮归档至 [tasks-done.md](./tasks-done.md) §二十七，主清单仅保留实时指标、未完成任务与维护/发布清单；前轮页脚版本同排（v3.23.37）与全部未提交改动一并提交；全量测试 85 套件 / 525 用例；未完成任务 0 项。
+- **上轮停在**：v3.23.39 完成发布链路修复与文档治理收口——CI v3.23.38 因 2 个组件测试（`OutputPanel.parts.test.ts` / `google-analytics.test.ts`）被 `.gitignore` 测试忽略块挡在版本库外，仅检出 83 套件导致 `check-doc-facts` 失败并跳过 Deploy/Release（线上已由 Vercel 自动部署至 v3.23.38，GitHub Release 仍停在 v3.23.34）；本轮撤销测试忽略块并补入库、新增 `check:tests-tracked` 门禁、扩展 `sync-facts` 同步 17 处活跃文档头部元数据（`文档集版本` 等统一至 v3.23.39）、`check:online` 覆盖页脚 `#version-display` / `meta version` / 同排结构，`docs/tasks-done.md` 旧头部日志移入 §二十七；全量测试 85 套件 / 525 用例；未完成任务 0 项。
 - **下一步**：§二 无未完成任务，无需接续；出现新需求先登记 §二，再按 `PROMPT.md` 流程执行。
 - **已知坑**：见 `PROMPT.md`「本机环境注意」——默认 forks worker 异常用 `npm run verify:local`、构建清空 `NODE_OPTIONS`、3100 端口常被占用、Playwright 用系统 Chrome channel、`node_modules` 受损执行 `npm ci`、`npm warn cache-dir` 属非阻断。
 
@@ -20,14 +20,14 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.38 | `package.json` version（权威源），2026-12-26 三源同步 |
+| 应用版本 | v3.23.39 | `package.json` version（权威源），2026-12-26 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **218** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「218 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **85 套件 / 525 用例**（2026-12-26 `vitest run --pool=vmForks` 实跑全绿，525/525） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；85/525（当前）+ e2e Playwright 19 条；83/521、83/513、82/504、80/494、80/490、76/471、68/446、67/439、67/433、66/426、66/425、65/422、61/381、59/376、57/364、54/349 为历史快照 |
 | 覆盖率门禁 | 已生效且为真实值；v3.23.3 起含 `src/utils` + `src/hooks` + `src/browser` + `src/seo` 四层，全局门槛 **语句 80 / 分支 75 / 函数 85 / 行 80** 不变，并按 glob 加设 hooks 80/75/80/80、utils/browser/seo 各 85/85/85/85；`vitest.config.mts` 的 `coverage.include` 即统计分母（vitest 5 已删除 `all`），排除 `**/__tests__/**`、`*.test.ts` / `*.spec.ts` / `*.bench.ts` / `*.types.ts` / `src/test-utils/**` 与 Worker 基础设施（`useWorkerPool` / `useRuleWorker` / `ruleWorkerParallel` / `workerPoolFinalize`） | `vitest run --coverage`；2026-12-26 实测：全局语句 94.39 / 分支 88.15 / 函数 95.63 / 行 96.44；browser 94.77/91.33/89.79/97.38、hooks 92.52/80.83/96.32/96.21、seo 100/100/100/100、utils 95.5/91.55/96.81/96.24，四层门槛全达标 |
 | 组件规模 | 顶层 **17** 个 `.tsx`（含 `OutputPanel.parts.tsx` / `OutputPanel.formatSelect.tsx` / `SeoContent.tsx`）+ `OutputPanel.derived.ts` / `InputPanel.types.ts`，`ui/` 8 个 | `src/components/` 实测；v3.18.0 已清理 4 个孤儿组件 |
 | 源文件 >200 行 | **0 个**（2026-11-26 按真实换行数实扫 `src/` + `scripts/`） | `scripts/checks/check-doc-facts.mjs` 权威指标；T-REFACTOR-01 已拆分全部超行文件 |
-| 静态门禁 | `sync-facts.mjs --check` **12 处**版本展示位与 package.json(3.23.38) 全一致；`check-locales.mjs` 16 语 / 218 递归键一致且与独立基线清单吻合；`check-openapi.mjs` 7 路径 / 7 操作通过；`check-root-clean.mjs` 根目录洁净；`check:container-ids` 39 个 tsx 文件的容器与交互元素均带语义化 kebab-case id 且无空/重复 id；`check:prototype-ids` 原型 194 个 id 无重复且 15 处引用有效；`check:category-index` 分类索引覆盖 495 个黑名单域名；`check:task-drift` 无第二份任务清单、无未登记 TODO/任务型表述；`check:doc-facts` 85 套件 / 525 用例一致；`tsc --noEmit` / `npm run lint` / `NODE_OPTIONS= npm run build`（7/7 静态页）/ `check:api-contract`（7 端点 200）全通过 | 2026-12-26 全部门禁实跑通过 |
+| 静态门禁 | `sync-facts.mjs --check` **12 处**版本展示位 + 17 处活跃文档头元数据（`文档集版本` / 对齐版本）与 package.json(3.23.39) 全一致；`check-locales.mjs` 16 语 / 218 递归键一致且与独立基线清单吻合；`check-openapi.mjs` 7 路径 / 7 操作通过；`check-root-clean.mjs` 根目录洁净；`check:container-ids` 39 个 tsx 文件的容器与交互元素均带语义化 kebab-case id 且无空/重复 id；`check:prototype-ids` 原型 194 个 id 无重复且 15 处引用有效；`check:category-index` 分类索引覆盖 495 个黑名单域名；`check:task-drift` 无第二份任务清单、无未登记 TODO/任务型表述；`check:tests-tracked` 磁盘 98 个测试类文件全部被 git 跟踪；`check:doc-facts` 85 套件 / 525 用例一致；`check:online` 线上 v3.23.38 页脚版本 / meta / 同排结构 / 数据一致（部署后复核 v3.23.39）；`tsc --noEmit` / `npm run lint` / `NODE_OPTIONS= npm run build`（7/7 静态页）/ `check:api-contract`（7 端点 200）全通过 | 2026-12-26 全部门禁实跑通过 |
 | 无障碍门禁 | `npm run check:a11y` 已接入 CI build job：`e2e/a11y.spec.ts` 用 axe-core 扫描首页 / 关于页 / 设置弹窗 / 路由器脚本弹窗阻断 critical 违规；`e2e/visual.spec.ts` 计算样式视觉契约；`e2e/ui-regression.spec.ts`（v3.23.37）9 条布局/触控/口径/骨架/页脚同排回归断言 | 2026-12-26 本机用系统 Chrome channel 复验 19/19 通过（`.tmp/playwright.chrome.config.ts` 临时配置，用完即删） |
 | 拦截域名 | **877** 条（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后实算 | `node scripts/generators/count-domains.mjs` 实跑；历史 127188 条（`af976b8` 聚合态）已失效，回退原因与恢复决策见 T-DATA-01；`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入主线，不采用 |
 
@@ -38,7 +38,7 @@
 
 ## 二、待办任务（未完成，按优先级排序）
 
-> **任务合计：0 项**（UI-DOC-CLEAN-01 已于 2026-12-26 文档清洁完成并归档至 [tasks-done.md](./tasks-done.md) §二十七；UI-FOOTER-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十六；UI-AUDIT-02 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十五；UI-AUDIT-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十四；T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
+> **任务合计：0 项**（`REL-SYNC-01` 发布同步与线上复核、`DOC-HEADER-01` 文档头与归档口径收口、`TEST-TRACK-01` 测试文件入库防漏治理、`ONLINE-FOOTER-01` 线上巡检覆盖页脚版本均已于 2026-12-26 完成并归档至 [tasks-done.md](./tasks-done.md) §二十八；UI-DOC-CLEAN-01 已于 2026-12-26 文档清洁完成并归档至 [tasks-done.md](./tasks-done.md) §二十七；UI-FOOTER-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十六；UI-AUDIT-02 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十五；UI-AUDIT-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十四；T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
 > 若后续新增任务，每条仍须含「目标 / 责任人 / 计划完成时间（绝对日期）/ 影响范围 / 验收标准」。
 
 > **唯一来源纪律**：任何位置的任务型表述（审计报告「修：」、优化方案 O-xx、FAQ「待评估/待验证」、源码 TODO 等）必须在本文件登记；原位置只保留证据与方案，不维护第二份状态（见 SPEC §5.3）。

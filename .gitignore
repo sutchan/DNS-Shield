@@ -95,13 +95,8 @@ CODE_REVIEW_*.md
 # 不入库且不得触发 check-root-clean.mjs 的散落条目拦截（v3.19.3）
 .playwright-cli/
 
-# 测试类文件（测试代码、测试辅助与测试配置）一律不入库（v3.23.20）
-**/__tests__/
-**/test-utils/
-**/__snapshots__/
-e2e/
-**/*.test.*
-**/*.spec.*
-**/*.bench.*
-vitest*.config.*
-playwright*.config.*
+# 测试类文件必须入库（v3.23.39 撤销 v3.23.20 的忽略块）：
+# v3.23.20 曾忽略 `**/__tests__/`、`**/*.test.*`、`e2e/` 等，导致新建测试默认被忽略、
+# 本地 85 套件而 CI 仅检出 83 套件（check-doc-facts 失败并阻断部署）。
+# 测试代码/辅助/配置与被测代码同样入库，由 scripts/checks/check-tests-tracked.mjs 巡检。
+# 测试运行产物仍由上方 coverage / test-results / playwright-report / .tmp 规则忽略。

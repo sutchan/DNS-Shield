@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/verify-local.mjs v3.23.28
+// scripts/checks/verify-local.mjs v3.23.39
 // 本机等价复验一键入口：绕开 Windows forks worker 异常与 IDE safe-delete 护栏，
 // 串联覆盖率测试、Vitest JSON 报告预生成、文档事实门禁、lint、类型检查；
 // --full 追加生产构建、API 契约冒烟与系统 Chrome a11y 门禁。
@@ -10,6 +10,8 @@ const full = process.argv.includes('--full');
 const node = process.execPath;
 const chromeConfig = '.tmp/playwright.chrome.config.ts';
 const steps = [
+  // 测试文件入库防漏（v3.23.39）：未入库的测试不会出现在 CI，先拦再跑
+  ['tests-tracked', [node, 'scripts/checks/check-tests-tracked.mjs']],
   ['coverage', [node, 'node_modules/vitest/vitest.mjs', 'run', '--coverage', '--pool=vmForks']],
   ['vitest-json', [node, 'node_modules/vitest/vitest.mjs', 'run', '--pool=vmForks',
     '--reporter=json', '--outputFile=.tmp/vitest.json', '--reporter=dot']],

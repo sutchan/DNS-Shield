@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-26（与 package.json v3.23.38 对齐） · 文档集版本：v3.23.17
+> 最后审查：2026-12-26（与 package.json v3.23.39 对齐） · 文档集版本：v3.23.39
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.38 |
+| 当前版本 | v3.23.39 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -372,7 +372,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.38 |
+| 版本号 | 3.23.39 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -520,13 +520,14 @@ dns-shield/
 
 ```bash
 node scripts/checks/check-root-clean.mjs      # 根目录临时文件洁净度
-node scripts/sync-facts.mjs --check    # 12 处文档版本展示位
+node scripts/sync-facts.mjs --check    # 12 处文档版本展示位 + 活跃文档头元数据（文档集版本/对齐版本）
 npm run check:locales                     # 16 语 / 218 键一致
 npm run check:container-ids            # 容器与交互元素语义化 id
 npm run check:prototype-ids            # 原型 id 重复 / kebab-case / 引用有效性
 npm run check:category-index           # 分类索引覆盖全部黑名单域名（改动 domains.txt 或索引生成逻辑时必跑）
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
-# 可选（需联网，不阻断 PR）：线上首页版本 / domains.txt / category-index.txt / adguard.txt 一致性巡检
+npm run check:tests-tracked            # 测试类文件必须被 git 跟踪（防 .gitignore 隐藏新建测试）
+# 可选（需联网，不阻断 PR）：线上首页页脚版本 / meta version / 页脚同排结构、domains.txt / category-index.txt / adguard.txt 一致性巡检
 # 每日 01:23 UTC 定时运行 + 手动触发，见 .github/workflows/online-consistency.yml
 npm run check:online
 node scripts/generators/count-domains.mjs         # 域名计数（改动 domains.txt 时）
@@ -540,6 +541,8 @@ npm run lint && npx tsc --noEmit && npm run test
 **临时文件**：完整规范见 [TEMP-FILES.md](./TEMP-FILES.md)——唯一合法位置为根目录 `.tmp/`（已 gitignore，含 `scripts/`/`logs/`/`cache/`/`downloads/`/`test-output/` 子目录，由 `npm run tmp:init` 自动创建、`npm run tmp:clean` 一键清理）；一次性脚本、探针、运行日志、缓存、下载文件、测试输出均归此目录，会话结束即清理；长期证据写入 `docs/` 或固化为测试断言。根目录散落由 `check-root-clean.mjs` 拦截（被 ignore 不等于被允许）。例外：`src/utils/scriptGenerator.ts` 生成的路由器 Shell 脚本中的 `/tmp/` 是目标设备运行时路径，不属仓库临时文件。
 
 **锁文件**：`package-lock.json` 与 `.npmrc` **必须入库**。`.github/actions/setup/action.yml` 在 CI 中以 `npm ci` 安装并显式断言锁文件存在，缺失即失败；`.npmrc` 的 `engine-strict=true` 使 `engines.node >=24.15.0 <25` 与 `engines.npm >=11` 在安装期生效（`package-manager-strict` 属 pnpm 选项，npm 不适用）。二者均已就位并通过 Node 24.15+ / npm 11 实机验证（T-BUILD-01 / T-COMPAT-01，2026-11-26 归档）；历史 BLOCKER 见 `archive/AUDIT-REPORT-v3.19.0.md` B-01（冻结快照，不维护当前状态）。
+
+**测试文件**：测试代码、测试辅助与测试配置必须随仓库入库，`.gitignore` 不得忽略测试类文件（`**/__tests__/`、`**/*.test.*`、`e2e/` 等）；本地 `npm run verify:local` 与 CI `lint` job 运行 `npm run check:tests-tracked` 拦截未跟踪 / 被忽略的测试类文件。v3.23.20 曾把测试类文件加入 `.gitignore`，导致 2 个组件测试未入库（本地 85 套件而 CI 仅 83 套件），`check:doc-facts` 失败并使 Deploy / Release 跳过；v3.23.39 撤销该忽略块并补入库。
 
 
 ## 8. 版本管理
