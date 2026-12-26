@@ -1,10 +1,17 @@
-/* src/styles/output.css v3.23.26 — 输出面板（工具栏 / 产物读数带）
+/* src/styles/output.css v3.23.35 — 输出面板（工具栏 / 产物读数带）
    方向：产物读数带为 4 格细线栅格（值在上、标签在下，值用等宽数字），
    顶部 3px 钴蓝标线由 layout.css 的 .output-panel::before 提供；
-   设置弹窗/选项网格/格式开关样式自 v3.23.26 拆至 settings.css（原文件超 200 行）。 */
+   设置弹窗/选项网格/格式开关样式自 v3.23.26 拆至 settings.css（原文件超 200 行）。
+   v3.23.35：桌面收紧内边距，窄屏工具栏 44px 触控目标与读数带字号阶梯优化。 */
 
 .output-body {
-  @apply flex flex-1 flex-col p-5 sm:p-6;
+  @apply flex flex-1 flex-col p-5;
+}
+
+@media (min-width: 1024px) {
+  .output-header {
+    @apply mb-3;
+  }
 }
 
 .output-header {
@@ -106,7 +113,7 @@
 
 .preview-stat-value {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
   color: hsl(var(--foreground));
@@ -117,7 +124,7 @@
 }
 
 .preview-stat-label {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
   color: hsl(var(--muted-foreground));
   white-space: nowrap;
@@ -126,5 +133,16 @@
 @media (max-width: 480px) {
   .preview-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .output-tool-actions button,
+  .format-select-trigger {
+    min-height: 2.75rem;
+  }
+
+  #output-actions button {
+    min-height: 2.75rem;
   }
 }

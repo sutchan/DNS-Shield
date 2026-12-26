@@ -1,6 +1,7 @@
-/* src/styles/input.css v3.23.26 — URL 导入区、预设标签、分类筛选
+/* src/styles/input.css v3.23.35 — URL 导入区、预设标签、分类筛选
    方向：预设与分类标签统一 6px 圆角、30px 高，分类计数保持 12px；
-   编辑器/预览样式自 v3.23.26 拆至 editor.css（原文件超 200 行）。 */
+   编辑器/预览样式自 v3.23.26 拆至 editor.css（原文件超 200 行）。
+   v3.23.35：窄屏触控目标 ≥44px、12px 小字升至 13px 并补充分类筛选说明文案样式。 */
 
 /* ============================================
    URL Section (collapsible)
@@ -140,4 +141,48 @@
 
 .category-chip.active .category-chip-count {
   background: hsl(var(--primary) / 0.16);
+}
+
+/* 分类筛选口径说明：解释芯片数字为上游命中数，避免 0 被误认为未加载 */
+.category-hint {
+  @apply w-full text-[0.8125rem] text-muted-foreground mb-1;
+}
+
+.category-chip-count.zero {
+  opacity: 0.7;
+}
+
+/* v3.23.35：字号阶梯与窄屏触控目标统一 */
+.preset-tag,
+.category-chip {
+  font-size: 0.8125rem;
+}
+
+.url-help {
+  @apply text-[0.8125rem] text-muted-foreground -mt-2 mb-3;
+}
+
+@media (max-width: 767px) {
+  .preset-tag,
+  .category-chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .url-actions {
+    gap: 0.75rem;
+  }
+
+  .url-input-row #url-input,
+  .url-input-row #fetch-url-btn,
+  .url-actions button,
+  .url-remove-btn {
+    min-height: 2.75rem;
+  }
+
+  .url-remove-btn {
+    min-width: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }

@@ -1,8 +1,9 @@
-/* src/styles/layout.css v3.23.25 — 布局骨架、顶栏品牌与面板外壳
-   方向：细线分层 + 收紧圆角（8px 面板/按钮），输出面板以 3px 钴蓝顶线标识为「产物」。 */
+/* src/styles/layout.css v3.23.35 — 布局骨架、顶栏品牌与面板外壳
+   方向：细线分层 + 收紧圆角（8px 面板/按钮），输出面板以 3px 钴蓝顶线标识为「产物」。
+   v3.23.35：桌面收紧顶栏/面板留白、窄屏交互控件触控目标提升至 44px。 */
 
 .container {
-  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-5 sm:py-8;
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6;
 }
 
 /* 工作台左右两栏等宽（md 起 1:1），窄屏单列；minmax(0,1fr) 防止长域名撑破栅格 */
@@ -41,6 +42,33 @@
 #header-actions button {
   width: 2.25rem;
   height: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .app-header {
+    @apply mb-4 pb-3;
+  }
+
+  .input-section,
+  .output-body {
+    @apply p-5;
+  }
+
+  .panel-header {
+    @apply mb-3;
+  }
+}
+
+/* 窄屏触控目标：≥44×44（WCAG 2.5.8 增强 / 移动端易点按） */
+@media (max-width: 767px) {
+  #header-actions button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .collapse-btn {
+    min-height: 2.75rem;
+  }
 }
 
 /* ============================================

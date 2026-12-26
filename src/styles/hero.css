@@ -1,6 +1,7 @@
-/* src/styles/hero.css v3.23.24 — 深墨仪表顶罩 Hero、快速入门三步与动效降级
+/* src/styles/hero.css v3.23.35 — 深墨仪表顶罩 Hero、快速入门三步与动效降级
    方向：「信号控制台」——深墨底 + 蓝图网格 + 白色文案；右侧快速入门为细线列表，
-   序号用等宽数字而非蓝色圆徽，避免首屏出现第三个主色块。 */
+   序号用等宽数字而非蓝色圆徽，避免首屏出现第三个主色块。
+   v3.23.35 首屏效率优化：移动端三步改横排紧凑卡片并压缩留白，桌面收紧标题与间距。 */
 
 .hero {
   position: relative;
@@ -178,11 +179,109 @@
 }
 
 @media (min-width: 1024px) {
+  .hero-inner {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-desc {
+    line-height: 1.55;
+  }
+
   .quickstart {
     padding-top: 0;
     padding-left: 2rem;
     border-top: 0;
     border-left: 1px solid hsl(var(--hero-line));
+  }
+
+  .quickstart .usage-step {
+    padding: 0.4375rem 0.375rem;
+  }
+}
+
+/* v3.23.35：窄屏首屏效率——Hero 压缩，三步引导改横排紧凑卡片（触控目标 ≥44px），
+   隐藏步骤说明但保留可聚焦链接与标题的可访问语义（h2 以 sr-only 方式保留）。 */
+@media (max-width: 767px) {
+  .hero {
+    margin-bottom: 0.875rem;
+  }
+
+  .hero-inner {
+    @apply gap-3 px-4 py-4 sm:px-5 sm:py-5;
+  }
+
+  .hero-copy {
+    @apply gap-2.5;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.18;
+  }
+
+  .hero-desc {
+    @apply text-[0.875rem];
+    line-height: 1.55;
+  }
+
+  .hero-cta {
+    gap: 0.5rem;
+  }
+
+  .hero-cta button {
+    min-height: 2.75rem;
+  }
+
+  .quickstart {
+    padding-top: 0.625rem;
+  }
+
+  .quickstart .usage-guide-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .quickstart .usage-steps {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .quickstart .usage-step {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.375rem;
+    border: 1px solid hsl(var(--hero-line) / 0.85);
+    border-radius: var(--radius-lg);
+  }
+
+  .quickstart .usage-step:first-child {
+    border-top: 1px solid hsl(var(--hero-line) / 0.85);
+  }
+
+  .quickstart .step-number {
+    line-height: 1.25rem;
+  }
+
+  .quickstart .step-title {
+    @apply text-[0.8125rem];
+    white-space: nowrap;
+  }
+
+  .quickstart .step-desc {
+    display: none;
   }
 }
 

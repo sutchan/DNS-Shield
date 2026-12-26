@@ -43,8 +43,16 @@
 
 ## 二、待办任务（未完成，按优先级排序）
 
-> **任务合计：0 项**（T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
+> **任务合计：1 项**（T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
 > 若后续新增任务，每条仍须含「目标 / 责任人 / 计划完成时间（绝对日期）/ 影响范围 / 验收标准」。
+
+### UI-AUDIT-01 · 线上应用页 UI 系统审查与 P1+P2 改进落实
+
+- **目标**：按视觉层级/配色对比度/字体间距/导航交互/响应式/控件可用性/加载与错误提示/无障碍 8 维度审查 `https://dns.appti.cn/`，并落实 P1（移动端 Hero 与首屏效率、44px 触控目标、桌面首屏主操作、设置弹窗主题与语言可见性）+ P2（字号阶梯、统计条网格、分类筛选说明、URL 错误文案拆分、表单内常驻错误、预览横向滚动提示与打印兼容）。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **影响范围**：`src/styles/*.css`、`src/components/{FlowViz,SettingsPanel,SettingsForm,CategoryFilter,UrlSection,InputPanel,OutputPreview}.tsx`、`src/hooks/{useUrlManager,useHomeController}.ts`、`src/locales/*.json`、测试与版本/文档产物。
+- **验收标准**：桌面 1440×900 与移动 390×844 实测首屏与触控改善；浅/深主题核心对比度仍 ≥4.5:1；`npm run verify:local -- --full` 与 `check:a11y` 全通过；版本与文档同步一致。
 > **唯一来源纪律**：任何位置的任务型表述（审计报告「修：」、优化方案 O-xx、FAQ「待评估/待验证」、源码 TODO 等）必须在本文件登记；原位置只保留证据与方案，不维护第二份状态（见 SPEC §5.3）。
 
 

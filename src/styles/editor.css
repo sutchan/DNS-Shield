@@ -1,6 +1,7 @@
-/* src/styles/editor.css v3.23.26 — 输入/输出共用的代码编辑器、行号槽、预览与空态
+/* src/styles/editor.css v3.23.35 — 输入/输出共用的代码编辑器、行号槽、预览与空态
    方向：编辑器为凹陷「代码纸」表面（--code-bg），行号槽位细线分隔；
-   自 v3.23.26 由 input.css 拆出（原文件超 200 行），URL/预设/分类样式留在 input.css。 */
+   自 v3.23.26 由 input.css 拆出（原文件超 200 行），URL/预设/分类样式留在 input.css。
+   v3.23.35：桌面/窄屏收敛编辑器高度让主操作更早可见，补预览横向滚动提示与打印兼容。 */
 
 /* ============================================
    Editor（输入/输出共用）
@@ -139,4 +140,59 @@
 .editor-actions #parse-btn {
   font-weight: 600;
   min-width: 6.5rem;
+}
+
+/* v3.23.35：视口自适应高度，使「生成规则 / 下载」主操作更早进入首屏；
+   行号槽 static 渲染全量行号，容器裁剪不影响滚动与行号同步。 */
+@media (min-width: 1024px) {
+  .editor-container,
+  .editor-wrapper {
+    height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .editor-container,
+  .editor-wrapper {
+    height: 360px;
+  }
+
+  .editor-actions {
+    gap: 0.5rem;
+  }
+
+  .editor-actions button,
+  #output-actions button {
+    min-height: 2.75rem;
+  }
+}
+
+/* 预览横向可滚动提示：仅在内容实际溢出时出现，右下角不遮挡规则正文 */
+.preview-scroll-hint {
+  @apply pointer-events-none absolute bottom-2 right-3 z-10 rounded-md px-2 py-1 text-[0.75rem];
+  background: hsl(var(--card) / 0.92);
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* 打印/整页输出时虚拟列表只挂载可视切片，用静态副本替代以保证内容完整 */
+.print-only-preview {
+  display: none;
+}
+
+@media print {
+  .editor-preview.is-virtualized,
+  .preview-scroll-hint {
+    display: none !important;
+  }
+
+  .print-only-preview {
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+    color: hsl(var(--code-fg));
+  }
 }
