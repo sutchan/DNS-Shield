@@ -742,3 +742,15 @@
 - **影响范围**：`src/components/{google-analytics,OutputPanel.parts,OutputPanel,InputPanel,SettingsPanel,RuleTesterModal,ScriptGeneratorModal,UrlSection,Footer}.tsx`、`src/components/OutputPanel.types.ts`、`src/app/{Home,layout}.tsx`、`src/styles/{skeleton,stats,output,editor}.css`、`src/locales/*.json`、`e2e/ui-regression.spec.ts`、单元测试、版本与文档。
 - **验收标准**：`npm run verify:local -- --full`、`check:locales`、`check:doc-facts`、`check:task-drift`、`check:openapi`、`sync-facts --check` 全通过；Playwright 17/17（axe 4 + 视觉契约 6 + UI 回归 7）；全量单测 85 套件 / 525 用例；覆盖率四层门槛保持达标。
 - **完成摘要**：纯图标按钮补齐描述性 `title`；新增 `skeleton.css` 与统计条/输出读数带/预览区加载骨架（`aria-busy`、固定最小高度、`prefers-reduced-motion` 降级）；GA4 `/gtag/js` 失败 `onError` 静默降级（`AnalyticsScripts` 卸载脚本并跳过初始化）；页脚 `/about/` Link 加 `prefetch={false}` 消除预取重复预加载全局 CSS 的 unused-preload 警告；`psDomains` 改「域名合计」并附「黑名单 + 白名单 + 改道」拆分 `title` / 读屏说明（16 语同步，键数仍 218）；移动端工具栏图标按钮宽高 44px、桌面编辑器 280px；新增 `e2e/ui-regression.spec.ts`、`OutputPanel.parts.test.ts`、`google-analytics.test.ts`，全量测试 **85 套件 / 525 用例**、覆盖率 94.39 / 88.15 / 95.63 / 96.44，Playwright 17/17 通过。
+
+## 二十六、UI-FOOTER-01 页脚版本号与构建编号并入导航链接同排归档（v3.23.37，2026-12-26）
+
+> 自本轮工作记录归档；完成后 `docs/tasks.md` 未完成任务为 **0 项**。当前指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **目标**：优化页脚区，把版本号 + build 号（`#version-display`）从独立第二行合并到页脚菜单链接同一行，保持版本格式、对比度与触控尺寸不回退。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **实际完成时间**：2026-12-26
+- **影响范围**：`src/components/Footer.tsx`、`src/styles/footer.css`、`e2e/ui-regression.spec.ts`、版本三源与文档。
+- **验收标准**：桌面 1440×900 页脚版本号与链接组同带（中心纵坐标偏差 ≤4px）且版本在链接右侧；移动端 390×844 无横向溢出且页脚链接 ≥44×44；`npm run verify:local -- --full`、`check:locales`、`check:doc-facts`、`check:task-drift`、`check:openapi`、`sync-facts --check` 全通过；Playwright 19/19；全量单测 85 套件 / 525 用例。
+- **完成摘要**：`footer.css` 将 `.footer-content` / `.footer-top` 断点由 `sm`（640px）调整为 `md`（768px），≥768px 单行两端对齐（左侧「站内帮助 / 项目社区」两组链接成簇、组间距 24px，右侧等宽版本串 `#version-display`），<768px 纵向居中堆叠；`.footer-meta` 增 `shrink-0`、`.footer-version` 增 `whitespace-nowrap`；本地按 1440/1280/1024/900/768/640/600/390/360 实测断点坐标与 `scrollWidth`；`e2e/ui-regression.spec.ts` 新增桌面「左链接右版本同排」与移动端「版本号换行居中且无溢出」2 条断言（7 → 9），Playwright 19/19 通过；同步 `docs/SPEC.md` §4.4 页脚布局、§8.1 排布说明、目录 e2e 描述、`CHANGELOG.md` v3.23.37 与 12 格式产物头（版本 3.23.37）。

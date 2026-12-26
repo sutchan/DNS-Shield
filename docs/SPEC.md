@@ -260,7 +260,7 @@ dns-shield/
 │       ├── lineSlice.ts           # 行偏移表与按需行切片（虚拟预览，v3.23.26）
 │       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
 │       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
-├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径回归，npm run check:a11y）
+├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径/页脚同排回归，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
 ├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
 ├── .gitattributes                  # Git 行尾与属性配置
@@ -397,6 +397,7 @@ dns-shield/
 | 统计口径 | 输入区 `#stats-bar` 只展示**输入解析结果**，输出区 `#preview-stats` 只展示**产物统计**；不得重复呈现黑名单/白名单/改道，行数标签须写清口径（输入行 vs 规则行）；输出读数带域名数标签为「域名合计」（`psDomains`），数值 = 黑名单 + 白名单 + 改道，并在 `#preview-stat-domains` 的 `title` 与 `.sr-only` 给出拆分说明，避免与规则文件头「唯一域名」（仅黑名单）混淆（v3.23.36）；`merge-info` 已移除（v3.19.0） |
 | 引导与折叠 | Hero 快速入门三步必须是可聚焦锚点（分别定位 `#source-editor` / `#output-format-select-btn` / `#download-btn`）；FAQ 用 `details/summary` 折叠且答案保留在 SSR HTML；折叠控件用 Lucide 图标而非字符（v3.19.0） |
 | 主题入口 | 仅在设置弹窗「外观」分组内提供明暗二态分段控件（`#theme-seg-light` / `#theme-seg-dark`，主题偏好初始化只读，用户显式切换才写盘）；`v3.22.1` 起顶栏已移除 `#theme-toggle-btn` 与语言下拉，只保留「分享 / 设置」入口；`v3.23.35` 起语言与外观分组上移至弹窗首屏可见区（见 CHANGELOG v3.22.1 / v3.23.35） |
+| 页脚布局 | 版本号 + 构建编号（`#version-display`）与页脚导航链接同排，不单独占第二行：≥768px（`md`）单行两端对齐——左侧「站内帮助 / 项目社区」两组链接成簇（组间距 24px），右侧等宽版本串（`#footer-meta` 内）；<768px 纵向居中堆叠；版本串 `white-space: nowrap` 不折行，窄屏无横向溢出且链接保持 44px 触控高度（v3.23.37） |
 | 触控与响应式 | 移动端（≤767px）交互控件最小触控目标 44px（`min-height: 2.75rem`：Hero CTA、快速入门步骤、预设/分类芯片、URL 操作与移除按钮、编辑器操作按钮、格式下拉、页脚链接、设置弹窗关闭/语言/主题/选项）；Hero 移动端压缩留白且三步改横排紧凑卡片（标题 sr-only 保留语义）；桌面（≥1024px）收紧顶栏/Hero/面板/预设与筛选区间距并将编辑器高度收敛为 280px，使「生成规则」主操作在 1440×900 首屏可见；统计条窄屏 3 列栅格（v3.23.35 / v3.23.36） |
 | 表单错误与校验反馈 | URL 校验区分 `urlEnter` / `invalidUrl` / `urlHostNotAllowed`（`src/utils/urlValidation.ts` 纯函数），输入框下方 `#url-error` 常驻错误并关联 `aria-invalid` / `aria-errormessage` / `aria-describedby`，输入变更即清除；帮助文案 `#url-help` 常驻可见（v3.23.35） |
 | 预览提示与打印 | 规则预览横向溢出时右下角显示 `preview-scroll-hint` 提示；预览容器可聚焦（`tabIndex=0` + 内描边焦点环）；打印时隐藏虚拟列表与提示，改由 `print-only-preview` 静态副本完整展开（≤20 万字符，v3.23.35） |
@@ -562,6 +563,7 @@ V{APP_VERSION}· build {NEXT_PUBLIC_BUILD_ID}
 - **版本号**：取自 `src/config/version.ts` 的 `APP_VERSION`（单一来源，派生自 `package.json`），与 `next.config.js` 的 `env.version` 一致。
 - **构建编号（build）**：格式 **`yymmddhhmm`（2 位年 + 月日时分）**，例如 `2611061430`；由 `next.config.js` 的 `buildTimeId()` 在构建时生成并注入客户端环境变量 `NEXT_PUBLIC_BUILD_ID`。CI 可覆盖该值以反映真实构建时间。
 - **回退**：`NEXT_PUBLIC_BUILD_ID` 缺失时（如静态导出场景），页脚回退为版本号，保证始终有可识别标识。
+- **排布**：版本号与构建编号展示位（`#version-display`）与页脚导航链接同一行：≥768px 左链接右版本、单行两端对齐；窄屏纵向居中换行（布局约定见 §4.4「页脚布局」，v3.23.37）。
 - **发版核验**：页脚内容由 `env.version` + 运行时 `NEXT_PUBLIC_BUILD_ID` 驱动，**无需手改版本号**；但 `docs/tasks.md` 第五章「版本发布清单」**包含**页脚核验项（`V{APP_VERSION}· build {2 位年编号}`），发版时须逐项勾选。改动 `next.config.js` 的 `buildTimeId()` 或 `Footer.tsx` 展示格式时，须保持三者一致并同步本节与发布清单。
 
 ### 8.2 自动发布（CI 全绿后自动发版）

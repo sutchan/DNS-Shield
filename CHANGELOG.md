@@ -5,7 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.36 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.37 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.37] - 2026-12-26
+
+### Changed
+- 页脚版本号 + 构建编号（`#version-display`）由独立第二行（`#footer-meta` 居中独占一行）并入导航链接所在行：≥768px（`md`）单行两端对齐——左侧「站内帮助 / 项目社区」两组链接成簇（组间距 24px），右侧等宽版本串；<768px 保持纵向居中等宽堆叠，版本号 `white-space: nowrap` 不折行、窄屏无横向溢出，链接维持 44px 触控高度
+- `src/styles/footer.css`：`.footer-content` / `.footer-top` 断点由 `sm`（640px）调整为 `md`（768px），避免 640px 宽度下版本串被挤到第二行左对齐；`.footer-meta` 增加 `shrink-0`，版本串增加 `whitespace-nowrap`
+
+### Tests
+- `e2e/ui-regression.spec.ts` 新增 2 条断言（7 → 9）：桌面 1440×900 页脚版本号与两组链接纵坐标同带（偏差 ≤4px）且版本位于链接右侧、无横向溢出；移动端 390×844 版本号换行居中且位于链接组下方、无横向溢出；Playwright 19/19 通过（axe 4 + 视觉契约 6 + UI 回归 9）；全量单测仍 **85 套件 / 525 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` §4.4（页脚布局约定）与 §8.1（排布说明）、目录树 e2e 描述；`docs/tasks.md` 第六十八轮与指标；本轮归档至 `docs/tasks-done.md` §二十六
 
 ## [3.23.36] - 2026-12-26
 

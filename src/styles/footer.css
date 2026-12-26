@@ -1,5 +1,5 @@
 /* src/styles/footer.css v3.23.37 — 页脚导航与版本展示
-   单行结构（≥640px）：左侧链接分组（站内帮助 / 项目社区）成簇，右侧版本 + 构建号；
+   单行结构（≥768px）：左侧链接分组（站内帮助 / 项目社区）成簇，右侧版本 + 构建号；
    窄屏纵向居中堆叠。版本编号使用等宽字体、完整 --muted-foreground 对比度（禁止叠透明度）。
    v3.23.35：窄屏页脚链接触控高度提升至 44px。
    v3.23.37：版本号由独立第二行并入链接行，桌面左链接右版本、单行两端对齐。 */
@@ -9,11 +9,11 @@
 }
 
 .footer-content {
-  @apply flex flex-col items-center gap-3 border-t border-border pt-5 pb-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6 sm:gap-y-2;
+  @apply flex flex-col items-center gap-3 border-t border-border pt-5 pb-1 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-6 md:gap-y-2;
 }
 
 .footer-top {
-  @apply flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-start sm:gap-x-6 sm:gap-y-1;
+  @apply flex w-full flex-col items-center gap-3 md:w-auto md:flex-row md:flex-wrap md:justify-start md:gap-x-6 md:gap-y-1;
 }
 
 .footer-group {
