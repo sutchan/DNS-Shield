@@ -1,6 +1,7 @@
-// src/components/Footer.tsx v3.23.36
+// src/components/Footer.tsx v3.23.37
 // v3.20.0：新增「关于与 FAQ」入口，指向 /about/ 独立事实页。
-// v3.22.2：页脚排版重构——链接按「站内帮助 / 项目社区」分组，版本与构建号独立第二行。
+// v3.22.2：页脚排版重构——链接按「站内帮助 / 项目社区」分组，版本与构建号置于独立元信息容器。
+// v3.23.37：版本号 + 构建号与导航链接合并同一行（≥640px 左链接右版本、两端对齐；窄屏纵向居中换行）。
 'use client';
 import React from 'react';
 import Link from 'next/link';
@@ -99,7 +100,7 @@ const Footer = React.memo(function Footer({
           </div>
         </nav>
 
-        {/* 构建元信息独立成行，与导航链接分开 */}
+        {/* 构建元信息：与 #footer-top 在 .footer-content 内同行，桌面靠右、窄屏换行居中 */}
         <div className="footer-meta" id="footer-meta">
           <span className="footer-version" id="version-display" aria-label={`${t.versionLabel} V${version}· build ${buildId}`}>V{version}· build {buildId}</span>
         </div>
