@@ -1,4 +1,4 @@
-# DNS Shield 文档事实配置 · 文档集版本 v3.23.39 · 最后审查 2026-12-26
+# DNS Shield 文档事实配置 · 文档集版本 v3.23.40 · 最后审查 2026-12-26
 # 版本权威源：package.json；本文件 version 字段由 scripts/sync-facts.mjs 守护
 schema: spec-driven
 lastReviewed: "2026-12-26"
@@ -77,4 +77,4 @@ components:
       file: "src/components/ui/Toast.tsx"
       parts: ["Toast", "toast"]
 
-version: "3.23.39"
+version: "3.23.40"

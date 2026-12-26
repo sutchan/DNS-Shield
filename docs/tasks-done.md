@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-26T23:55:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
+> **本次同步时间戳：2026-12-27T00:20:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -947,3 +947,15 @@
 - **影响范围**：`scripts/checks/check-online-consistency.mjs`、`.github/workflows/online-consistency.yml`、`PROMPT.md`、`docs/SPEC.md` §7.2。
 - **验收标准**：巡检校验 `#version-display` 文本匹配 `^V\d+\.\d+\.\d+· build \d{10}$`、`<meta name="version">` 与页脚版本一致、`#footer-content` 内同时含 `#footer-top` 与 `#footer-meta` 且版本号位于 `#footer-meta`；线上实跑通过，格式错误 / 缺 meta / meta 不一致 / 结构异常四类 mock 负例均以退出码 1 拦截。
 - **完成摘要**：`check-online-consistency.mjs` 版本检查由全文正则升级为结构化解析（去 HTML 注释与标签后校验 `#version-display` 文本与 `meta`，并检查页脚同排结构信号）；本机对 `https://dns.appti.cn` 实跑通过（v3.23.38），本地 HTTP mock 4 个负例全部按预期失败退出；`online-consistency.yml` 注释、`PROMPT.md` 与 `SPEC` §7.2 说明同步。
+
+## 二十九、REL-ONLINE-01 发版后自动线上巡检归档（v3.23.40，2026-12-26）
+
+> 用户选择建议「发布后自动线上巡检」后实施并归档；`docs/tasks.md` 未完成任务为 **0 项**，实时指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **目标**：每次发版后自动确认线上版本 / 页脚同排结构 / 数据产物与仓库一致，不必等次日定时巡检或人工复核。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **实际完成时间**：2026-12-26
+- **影响范围**：`.github/workflows/release.yml`、`docs/SPEC.md` §7.2、`PROMPT.md`、`CHANGELOG.md`、版本三源与文档头元数据。
+- **验收标准**：`release.yml` 创建 GitHub Release 后自动运行 `check-online-consistency.mjs`（部署传播轮询最长 3 分钟、结果写入 job summary，仍不一致则工作流失败告警）；v3.23.40 发布链路 CI → Deploy → Release 全绿且该步骤通过；线上 `https://dns.appti.cn` 为 `V3.23.40· build <10 位>` 且页面结构 / 数据一致。
+- **完成摘要**：`release.yml` 新增「Verify online consistency after release」步骤（仅新版本发布时执行，12 次 × 15 秒轮询，日志写入 `$RUNNER_TEMP/online-check.log` 与 `$GITHUB_STEP_SUMMARY`，12 次失败则 `::error::` 退出 1）；v3.23.39 实际发布链路复核为 CI run `51972653088` success → Deploy run `51972856960` success → Release run `51972882610` success（tag `v3.23.39`，14 资产），线上 `V3.23.39· build 2612261606` 桌面 1440×900 页脚链接/版本同排（纵坐标 899）且移动端 390×844 换行居中无横向溢出；`docs/SPEC.md` §7.2 与 `PROMPT.md` 同步说明；版本升至 v3.23.40 并同步展示位、文档头元数据与 12 格式产物头。

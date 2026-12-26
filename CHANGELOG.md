@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.39 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.40 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.40] - 2026-12-26
+
+### Added
+- `release.yml` 新增「Verify online consistency after release」步骤（v3.23.40）：创建 GitHub Release 后自动轮询 `check-online-consistency.mjs`（12 次 × 15 秒，最长 3 分钟等待部署传播），严格校验线上首页页脚版本 / `meta version` / 同排结构与数据产物一致，结果写入 job summary；12 次仍不通过则令发布工作流失败告警
+- 发版后线上巡检自动闭环：v3.23.39 发布链路（CI → Deploy → Release，tag `v3.23.39` + 14 资产）已验证全绿，线上 `https://dns.appti.cn` 为 `V3.23.39· build 2612261606`，实测桌面 1440×900 页脚链接与版本同排（纵坐标均为 899、版本位于右侧）且移动端 390×844 换行居中无横向溢出
+- 本轮 `REL-ONLINE-01` 归档至 `docs/tasks-done.md` §二十九
+
+### Docs
+- 版本三源（`package.json` / `package-lock.json` / `src/config/version.ts`）、`docs/openapi.yaml`、12 处文档展示位、活跃文档头部元数据与 12 格式产物头统一升至 v3.23.40
+- `docs/SPEC.md` §7.2 与 `PROMPT.md` 同步发版后自动线上巡检说明；`docs/tasks.md` §一 / §二与 `docs/tasks-done.md` §二十九同步
 
 ## [3.23.39] - 2026-12-26
 
