@@ -1,4 +1,4 @@
-// src/components/Footer.tsx v3.23.2
+// src/components/Footer.tsx v3.23.36
 // v3.20.0：新增「关于与 FAQ」入口，指向 /about/ 独立事实页。
 // v3.22.2：页脚排版重构——链接按「站内帮助 / 项目社区」分组，版本与构建号独立第二行。
 'use client';
@@ -36,7 +36,8 @@ const Footer = React.memo(function Footer({
         <nav className="footer-top" id="footer-top">
           {/* 站内帮助 */}
           <div className="footer-group" id="footer-group-help">
-            <Link href="/about/" className="footer-link" id="about-link">
+            {/* prefetch=false：避免 Next 预取 /about 时重复预加载全局 CSS 触发浏览器 unused-preload 警告 */}
+            <Link href="/about/" className="footer-link" id="about-link" prefetch={false}>
               {t.aboutLink ?? '关于与 FAQ'}
             </Link>
             <button

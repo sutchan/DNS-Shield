@@ -1,16 +1,16 @@
-// src/hooks/useUrlManager.ts v3.23.35
+// src/hooks/useUrlManager.ts v3.23.36
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';
 import { generateLineNumbers } from './useLineNumbers';
 import { config, presetMirrors, type PresetName } from '../config/index';
-import { ALLOWED_FETCH_HOSTS } from '../config/fetchHosts';
-import { isAllowedFetchUrl, isSameOriginPath } from '../utils/fetchGuards';
+import {
+  classifyBatchUrlError,
+  classifyUrlError,
+  isAllowedClientUrl,
+  type UrlErrorCode
+} from '../utils/urlValidation';
 import { useLoading, throwIfAborted } from './useLoading';
-
-// 客户端可请求的 URL：同源相对路径（内置 /domains.txt）或 https host 白名单
-const isAllowedClientUrl = (url: string): boolean =>
-  isSameOriginPath(url) || isAllowedFetchUrl(url, ALLOWED_FETCH_HOSTS);
 
 export const useUrlManager = (
   setSourceInput: (value: string) => void,
@@ -20,6 +20,7 @@ export const useUrlManager = (
 ) => {
   const [urls, setUrls] = useState<string[]>([]);
   const [activePreset, setActivePreset] = useState('builtin');
+  const [urlErrorCode, setUrlErrorCode] = useState<UrlErrorCode>(null);
   // 受控 URL 输入框状态：避免非受控 defaultValue 导致清空/回显不同步
   const [urlInput, setUrlInput] = useState(config.domainsUrl);
 
@@ -39,16 +40,16 @@ export const useUrlManager = (
   const validateUrlInput = useCallback((): { isValid: boolean; url?: string } => {
     const url = urlInput.trim();
     if (!url) {
+      setUrlErrorCode('urlEnter');
       showToast('urlEnter');
       return { isValid: false };
     }
-    // T-AUD-M02：自定义 URL 复用服务端聚合脚本同一套 host 白名单判定，
-    // 非 https 或不在白名单内的 host 一律拒绝，并复用既有 invalidUrl 提示。
-    if (!isAllowedClientUrl(url)) {
-      showToast('invalidUrl');
-      return { isValid: false };
-    }
-    return { isValid: true, url };
+    // T-AUD-M02 + v3.23.35：自定义 URL 复用同一套 host 白名单判定；
+    // 区分「语法/协议非法」与「域名不在允许列表」，避免安全限制被误报为格式错误。
+    const code = classifyUrlError(url);
+    setUrlErrorCode(code);
+    if (code) showToast(code);
+    return code ? { isValid: false } : { isValid: true, url };
   }, [urlInput, showToast]);
 
   // 加载预设（多镜像降级：主源失败时自动尝试后续镜像）
@@ -140,10 +141,13 @@ export const useUrlManager = (
     const validUrls = urls.filter(isAllowedClientUrl);
 
     if (validUrls.length === 0) {
-      showToast('invalidUrl');
+      const code = classifyBatchUrlError(urls);
+      setUrlErrorCode(code);
+      showToast(code);
       return;
     }
 
+    setUrlErrorCode(null);
     if (validUrls.length < urls.length) {
       showToast('invalidUrlsFiltered', { count: urls.length - validUrls.length });
     }
@@ -183,6 +187,8 @@ export const useUrlManager = (
     activePreset,
     urlInput,
     setUrlInput,
+    urlErrorCode,
+    clearUrlError: () => setUrlErrorCode(null),
     loadPreset,
     fetchFromUrl,
     addUrl,

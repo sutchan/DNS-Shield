@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T06:35:02.497Z",
+  "generatedAt": "2026-12-26T13:03:36.105Z",
   "source": "src/locales/zh-cn.json",
-  "keyCount": 215,
+  "keyCount": 218,
   "keys": [
     "aboutLink",
     "addUrl",
@@ -20,6 +20,7 @@
     "category.neohosts",
     "category.stevenblack",
     "category.youslist",
+    "categoryFilterHint",
     "changelogLabel",
     "changelogLinkAria",
     "clashFormat",
@@ -128,6 +129,7 @@
     "presetBuiltin",
     "presetLabel",
     "previewPlaceholder",
+    "previewScrollHint",
     "projectName",
     "psDomains",
     "psFormat",
@@ -204,6 +206,7 @@
     "urlActionsAria",
     "urlHelp",
     "urlHint",
+    "urlHostNotAllowed",
     "urlImportToggle",
     "urlListAria",
     "urlPlaceholder",

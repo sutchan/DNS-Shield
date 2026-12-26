@@ -1,4 +1,4 @@
-// src/components/__tests__/InputPanel.loading.test.ts v3.23.29
+// src/components/__tests__/InputPanel.loading.test.ts v3.23.36
 // 首屏加载态契约：加载中统计区以占位符「—」替代 0，并展示加载提示，编辑器显示加载遮罩；
 // 加载完成后恢复真实统计、移除加载提示与遮罩。防止「先显示 0 再跳变为真实值」的闪变回归。
 // @vitest-environment jsdom
@@ -32,6 +32,8 @@ const makeProps = (overrides: Partial<InputPanelProps> = {}): InputPanelProps =>
   sourceTextareaRef: { current: null },
   urlInput: '',
   setUrlInput: vi.fn(),
+  urlErrorCode: null,
+  clearUrlError: vi.fn(),
   toggleSection: vi.fn(),
   handleSourceInput: vi.fn(),
   syncScroll: vi.fn(),
@@ -91,6 +93,8 @@ describe('InputPanel · 首屏加载态', () => {
     const { host, unmount } = renderPanel(makeProps({ isLoading: true }));
     expect(host.querySelector('#stats-bar')?.getAttribute('aria-busy')).toBe('true');
     expect(host.querySelector('#stat-domains')?.textContent).toBe('—');
+    expect(host.querySelector('#stats-bar')?.querySelectorAll('.stat-skeleton').length).toBe(6);
+    expect(host.querySelector('#stats-loading')?.classList.contains('sr-only')).toBe(true);
     expect(host.querySelector('#stats-loading')).not.toBeNull();
     expect(host.querySelector('#editor-loading')).not.toBeNull();
     expect(host.querySelector('#source-editor')?.getAttribute('aria-busy')).toBe('true');
@@ -105,6 +109,65 @@ describe('InputPanel · 首屏加载态', () => {
     expect(host.querySelector('#stats-loading')).toBeNull();
     expect(host.querySelector('#editor-loading')).toBeNull();
     expect(host.querySelector('#source-editor')?.getAttribute('aria-busy')).toBe('false');
+    unmount();
+  });
+});
+
+describe('InputPanel · URL 错误常驻与分类说明（v3.23.35）', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+    vi.clearAllMocks();
+  });
+
+  it('host 不在白名单时输入框下方常驻错误并关联 aria-invalid / aria-errormessage', () => {
+    const clearUrlError = vi.fn();
+    const { host, unmount } = renderPanel(makeProps({
+      urlErrorCode: 'urlHostNotAllowed',
+      clearUrlError
+    }));
+    const input = host.querySelector('#url-input')!;
+    const error = host.querySelector('#url-error')!;
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.getAttribute('aria-errormessage')).toBe('url-error');
+    expect(input.getAttribute('aria-describedby')).toContain('url-error');
+    expect(error.getAttribute('role')).toBe('alert');
+    expect(error.textContent).toContain('不在允许列表');
+
+    act(() => {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // React 受控输入需经原生 setter 触发变更
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    act(() => {
+      setter?.call(input, 'https://raw.githubusercontent.com/ok.txt');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(clearUrlError).toHaveBeenCalled();
+    unmount();
+  });
+
+  it('无效格式与空输入分别展示对应常驻文案', () => {
+    const invalid = renderPanel(makeProps({ urlErrorCode: 'invalidUrl' }));
+    expect(invalid.host.querySelector('#url-error')?.textContent).toContain('有效');
+    invalid.unmount();
+
+    const empty = renderPanel(makeProps({ urlErrorCode: 'urlEnter' }));
+    expect(empty.host.querySelector('#url-error')?.textContent).toContain('URL');
+    empty.unmount();
+  });
+
+  it('分类筛选渲染口径说明并对 0 计数做弱化标记', () => {
+    const index = new Map([['a.example.com', new Set(['curated' as const])]]);
+    const { host, unmount } = renderPanel(makeProps({
+      categoryAvailable: true,
+      categoryIndex: index
+    }));
+    const group = host.querySelector('#category-filter')!;
+    expect(group.getAttribute('aria-label')).toContain('上游来源');
+    expect(group.getAttribute('aria-describedby')).toBe('category-filter-hint');
+    expect(host.querySelector('#category-filter-hint')?.textContent).toContain('命中数');
+    expect(host.querySelector('#category-adguard-btn .category-chip-count')?.className).toContain('zero');
+    expect(host.querySelector('#category-curated-btn .category-chip-count')?.className).not.toContain('zero');
     unmount();
   });
 });

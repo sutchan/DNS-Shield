@@ -1,8 +1,9 @@
-/* src/styles/tokens.css v3.23.26 — 设计令牌（HSL 通道值、字体栈、圆角、滚动条）
+/* src/styles/tokens.css v3.23.36 — 设计令牌（HSL 通道值、字体栈、圆角、滚动条）
    设计方向「信号控制台」：深墨色仪表顶罩 Hero + 浅色纸质工作台；
    唯一强调色为品牌钴蓝，等宽字体只用于数据/代码/版本号；圆角收紧至 4–12px。
    自 v3.23.26 由 src/app/globals.css 拆出（原文件超 200 行），
-   由 app/layout.tsx 在 globals.css 之前 side-effect 导入（未分层，.dark 覆盖 :root）。 */
+   由 app/layout.tsx 在 globals.css 之前 side-effect 导入（未分层，.dark 覆盖 :root）。
+   v3.23.35：补充字号阶梯令牌（--fs-*），收敛 12/13/14px 混用。 */
 
 :root {
   /* --- Color tokens (HSL) --- */
@@ -74,6 +75,13 @@
   --radius-2xl: 0.75rem;
 
   /* --- Typography tokens --- */
+  /* 字号阶梯（v3.23.35）：caption 12 / secondary 13 / body 14 / lead 15 / h2 18 / h1 28–36 */
+  --fs-caption: 0.75rem;
+  --fs-secondary: 0.8125rem;
+  --fs-body: 0.875rem;
+  --fs-lead: 0.9375rem;
+  --fs-h2: 1.125rem;
+  --fs-h1: clamp(1.75rem, 1.15rem + 2.4vw, 2.25rem);
   /* 字体策略：不加载任何外部字体。next/font/google 在构建期会请求
      fonts.googleapis.com，EdgeOne / CI 等离线构建环境取不到 CSS 时
      next/font loader 会抛 TypeError（null[1]）导致 next build 失败。

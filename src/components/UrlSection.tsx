@@ -1,4 +1,4 @@
-// src/components/UrlSection.tsx v3.23.0
+// src/components/UrlSection.tsx v3.23.36
 // URL 导入区域组件 —— 从 InputPanel 拆分
 // DOM id 统一为 kebab-case 语义命名（url-input / url-list）。
 // v3.20.1：折叠时给容器加 inert，阻止 Tab 进入不可见控件（诊断 P1-8 幽灵焦点）。
@@ -7,6 +7,8 @@
 // （HTML 语义等价、React 18/19 均正确渲染为 inert=""），并用局部类型声明保持 tsc 通过。
 // v3.23.0：升级 React 19 后 HTMLAttributes 已正式声明 `inert?: boolean`，运行时也不再
 // 告警；本地 InertDivProps 垫片与空字符串写法一并移除，直接传布尔值。
+// v3.23.35：URL 校验错误在输入框下方常驻显示并关联 aria-invalid / aria-errormessage，
+// 帮助文案改为可见；区分「格式无效」与「host 不在允许列表」。
 'use client';
 import * as React from 'react';
 import { X, Link, ExternalLink } from 'lucide-react';
@@ -14,6 +16,7 @@ import { Button } from './ui/Button';
 import { Input } from './ui/Input';
 import { Badge } from './ui/Badge';
 import { Translation } from '../types';
+import type { UrlErrorCode } from '../utils/urlValidation';
 import { useT } from '../context/AppContext';
 
 interface UrlSectionProps {
@@ -21,6 +24,8 @@ interface UrlSectionProps {
   urls: string[];
   urlInput: string;
   setUrlInput: (value: string) => void;
+  urlErrorCode: UrlErrorCode;
+  clearUrlError: () => void;
   fetchFromUrl: () => void;
   addUrl: () => void;
   sortUrls: () => void;
@@ -77,6 +82,8 @@ const UrlSection: React.FC<UrlSectionProps> = ({
   urls,
   urlInput,
   setUrlInput,
+  urlErrorCode,
+  clearUrlError,
   fetchFromUrl,
   addUrl,
   sortUrls,
@@ -107,9 +114,14 @@ const UrlSection: React.FC<UrlSectionProps> = ({
           type="text"
           id="url-input"
           value={urlInput}
-          onChange={(e) => setUrlInput(e.target.value)}
+          onChange={(e) => {
+            setUrlInput(e.target.value);
+            if (urlErrorCode) clearUrlError();
+          }}
           placeholder={t.urlPlaceholder}
-          aria-describedby="url-help"
+          aria-invalid={Boolean(urlErrorCode) || undefined}
+          aria-errormessage={urlErrorCode ? 'url-error' : undefined}
+          aria-describedby={urlErrorCode ? 'url-help url-error' : 'url-help'}
           className="url-input"
         />
         <Button type="button" variant="default" size="sm" onClick={fetchFromUrl} id="fetch-url-btn" aria-describedby="url-help">
@@ -117,7 +129,16 @@ const UrlSection: React.FC<UrlSectionProps> = ({
           {t.fetchBtn}
         </Button>
       </div>
-      <div id="url-help" className="sr-only">{t.urlHelp}</div>
+      <p id="url-help" className="url-help">{t.urlHelp}</p>
+      {urlErrorCode && (
+        <p className="url-error" id="url-error" role="alert">
+          {urlErrorCode === 'urlHostNotAllowed'
+            ? t.urlHostNotAllowed
+            : urlErrorCode === 'urlEnter'
+              ? t.toast.urlEnter
+              : t.toast.invalidUrl}
+        </p>
+      )}
 
       {/* URL 操作按钮 */}
       <div className="url-actions" id="url-actions" role="group" aria-label={t.urlActionsAria}>
@@ -140,6 +161,7 @@ const UrlSection: React.FC<UrlSectionProps> = ({
                 id={`url-remove-btn-${index}`}
                 onClick={() => setUrls(urls.filter((_: string, i: number) => i !== index))}
                 aria-label={t.removeUrlAria.replace('{url}', url)}
+                title={t.removeUrlAria.replace('{url}', url)}
               >
                 <X className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
               </Button>

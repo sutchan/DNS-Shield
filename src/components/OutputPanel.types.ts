@@ -1,4 +1,4 @@
-// src/components/OutputPanel.types.ts v3.22.4
+// src/components/OutputPanel.types.ts v3.23.36
 // OutputPanel 的 props 契约（从主组件拆出，保持主文件 ≤200 行）。
 import type * as React from 'react';
 import type { Language, Settings as SettingsType, FormatType, ParsedData } from '../types';
@@ -7,6 +7,8 @@ export interface OutputPanelProps {
   /** 当前格式的规则文本（惰性生成，T-P1-06） */
   currentOutput: string;
   currentFormat: FormatType;
+  /** 首屏远端数据加载中：预览/统计以固定高度骨架屏占位 */
+  isLoading?: boolean;
   isSettingsOpen: boolean;
   onCloseSettings: () => void;
   settings: SettingsType;

@@ -1,4 +1,4 @@
-// src/components/InputPanel.tsx v3.23.29
+// src/components/InputPanel.tsx v3.23.36
 'use client';
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -19,6 +19,8 @@ const InputPanel: React.FC<InputPanelProps> = ({
   sourceTextareaRef,
   urlInput,
   setUrlInput,
+  urlErrorCode,
+  clearUrlError,
   toggleSection,
   handleSourceInput,
   syncScroll,
@@ -88,6 +90,8 @@ const InputPanel: React.FC<InputPanelProps> = ({
         urls={urls}
         urlInput={urlInput}
         setUrlInput={setUrlInput}
+        urlErrorCode={urlErrorCode}
+        clearUrlError={clearUrlError}
         fetchFromUrl={fetchFromUrl}
         addUrl={addUrl}
         sortUrls={sortUrls}
@@ -120,12 +124,21 @@ const InputPanel: React.FC<InputPanelProps> = ({
         {STAT_ITEMS.map(({ id, key, labelKey, dot }) => (
           <span key={id} className="stat-badge">
             {dot && <span className={`stat-dot ${dot}`} aria-hidden="true" />}
-            <span className="stat-value" id={id}>{isLoading ? '—' : stats[key]}</span>
+            <span className="stat-value" id={id}>
+              {isLoading ? (
+                <>
+                  <span className="skeleton-bar stat-skeleton" aria-hidden="true" />
+                  <span className="sr-only">—</span>
+                </>
+              ) : (
+                stats[key]
+              )}
+            </span>
             <span className="stat-label">{String(t[labelKey])}</span>
           </span>
         ))}
         {isLoading && (
-          <span className="stats-loading" id="stats-loading" role="status">
+          <span className="stats-loading sr-only" id="stats-loading" role="status">
             {String(t.toast.loading)}
           </span>
         )}

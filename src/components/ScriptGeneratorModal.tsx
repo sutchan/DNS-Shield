@@ -1,4 +1,4 @@
-// src/components/ScriptGeneratorModal.tsx v3.23.28
+// src/components/ScriptGeneratorModal.tsx v3.23.36
 // 路由器与 DNS 守护进程同步脚本生成弹窗
 'use client';
 import * as React from 'react';
@@ -77,6 +77,7 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
             className="guide-modal-close"
             id="script-generator-close-btn"
             aria-label={t.close}
+            title={t.close}
             ref={closeBtnRef}
           >
             <X className="w-4 h-4" aria-hidden="true" />

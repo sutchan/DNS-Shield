@@ -1,4 +1,4 @@
-// src/components/OutputPanel.tsx v3.23.26
+// src/components/OutputPanel.tsx v3.23.36
 // 输出面板：编排格式切换 / 设置弹窗 / 规则测试 / 路由器脚本 / 预览 / 操作按钮。
 // v3.15.5：格式切换控件改为单一「格式」下拉（FormatSelect），覆盖全部可见格式。
 // v3.17.2：工具栏移除设置按钮（保留 Header 入口 #settings-btn），onOpenSettings 随之移除。
@@ -19,6 +19,7 @@ const ScriptGeneratorModal = dynamic(() => import('./ScriptGeneratorModal'), { s
 import {
   FormatSelect,
   PreviewStats,
+  PreviewSkeleton,
   OutputToolbar,
   OutputActions,
 } from './OutputPanel.parts';
@@ -30,6 +31,7 @@ import type { OutputPanelProps } from './OutputPanel.types';
 const OutputPanel: React.FC<OutputPanelProps> = React.memo(({
   currentOutput,
   currentFormat,
+  isLoading = false,
   isSettingsOpen,
   onCloseSettings,
   settings,
@@ -76,6 +78,8 @@ const OutputPanel: React.FC<OutputPanelProps> = React.memo(({
   // v3.20.1：统计口径改用过滤后的数据，与当前生成的规则产物一致
   const statData = effectiveData ?? parsedData;
   const domainTotal = statData.domains.length + statData.whitelist.length + statData.customDns.length;
+  // 口径拆分：域名合计 = 黑名单 + 白名单 + 改道，展示在 title/读屏说明中，避免与文件头「唯一域名」混淆
+  const domainBreakdown = `${t.blacklistCount} ${statData.domains.length} · ${t.whitelistCount} ${statData.whitelist.length} · ${t.customDnsCount} ${statData.customDns.length}`;
 
   return (
     <section className="panel output-panel" id="output-panel" aria-labelledby="output-title">
@@ -136,19 +140,24 @@ const OutputPanel: React.FC<OutputPanelProps> = React.memo(({
           ruleLines={ruleLines}
           domainTotal={domainTotal}
           formatCount={visibleFormats.length}
+          isLoading={isLoading}
+          domainBreakdown={domainBreakdown}
           t={{ psFormat: t.psFormat, psLines: t.psLines, psDomains: t.psDomains, psFormats: t.psFormats }}
         />
 
         {/* Output Preview（超长文本启用虚拟渲染，见 OutputPreview） */}
-        <div className="editor-wrapper" id="output-preview-area">
+        <div className="editor-wrapper" id="output-preview-area" aria-busy={isLoading}>
           <div className="line-numbers" id="output-line-numbers" ref={outputLineNumbersRef} aria-hidden="true"></div>
-          {currentOutput ? (
+          {isLoading ? (
+            <PreviewSkeleton label={String(t.toast.loading)} />
+          ) : currentOutput ? (
             <OutputPreview
               content={currentOutput}
               scrollRef={outputPreviewRef}
               onScroll={syncOutputScroll}
               id="output-preview"
               ariaLabel={t.outputFormatAria.replace('{format}', currentFormat)}
+              scrollHint={t.previewScrollHint}
             />
           ) : (
             <EmptyState

@@ -1,4 +1,4 @@
-// src/app/Home.tsx v3.22.0
+// src/app/Home.tsx v3.23.36
 // 首页编排：仅负责组合布局与渲染，所有状态逻辑已抽离至 useHomeController（保持主文件 ≤200 行）。
 // 全局样式统一由 app/layout.tsx 导入（含拆分后的 src/styles/*.css），此处不再重复导入。
 // v3.19.1：GuideModal 改 next/dynamic 懒加载，移出首屏 bundle（默认关闭、按需下载）。
@@ -44,6 +44,8 @@ export default function Home() {
             sourceTextareaRef={c.sourceTextareaRef}
             urlInput={c.urlInput}
             setUrlInput={c.setUrlInput}
+            urlErrorCode={c.urlErrorCode}
+            clearUrlError={c.clearUrlError}
             toggleSection={c.toggleSection}
             handleSourceInput={c.handleSourceInput}
             syncScroll={c.syncScroll}
@@ -70,6 +72,7 @@ export default function Home() {
           <OutputPanel
             currentOutput={c.currentOutput}
             currentFormat={c.currentFormat}
+            isLoading={c.isLoading}
             isSettingsOpen={c.isSettingsOpen}
             onCloseSettings={c.closeSettings}
             settings={c.settings}

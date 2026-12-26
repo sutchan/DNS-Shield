@@ -1,0 +1,47 @@
+/* src/styles/preview.css v3.23.36 — 规则预览的滚动提示、焦点环与打印静态副本
+   自 editor.css 拆出以控制单文件行数（≤200 行），导入顺序位于 editor.css 之后。 */
+
+/* 预览横向可滚动提示：仅在内容实际溢出时出现，右下角不遮挡规则正文 */
+.preview-scroll-hint {
+  @apply pointer-events-none absolute bottom-2 right-3 z-10 rounded-md px-2 py-1 text-[0.75rem];
+  background: hsl(var(--card) / 0.92);
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* 预览容器可聚焦（键盘横向/纵向滚动），焦点环内描边避免被容器裁切 */
+.editor-preview:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+/* 打印/整页输出时虚拟列表只挂载可视切片，用静态副本替代以保证内容完整 */
+.print-only-preview {
+  display: none;
+}
+
+@media print {
+  .editor-preview.is-virtualized,
+  .preview-scroll-hint {
+    display: none !important;
+  }
+
+  /* 打印时释放固定高度与裁剪，让静态副本完整展开 */
+  .editor-container,
+  .editor-wrapper {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .print-only-preview {
+    display: block;
+    margin: 0;
+    padding: 0.75rem 0.75rem 0.75rem 3.25rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+    color: hsl(var(--code-fg));
+  }
+}

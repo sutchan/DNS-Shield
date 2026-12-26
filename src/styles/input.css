@@ -1,4 +1,4 @@
-/* src/styles/input.css v3.23.35 — URL 导入区、预设标签、分类筛选
+/* src/styles/input.css v3.23.36 — URL 导入区、预设标签、分类筛选
    方向：预设与分类标签统一 6px 圆角、30px 高，分类计数保持 12px；
    编辑器/预览样式自 v3.23.26 拆至 editor.css（原文件超 200 行）。
    v3.23.35：窄屏触控目标 ≥44px、12px 小字升至 13px 并补充分类筛选说明文案样式。 */
@@ -134,7 +134,7 @@
   background: hsl(var(--muted));
   color: inherit;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-caption);
   line-height: 1.25rem;
   font-variant-numeric: tabular-nums;
 }
@@ -145,7 +145,7 @@
 
 /* 分类筛选口径说明：解释芯片数字为上游命中数，避免 0 被误认为未加载 */
 .category-hint {
-  @apply w-full text-[0.8125rem] text-muted-foreground mb-1;
+  @apply w-full text-[0.8125rem] text-muted-foreground;
 }
 
 .category-chip-count.zero {
@@ -155,11 +155,22 @@
 /* v3.23.35：字号阶梯与窄屏触控目标统一 */
 .preset-tag,
 .category-chip {
-  font-size: 0.8125rem;
+  font-size: var(--fs-secondary);
 }
 
 .url-help {
-  @apply text-[0.8125rem] text-muted-foreground -mt-2 mb-3;
+  @apply text-[0.8125rem] text-muted-foreground -mt-2 mb-2;
+}
+
+/* 表单内常驻错误（role=alert）：与输入框紧邻，不依赖自动消失的 Toast */
+.url-error {
+  @apply text-[0.8125rem] mb-3;
+  color: hsl(var(--destructive));
+  line-height: 1.5;
+}
+
+.url-input-row #url-input[aria-invalid='true'] {
+  border-color: hsl(var(--destructive));
 }
 
 @media (max-width: 767px) {
@@ -184,5 +195,23 @@
     min-width: 2.75rem;
     width: 2.75rem;
     height: 2.75rem;
+  }
+}
+
+/* v3.23.35：桌面压缩预设/筛选区间距，为主操作在首屏可见让位 */
+@media (min-width: 1024px) {
+  .preset-section {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .category-filter {
+    margin-bottom: 0.625rem;
+    row-gap: 0.25rem;
+  }
+
+  .category-chip {
+    min-height: 1.625rem;
+    padding: 0.1875rem 0.5rem;
   }
 }

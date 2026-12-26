@@ -1,4 +1,4 @@
-// src/hooks/useHomeController.ts v3.23.32
+// src/hooks/useHomeController.ts v3.23.36
 // Home 页面的状态编排钩子：聚合所有领域钩子（主题/语言/域名数据/规则/URL/设置）
 // 与稳定交互回调，保持 Home.tsx 仅负责渲染。本地 UI 状态已抽离至 useHomeUiState，
 // 返回契约类型见 useHomeController.types.ts，公开渲染契约不变（Home.tsx 直接解构）。
@@ -24,7 +24,6 @@ export function useHomeController(): UseHomeControllerReturn {
   useEffect(() => {
     document.documentElement.lang = currentLang;
   }, [currentLang]);
-
   // 显示提示（useCallback 稳定引用，避免下游 hook 依赖链抖动触发重渲染）
   const showToast = useCallback((key: string, params?: Record<string, string | number>) => {
     const toastMessages = t.toast as unknown as Record<string, string>;
@@ -41,7 +40,6 @@ export function useHomeController(): UseHomeControllerReturn {
     }
     toast(message);
   }, [t, currentLang]);
-
   // 域名数据管理
   const {
     sourceInput,
@@ -61,7 +59,6 @@ export function useHomeController(): UseHomeControllerReturn {
     // v3.23.14：首屏域名源加载态（与下方 URL 操作加载态合并后透出给界面）
     isLoading: isDomainLoading,
   } = useDomainData(showToast);
-
   // 域名分类筛选（T-P2-01 / T-P2-05）：按上游来源过滤域名后再生成规则；
   // 索引不可用时控件隐藏、筛选不生效（等同全部），过滤结果仅影响规则生成，
   // 不影响原始输入与统计。
@@ -76,7 +73,6 @@ export function useHomeController(): UseHomeControllerReturn {
 
   // 设置管理
   const { settings, setSettings } = useSettings();
-
   // 稳定引用：将「生效后统计」合并进展示用的 stats（保留 domainCount/commentCount/invalidCount）。
   // 用 useCallback 包裹，避免每次渲染生成新函数导致 useRules 的 runGenerate 及下游回调
   // （generateRules 等）身份抖动，进而破坏 OutputPanel(React.memo) 的跳过重渲染优化。
@@ -106,6 +102,8 @@ export function useHomeController(): UseHomeControllerReturn {
     activePreset,
     urlInput,
     setUrlInput,
+    urlErrorCode,
+    clearUrlError,
     loadPreset,
     fetchFromUrl,
     addUrl,
@@ -177,6 +175,8 @@ export function useHomeController(): UseHomeControllerReturn {
     activePreset,
     urlInput,
     setUrlInput,
+    urlErrorCode,
+    clearUrlError,
     loadPreset,
     fetchFromUrl,
     addUrl,

@@ -1,4 +1,4 @@
-// src/components/OutputPanel.parts.tsx v3.23.24
+// src/components/OutputPanel.parts.tsx v3.23.36
 // OutputPanel 的纯展示子组件：预览统计条、工具栏与操作按钮。
 // 格式切换控件已抽离至 OutputPanel.formatSelect.tsx（单一「格式」下拉），此处仅 re-export 保持导出契约。
 // 派生逻辑（格式标签映射 / 可见格式计算）已抽离至 OutputPanel.derived.ts。
@@ -19,6 +19,10 @@ interface PreviewStatsProps {
   ruleLines: number;
   domainTotal: number;
   formatCount: number;
+  /** 加载中：数值位改为骨架条，避免先显示 0 再跳变 */
+  isLoading?: boolean;
+  /** 域名合计的口径拆分（黑名单 + 白名单 + 改道），用于 title 与读屏说明 */
+  domainBreakdown?: string;
   t: {
     psFormat: string;
     psLines: string;
@@ -27,7 +31,7 @@ interface PreviewStatsProps {
   };
 }
 
-// 输出预览统计条：当前格式 / 规则行数 / 域名总数 / 可见格式数
+// 输出预览统计条：当前格式 / 规则行数 / 域名合计 / 可见格式数
 // 读数带布局为「值在上、标签在下」的 4 格细线栅格（样式见 src/styles/output.css）
 export const PreviewStats: FC<PreviewStatsProps> = ({
   currentFormat,
@@ -35,25 +39,62 @@ export const PreviewStats: FC<PreviewStatsProps> = ({
   ruleLines,
   domainTotal,
   formatCount,
+  isLoading = false,
+  domainBreakdown,
   t,
-}) => (
-  <div className="preview-stats" id="preview-stats" aria-live="polite">
-    <span className="preview-stat">
-      <span className="preview-stat-value">{formatLabel[currentFormat]}</span>
-      <span className="preview-stat-label">{t.psFormat}</span>
-    </span>
-    <span className="preview-stat">
-      <span className="preview-stat-value">{ruleLines}</span>
-      <span className="preview-stat-label">{t.psLines}</span>
-    </span>
-    <span className="preview-stat">
-      <span className="preview-stat-value">{domainTotal}</span>
-      <span className="preview-stat-label">{t.psDomains}</span>
-    </span>
-    <span className="preview-stat">
-      <span className="preview-stat-value">{formatCount}</span>
-      <span className="preview-stat-label">{t.psFormats}</span>
-    </span>
+}) => {
+  const value = (content: ReactNode) =>
+    isLoading ? (
+      <>
+        <span className="skeleton-bar preview-stat-skeleton" aria-hidden="true" />
+        <span className="sr-only">—</span>
+      </>
+    ) : (
+      content
+    );
+  return (
+    <div
+      className={`preview-stats${isLoading ? ' is-loading' : ''}`}
+      id="preview-stats"
+      aria-live="polite"
+      aria-busy={isLoading}
+    >
+      <span className="preview-stat">
+        <span className="preview-stat-value">{value(formatLabel[currentFormat])}</span>
+        <span className="preview-stat-label">{t.psFormat}</span>
+      </span>
+      <span className="preview-stat">
+        <span className="preview-stat-value">{value(ruleLines)}</span>
+        <span className="preview-stat-label">{t.psLines}</span>
+      </span>
+      <span className="preview-stat" id="preview-stat-domains" title={domainBreakdown || undefined}>
+        <span className="preview-stat-value">{value(domainTotal)}</span>
+        <span className="preview-stat-label">{t.psDomains}</span>
+        {domainBreakdown && <span className="sr-only">{domainBreakdown}</span>}
+      </span>
+      <span className="preview-stat">
+        <span className="preview-stat-value">{value(formatCount)}</span>
+        <span className="preview-stat-label">{t.psFormats}</span>
+      </span>
+    </div>
+  );
+};
+
+// 加载骨架占位：与 #preview-stats 同布局，显示在固定高度的 #output-preview-area 内
+const PREVIEW_SKELETON_WIDTHS = [92, 74, 86, 64, 90, 70];
+
+export const PreviewSkeleton: FC<{ label: string }> = ({ label }) => (
+  <div className="preview-skeleton" id="output-preview-skeleton" role="status" aria-live="polite">
+    <span className="sr-only">{label}</span>
+    <div className="preview-skeleton-lines" id="output-preview-skeleton-lines" aria-hidden="true">
+      {PREVIEW_SKELETON_WIDTHS.map((width, index) => (
+        <span
+          key={index}
+          className="skeleton-bar preview-skeleton-line"
+          style={{ width: `${width}%` }}
+        />
+      ))}
+    </div>
   </div>
 );
 

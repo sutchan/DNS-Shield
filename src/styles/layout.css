@@ -1,4 +1,4 @@
-/* src/styles/layout.css v3.23.35 — 布局骨架、顶栏品牌与面板外壳
+/* src/styles/layout.css v3.23.36 — 布局骨架、顶栏品牌与面板外壳
    方向：细线分层 + 收紧圆角（8px 面板/按钮），输出面板以 3px 钴蓝顶线标识为「产物」。
    v3.23.35：桌面收紧顶栏/面板留白、窄屏交互控件触控目标提升至 44px。 */
 
@@ -42,21 +42,6 @@
 #header-actions button {
   width: 2.25rem;
   height: 2.25rem;
-}
-
-@media (min-width: 1024px) {
-  .app-header {
-    @apply mb-4 pb-3;
-  }
-
-  .input-section,
-  .output-body {
-    @apply p-5;
-  }
-
-  .panel-header {
-    @apply mb-3;
-  }
 }
 
 /* 窄屏触控目标：≥44×44（WCAG 2.5.8 增强 / 移动端易点按） */
@@ -108,7 +93,8 @@
 }
 
 .panel-title h2 {
-  @apply text-base font-semibold tracking-tight;
+  @apply font-semibold tracking-tight;
+  font-size: var(--fs-h2);
   letter-spacing: -0.01em;
 }
 
@@ -128,4 +114,26 @@
 
 .collapse-icon.collapsed {
   transform: rotate(-90deg);
+}
+
+/* v3.23.35：桌面收紧页面留白，让「生成规则」主操作进入 1440×900 首屏
+   （必须位于基础规则之后，否则会被 `.input-section` 的 @apply p-5 sm:p-6 覆盖） */
+@media (min-width: 1024px) {
+  .container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .app-header {
+    @apply mb-3 pb-2;
+  }
+
+  .input-section,
+  .output-body {
+    @apply p-4;
+  }
+
+  .panel-header {
+    @apply mb-3;
+  }
 }

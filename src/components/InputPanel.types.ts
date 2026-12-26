@@ -1,6 +1,7 @@
-// src/components/InputPanel.types.ts v3.23.29
+// src/components/InputPanel.types.ts v3.23.36
 // InputPanel 的纯类型与常量定义（从 InputPanel.tsx 抽离以控制主文件行数）。
 import type { CategoryIndex, CategoryKey } from '../utils/domainCategory';
+import type { UrlErrorCode } from '../utils/urlValidation';
 import type { Stats, Translation } from '../types';
 
 export interface InputPanelProps {
@@ -13,6 +14,9 @@ export interface InputPanelProps {
   sourceTextareaRef: React.RefObject<HTMLTextAreaElement | null>;
   urlInput: string;
   setUrlInput: (value: string) => void;
+  /** URL 校验错误码：用于输入框下方常驻错误与 aria-invalid（v3.23.35） */
+  urlErrorCode: UrlErrorCode;
+  clearUrlError: () => void;
   toggleSection: (section: string) => void;
   handleSourceInput: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   syncScroll: () => void;

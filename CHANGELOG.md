@@ -5,7 +5,26 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.34 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.35 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.35] - 2026-12-26
+
+### Added
+- 线上应用页 UI 系统审查（8 维度）与 P1 + P2 改进落实：移动端首屏压缩 Hero 留白且三步改横排紧凑卡片（说明隐藏但标题保留 sr-only 语义）；桌面（≥1024px）收紧顶栏 / Hero / 面板 / 预设与筛选区间距并将编辑器高度收敛至 300px（同步修正 layout.css 中 lg 覆盖块位于基础规则之前的级联失效），使「生成规则」主操作在 1440×900 首屏可见（y≈858–898）；≤767px 交互控件最小触控目标统一 44px（Hero CTA、步骤、预设/分类芯片、URL 操作、编辑器/输出操作、格式下拉、页脚链接、设置弹窗关闭/主题/语言/选项）
+- 设置弹窗内容区独立滚动（`#settings-scroll-body`），语言与外观（明暗二态分段）分组上移至首屏可见区；分类筛选补口径说明 `#category-filter-hint`、0 计数弱化与 tooltip
+- URL 校验拆分 `src/utils/urlValidation.ts`（`classifyUrlError` / `classifyBatchUrlError` / `isAllowedClientUrl`），输入框下方 `#url-error` 常驻错误（区分 `urlEnter` / `invalidUrl` / `urlHostNotAllowed`）并关联 `aria-invalid` / `aria-errormessage`，`#url-help` 常驻可见
+- 规则预览横向溢出时显示 `preview-scroll-hint`；预览容器可聚焦并内描边焦点环；打印/整页输出时隐藏虚拟切片改由 `print-only-preview` 静态副本完整展开（≤20 万字符）
+- 设计令牌新增 `--fs-caption/secondary/body/lead/h2/h1` 字号阶梯并被统计值/标签/芯片/面板标题/Hero 标题引用；`hero.css` 拆出 `hero-quickstart.css`、`editor.css` 拆出 `preview.css`，样式模块共 13 个
+
+### Changed
+- 16 语 locale 新增 `categoryFilterHint` / `urlHostNotAllowed` / `previewScrollHint` 三键（递归合计 218 键），基线清单同步刷新
+- 版本号与 12 处文档展示位、12 格式产物头同步至 v3.23.35
+
+### Tests
+- 扩充 `useUrlManager.validate.test.ts` / `useUrlManager.batch.test.ts` / `InputPanel.loading.test.ts` / `SettingsForm.formats.test.ts` 覆盖错误码转换与清除、批量 host 拒绝、表单常驻错误/aria 关联、分组顺序；全量测试 **83 套件 / 521 用例**
+
+### Docs
+- 同步 `docs/SPEC.md` §4.4（设置弹窗 5 分组 / 二态主题、触控与响应式、表单错误、预览与打印、字号阶梯）与样式模块目录；`UI-AUDIT-01` 归档至 `docs/tasks-done.md`
 
 ## [3.23.34] - 2026-12-26
 

@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useUrlManager.batch.test.ts v3.23.33
+// src/hooks/__tests__/useUrlManager.batch.test.ts v3.23.36
 // @vitest-environment jsdom
 // 批量抓取契约（无效项过滤、失败保护与提示）
 // （原 useUrlManager.test.ts 按关注点拆分，本文件承接其中一个分组）

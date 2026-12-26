@@ -1,4 +1,4 @@
-// src/components/RuleTesterModal.tsx v3.23.28
+// src/components/RuleTesterModal.tsx v3.23.36
 // 域名拦截匹配独立测试弹窗：支持实时输入任意域名或 URL 进行规则匹配分析
 'use client';
 import * as React from 'react';
@@ -66,6 +66,7 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
             className="guide-modal-close"
             id="rule-tester-close-btn"
             aria-label={t.close}
+            title={t.close}
             ref={closeBtnRef}
           >
             <X className="w-4 h-4" aria-hidden="true" />

@@ -718,3 +718,15 @@
 | 第四十五轮 2026-12-24 首屏与统计加载态优化 | v3.23.14 | 域名源 `isLoading` 初始即 `true` 并与 URL 操作加载态合并进 `useHomeController.isLoading`；统计栏加载中显示占位符 `—` 与加载提示 `#stats-loading`（`aria-busy`）；编辑器显示 `#editor-loading` 遮罩与占位文案；`vitest.config.mts` 补齐 `@/*` 路径别名并新增加载态回归测试（66 套件 / 425 用例） | `verify:local` 与静态门禁通过 |
 | 第四十六轮 2026-12-24 `PROMPT.md` 模板校准 | v3.23.15 | 按通用接力执行指令模板复核项目专用版，保留任务单源 / 无 `docs/STATE.md` / 版本 bump 链路 / 并行会话冲突预防等适配，并在验收章节前置 `npm run verify:local` / `-- --full` 快捷入口 | 全部门禁通过；`sync-facts --check` 一致 |
 | 第四十七轮 2026-12-25 状态口径并入唯一源 | v3.23.16 | 应用户「创建 `docs/STATE.md`」诉求，为守住单一状态源纪律不新建独立文件，在 `docs/tasks.md` 头部新增「当前状态速览（替代 `docs/STATE.md`）」（上轮停在哪 / 下一步 / 已知坑）；同步版本展示位与 12 格式产物头（提交 `206fe09`） | 全量复验与静态门禁通过（见本轮 v3.23.17 验收实跑） |
+
+## 二十四、UI-AUDIT-01 线上应用页 UI 系统审查与 P1+P2 改进落实归档（v3.23.35，2026-12-26）
+
+> 自 `docs/tasks.md` §二归档（原条目字段完整保留）；完成后 `docs/tasks.md` 未完成任务为 **0 项**。当前指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **目标**：按视觉层级/配色对比度/字体间距/导航交互/响应式/控件可用性/加载与错误提示/无障碍 8 维度审查 `https://dns.appti.cn/`，并落实 P1（移动端 Hero 与首屏效率、44px 触控目标、桌面首屏主操作、设置弹窗主题与语言可见性）+ P2（字号阶梯、统计条网格、分类筛选说明、URL 错误文案拆分、表单内常驻错误、预览横向滚动提示与打印兼容）。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-26
+- **实际完成时间**：2026-12-26
+- **影响范围**：`src/styles/*.css`、`src/components/{SettingsPanel,SettingsForm,CategoryFilter,UrlSection,InputPanel,OutputPreview,OutputPanel}.tsx`、`src/hooks/{useUrlManager,useHomeController}.ts`、`src/utils/urlValidation.ts`、`src/locales/*.json`、测试与版本/文档产物。
+- **验收标准**：桌面 1440×900 与移动 390×844 实测首屏与触控改善；浅/深主题核心对比度仍 ≥4.5:1；`npm run verify:local -- --full` 与 `check:a11y` 全通过；版本与文档同步一致。
+- **完成摘要**：移动端 Hero 压缩留白（308px 高）并改三步横排紧凑卡片（44px），≤767px 控件 44px 触控目标（关闭按钮 44×44），桌面收紧顶栏/Hero/面板间距并将编辑器收敛为 300px 使「生成规则」主操作在 1440×900 首屏可见（y≈858–898，修正 layout.css lg 覆盖级联顺序）；设置弹窗独立滚动区且语言/外观分组上移首屏（深浅主题对比度实测 5.09–17.71:1）；分类筛选口径说明与 0 计数弱化；URL 校验拆为纯函数并常驻表单错误（含 role=alert / aria-invalid / aria-errormessage 关联）；预览横向滚动提示、键盘焦点环与打印静态副本；`--fs-*` 字号阶梯令牌落位；样式拆分 `hero-quickstart.css` / `preview.css`（13 模块）；locale 三键 16 语补齐（218 键）；全量测试 83 套件 / 521 用例。
