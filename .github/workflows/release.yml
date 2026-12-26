@@ -15,6 +15,7 @@
 #   3. 否则自动创建轻量 tag 并推送到 origin
 #   4. 以 public/domains.txt 为单一数据源重新生成全部过滤规则文件
 #   5. 打包为 GitHub Release 资产（zip + 全部单文件）
+#   6. 发版后自动轮询 `check-online-consistency.mjs`（最长 3 分钟）确认线上版本 / 页脚结构与产物一致
 #
 # 资产清单来自 `node scripts/generators/gen-format-files.mjs --list-files`（唯一来源 =
 # 生成脚本的 OUTPUT_FILES），不再在 workflow 里手写文件名——新增输出格式时
@@ -170,3 +171,23 @@ jobs:
           files: |
             ${{ steps.package.outputs.zip }}
             ${{ steps.artifacts.outputs.files }}
+
+      # 发版后自动线上巡检（v3.23.40）：确认线上首页版本 / 页脚同排结构与数据产物一致。
+      # 部署（Vercel / EdgeOne CDN）可能有数秒至数十秒传播延迟，先轮询最长 3 分钟再定论。
+      - name: Verify online consistency after release
+        if: ${{ steps.ver.outputs.exists != 'true' }}
+        run: |
+          LOG="$RUNNER_TEMP/online-check.log"
+          for i in $(seq 1 12); do
+            sleep 15
+            if node scripts/checks/check-online-consistency.mjs > "$LOG" 2>&1; then
+              cat "$LOG"
+              cat "$LOG" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "第 ${i}/12 次线上巡检未通过（可能仍在等待部署传播）："
+            cat "$LOG"
+          done
+          echo "::error::发版后线上巡检 12 次均未通过"
+          cat "$LOG" >> "$GITHUB_STEP_SUMMARY" || true
+          exit 1

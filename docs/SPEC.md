@@ -528,7 +528,7 @@ npm run check:category-index           # 分类索引覆盖全部黑名单域名
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检
 npm run check:tests-tracked            # 测试类文件必须被 git 跟踪（防 .gitignore 隐藏新建测试）
 # 可选（需联网，不阻断 PR）：线上首页页脚版本 / meta version / 页脚同排结构、domains.txt / category-index.txt / adguard.txt 一致性巡检
-# 每日 01:23 UTC 定时运行 + 手动触发，见 .github/workflows/online-consistency.yml
+# 每日 01:23 UTC 定时运行 + 手动触发（online-consistency.yml）；发版后由 release.yml 自动轮询复核（v3.23.40 起）
 npm run check:online
 node scripts/generators/count-domains.mjs         # 域名计数（改动 domains.txt 时）
 npm run lint && npx tsc --noEmit && npm run test
