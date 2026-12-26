@@ -754,3 +754,149 @@
 - **影响范围**：`src/components/Footer.tsx`、`src/styles/footer.css`、`e2e/ui-regression.spec.ts`、版本三源与文档。
 - **验收标准**：桌面 1440×900 页脚版本号与链接组同带（中心纵坐标偏差 ≤4px）且版本在链接右侧；移动端 390×844 无横向溢出且页脚链接 ≥44×44；`npm run verify:local -- --full`、`check:locales`、`check:doc-facts`、`check:task-drift`、`check:openapi`、`sync-facts --check` 全通过；Playwright 19/19；全量单测 85 套件 / 525 用例。
 - **完成摘要**：`footer.css` 将 `.footer-content` / `.footer-top` 断点由 `sm`（640px）调整为 `md`（768px），≥768px 单行两端对齐（左侧「站内帮助 / 项目社区」两组链接成簇、组间距 24px，右侧等宽版本串 `#version-display`），<768px 纵向居中堆叠；`.footer-meta` 增 `shrink-0`、`.footer-version` 增 `whitespace-nowrap`；本地按 1440/1280/1024/900/768/640/600/390/360 实测断点坐标与 `scrollWidth`；`e2e/ui-regression.spec.ts` 新增桌面「左链接右版本同排」与移动端「版本号换行居中且无溢出」2 条断言（7 → 9），Playwright 19/19 通过；同步 `docs/SPEC.md` §4.4 页脚布局、§8.1 排布说明、目录 e2e 描述、`CHANGELOG.md` v3.23.37 与 12 格式产物头（版本 3.23.37）。
+
+## 二十七、docs/tasks.md 历轮进度日志与遗留审计结论归档（v3.23.38，2026-12-26）
+
+> 按 SPEC §5.3「当前清单只保留未完成项 + 实时指标」规则，将 `docs/tasks.md` 头部的万字符历轮进度更新日志与已闭环「遗留疑问 / 审计结论」完整迁移至此（`UI-DOC-CLEAN-01`）；原文措辞与字段保持，仅按轮次拆分小标题便于查阅。第六十六至六十八轮共用 `docs/tasks.md` 同步时间戳 `2026-12-26T23:20:00+08:00`。主清单不再重复维护历史叙述。
+
+### 历轮进度日志
+
+#### 第六十六轮 线上应用页 UI 系统审查与 P1+P2 修复（v3.23.35）
+
+- 摘要：落实移动端首屏压缩（Hero 留白收紧 + 三步横排紧凑卡片）、≤767px 交互控件 44px 触控目标、桌面收紧顶栏/Hero/面板/预设与筛选区间距并将编辑器高度收敛至 300px，使「生成规则」主操作在 1440×900 首屏可见（y≈858–898）、设置弹窗内容区独立滚动且语言/外观上移首屏；分类筛选补口径说明与 0 计数弱化；URL 校验拆出 `src/utils/urlValidation.ts` 并在输入框下方常驻错误（`urlEnter` / `invalidUrl` / `urlHostNotAllowed` + aria 关联）；预览横向滚动提示、可聚焦焦点环与打印静态副本；新增 `--fs-*` 字号阶梯令牌并被统计/标签/芯片/标题引用；`hero.css` 拆出 `hero-quickstart.css`、`editor.css` 拆出 `preview.css`（样式模块 13 个）；16 语 locale 新增 3 键（合计 218 键）并刷新基线；扩充 4 个测试文件，全量测试 **83 套件 / 521 用例**，覆盖率语句 94.39 / 分支 88.15 / 函数 95.63 / 行 96.44（四层门槛达标）；同步 `docs/SPEC.md` §4.4 / 样式目录、版本展示位与 12 格式产物头；`UI-AUDIT-01` 完成归档，未完成任务 0 项。
+
+#### 第六十七轮 清理 P3 剩余项、固化 UI 回归断言与统计口径校准（v3.23.36）
+
+- 摘要：纯图标按钮补齐描述性 `title`（设置 / 规则测试 / 路由器脚本关闭、URL 移除）；新增 `src/styles/skeleton.css`（样式模块 14 个）与统计条 / 输出读数带 / 预览区加载骨架（`aria-busy`、`prefers-reduced-motion` 降级、统计条与读数带最小高度防跳动）；GA4 `/gtag/js` 失败 `onError` 静默降级（`AnalyticsScripts` 卸载脚本并跳过初始化）；页脚 `/about/` Link `prefetch={false}` 避免预取重复预加载全局 CSS 触发浏览器 unused-preload 警告；输出读数带 `psDomains` 改「域名合计」并附「黑名单 + 白名单 + 改道」拆分 `title` / 读屏说明，消除与规则文件头「唯一域名」误读（16 语同步，键数仍 218）；移动端输出工具栏图标按钮宽高 44px、桌面编辑器高度 280px 留出首屏余量；新增 `e2e/ui-regression.spec.ts`（7 条回归断言）与 `OutputPanel.parts.test.ts` / `google-analytics.test.ts` 并扩充 `InputPanel.loading.test.ts`，全量测试 **85 套件 / 525 用例**，覆盖率语句 94.39 / 分支 88.15 / 函数 95.63 / 行 96.44；`UI-AUDIT-02` 完成归档，未完成任务 0 项。
+
+> **以下为历史记录（旧值仅存档）**
+
+#### 第六十八轮 页脚版本号与构建编号并入导航链接同排（v3.23.37）
+
+- 摘要：`Footer.tsx` 保持 `#footer-top`（两组链接）+ `#footer-meta`（`#version-display`）结构，`footer.css` 断点由 `sm` 调整为 `md`，≥768px 单行两端对齐（左「站内帮助 / 项目社区」链接成簇、右等宽版本串），<768px 纵向居中堆叠且版本串 `whitespace-nowrap` 不折行、链接 44px 触控高度保持；`e2e/ui-regression.spec.ts` 新增 2 条回归断言（桌面同排与左右位置、移动端换行居中且无溢出），Playwright **19/19** 通过；全量单测仍 85 套件 / 525 用例；同步 `docs/SPEC.md` §4.4 / §8.1 与目录说明；`UI-FOOTER-01` 完成归档，未完成任务 0 项。
+
+#### 第六十五轮 修复旧版自动保存草稿覆盖内置数据（v3.23.34）
+
+- 摘要：草稿改存用户编辑专用键 `dnsShield_autosave_user`，旧版无编辑标记的 `dnsShield_autosave` 草稿（可能夹带上游预设大清单）读取时不再恢复并自动清理（IndexedDB / localStorage 与旧时间戳一并删除）；预设/URL 导入 `applyRemoteSourceInput` 同步 `clearAutosave()` 并标记已接管编辑器（`sourceReplacedRef`），避免刷新后旧草稿复活，也阻止在途内置源 / 草稿恢复覆盖刚导入的预设；`writeAutosave` 写新键时顺带清旧键，降级 localStorage 同样只写新键，`clearAutosave` 清新旧键与时间戳；新增 `src/browser/__tests__/autosaveLegacyDraft.test.ts`（6 用例）并扩充 `useAutosave.test.ts` / `useDomainData.autosave.priority.test.ts`，全量测试 **83 套件 / 513 用例**；同步 `docs/SPEC.md` 自动保存/自动恢复口径、版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第六十四轮 全库代码审查与清理（v3.23.33）
+
+- 记录时间：2026-12-26T16:20:00+08:00
+- 摘要：聚合脚本 `extractDomain` 拒绝 `##` 等元素隐藏/脚本扩展规则、失败分支补 `clearTimeout` 与无流体积校验；`aggregate-upstream` 保留 `domains.txt` 顶部注释并对无上游命中的既有域名输出 `curated` 索引行；`useUrlManager` 取消请求按 `AbortError` 静默（`useLoading` 不弹 `fetchFailed` / `invalidUrlsFiltered`）；`ruleLines` 新增 `stripControlChars` / `sanitizeRuleToken` 净化设置项换行（防头部与规则列注入）；路由器脚本默认规则源改同源 `SITE_URL`；CSP 移除失效字体 host 并同步 `edgeone.json` / `SPEC.md`；清理 `Toast` 转出口与 `i18n` 死分支、`domains.txt` 过时统计注释、`validateOpenApi` 示例域名白名单；新增 `aggregateFetch` / `sanitizeText` 测试共 8 用例与 2 条回归断言，全量测试 **82 套件 / 504 用例**；同步版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第六十三轮 修复预设/远程清单被当作草稿恢复（v3.23.32）
+
+- 记录时间：2026-12-26T00:10:00+08:00
+- 摘要：定位「内置数据」显示 209249 行实为 AdGuard DNS filter 预设内容（5.3MB）被自动保存成草稿并在刷新时优先恢复、覆盖 911 行的 `public/domains.txt`；修复为 `useAutosave` 仅在 `userEditedRef`（用户真实编辑）为真时落盘，预设/URL 导入经 `applyRemoteSourceInput` 重置编辑标记，排序/去重属用户操作仍进入草稿；新增 4 用例（`useAutosave.test.ts` 未编辑不落盘，`useDomainData.autosave.priority.test.ts` 编辑落盘 / 预设远程导入重置）；全量测试 **80 套件 / 494 用例**；同步 `docs/SPEC.md` 自动保存/自动恢复口径、版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第六十二轮 三项后续改进（v3.23.31）
+
+- 记录时间：2026-12-25T23:40:00+08:00
+- 摘要：① 解析校验补强——`domainPrimitives.isValidDomain` 拒绝单标签 >63、域名总长 >253 与纯数字 TLD / IP 字面量，新增 `domainPrimitivesRules.test.ts` 3 用例；② 自动保存可靠性——`useAutosave` 在 `pagehide` / `visibilitychange(hidden)` 立即落盘（不弹失败提示，新增 `useAutosave.test.ts` 5 用例），`autosaveStorage` 迁移标记仅在正文写入成功后打上、写入前校验 50M 上限（新增 `autosaveMigration.test.ts` 3 用例）；③ 任务中断与清理——`useRuleWorker` 拆出 `useRuleWorker.types.ts` 并用 `disposedRef` 阻止卸载后再建 Worker，`useUrlManager` 统一 AbortController（新请求/卸载取消在途请求），`fetchWithCache` / `fetchDomainsText` / `fileUtils.fetchFromUrl(s)` 透传 `AbortSignal`（取消返回 `aborted` / `null` / 「请求已取消」且不回退缓存，新增 `fetchCancel.test.ts` 3 用例）；`fileUtils.ts` 拆出 `bodyReader.ts`；全量测试 **80 套件 / 490 用例**；同步版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第六十一轮 自定义 DNS 与白名单口径统一（v3.23.30）
+
+- 记录时间：2026-12-25T23:00:00+08:00
+- 摘要：白名单升为最高优先，黑名单与自定义 DNS 均按同域+子域继承豁免（运行时 `parser.finalizeParsed` / `prepareRuleData` 与预生成 `domainSource.mjs` 一致）；AdGuard 下改道输出 `! 改道 domain -> IP` 注释而非 `||domain^` 阻断，消除与 `@@||domain^` 的语义冲突；入站 `address=/domain/IP`、`server /domain/IP` 识别为自定义 DNS，黑洞 IP 仍归黑名单；拆出 `parseLine.redirect.ts` / `parseLine.vendor.ts` 保持主文件 ≤200 行；新增 `redirectWhitelist.test.ts` 8 用例，全量测试 **76 套件 / 471 用例**；同步版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第六十轮 语义化 id 全面对齐与大输入性能优化（v3.23.29）
+
+- 记录时间：2026-12-25T21:25:00+08:00
+- 摘要：输入统计栏 6 项补 `stat-*` 语义化 kebab-case id，`check-container-ids` 增加静态 id 命名/空值/同文件重复校验（39 个 tsx 文件）；`ruleMatcher` 改按 ParsedData 弱引用缓存归一化规则索引、后缀逐级查询，单次匹配 O(域名标签数) 而非 O(规则总数)，`sortDomains` 改用码元比较并去掉 `sortedBlocks.flat()`；新增索引等价性与 10 万级性能回归测试，全量测试 **75 套件 / 463 用例**；同步版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第五十九轮 全量代码审查与缺陷修复（v3.23.28）
+
+- 记录时间：2026-12-25T21:10:00+08:00
+- 摘要：修复同源路径反斜杠绕过与 Content-Length 严格解析、AdGuard 元素隐藏规则误判为黑名单、路由器脚本按目标匹配产物与 https/选项注入防护、格式开关首点异常、弹窗首帧焦点、加载期间用户编辑被远端覆盖、分类筛选清空白名单、行号/统计/语言偏好与 CSS 选择器等真实缺陷；聚合脚本保留 `+`/`@` 行且全上游失败拒绝写空索引，`check-locales` 基线缺失失败关闭；全量测试 **74 套件 / 458 用例**；同步版本展示位与 12 格式产物头；未完成任务仍为 0 项。
+
+#### 第五十八轮 原型语义化 id 门禁（v3.23.27）
+
+- 记录时间：2026-12-25T17:15:00+08:00
+- 摘要：新增 `scripts/checks/check-prototype-ids.mjs`（`npm run check:prototype-ids`，CI lint job 执行，支持 `--file`），只读校验 `archive/prototype/dashboard.html` 的 194 个 id 无重复、均为 kebab-case，9 个 `for` 与 6 个 `aria-labelledby` 共 15 处引用均有效；同步 `docs/SPEC.md` §4.4 与目录树、`PROMPT.md` 验收命令；全量测试仍 68 套件 / 446 用例；未完成任务仍为 0 项。
+
+#### 第五十七轮 代码审查修复 + 样式超行拆分 + 原型补全语义化 id（v3.23.26）
+
+- 记录时间：2026-12-25T16:40:00+08:00
+- 摘要：修复 IPv6 压缩形式紧邻内嵌 IPv4 的校验误判（`::192.0.2.1` 等，`domainPrimitives.ts`）；修复无 body 响应在 `content-length` 缺失/伪造时绕过 10MB 体积护栏（`fileUtils.ts`，新增 `fileUtilsSizeGuard.test.ts` 3 用例）；Pi-hole 脚本 `curl` 改 `curl -fsS -m 30`；`src/app/globals.css` 拆出 `src/styles/tokens.css` / `editor.css` / `settings.css`，`src/styles/` 共 11 个样式模块，全部源文件回到 ≤200 行；新增 `src/utils/lineSlice.ts` 行偏移切片，`OutputPreview` 虚拟预览不再全量 `split('\n')`；原型 `archive/prototype/dashboard.html` 补全约 115 个语义化 kebab-case id（含表单 `for` 关联、移动工具栏、弹窗、页脚链接）；全量测试 **68 套件 / 446 用例**；同步 `docs/SPEC.md` / `docs/01-overview.md` / 相关文档说明与版本展示位；未完成任务仍为 0 项。
+
+#### 第五十六轮 视觉重塑收尾（v3.23.25）
+
+- 记录时间：2026-12-25T16:05:00+08:00
+- 摘要：清理未引用旧样式类（loading-overlay/spinner/text/content、logo-shield、url-panel、container-main、panel-body、section-header）；新增 `e2e/visual.spec.ts` 计算样式视觉回归门禁（浅色/深色令牌、Hero 顶罩、输出面板钴蓝顶线、代码纸表面、等宽读数、主操作位置、页脚版本号、移动端工具栏同排，随 `npm run check:a11y` 执行）；窄屏输出工具栏格式下拉与图标按钮改同排不换行；同步 `docs/SPEC.md` §4.4 与目录说明；未完成任务仍为 0 项。
+
+#### 第五十五轮 全站视觉重塑「信号控制台」（v3.23.24）
+
+- 记录时间：2026-12-25T15:10:00+08:00
+- 摘要：重写 `globals.css` 设计令牌（新增 `--code-*`/`--hero-*`/`--shadow-panel`、暗色主按钮深墨文字）与 `src/styles/*.css` 八个样式模块；Hero 改深墨仪表顶罩 + 蓝图网格 + 细线快速入门；输出面板加 3px 钴蓝顶线、产物读数带改 4 格细线栅格；编辑器改凹陷代码纸表面；`tailwind.config.js` 圆角映射 `--radius-*`；`ui/Button` 去阴影、`ui/Badge` 改 6px 圆角；`FlowViz` Hero CTA 图标改 ArrowDown；`InputPanel`/`OutputPanel.parts` 主操作置最右、无产物时禁用下载/复制；同步 `docs/SPEC.md` §4.4 视觉层级与栅格；未完成任务仍为 0 项。
+
+#### 第五十四轮 修复内置数据来源错误（v3.23.23）
+
+- 记录时间：2026-12-25T13:55:00+08:00
+- 摘要：`PRESET_MIRRORS.builtin` 与 `config.domainsUrl` 默认改回站点自带 `public/domains.txt` 的同源路径 `/domains.txt`（不再默认指向 GitHub raw / jsdelivr），`NEXT_PUBLIC_DOMAINS_URL` / `NEXT_PUBLIC_PRESET_BUILTIN` 仍可覆写；`useDomainData.sources.ts` 默认同源仅拉取一次，外部源覆写时保留同源兜底；`fetchGuards` 抽出 `isSameOriginPath` 并供 `useUrlManager` / `domainFetch` / `fileUtils` 共用，放行 `/domains.txt` 同源路径（协议相对 `//host` 仍拒绝）；同步 `.env.example` / `DEPLOYMENT.md` / `docs/SPEC.md` / 模块与 FAQ 等文档说明；全量测试 67 套件 / 439 用例；版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第五十三轮 分支清理与关闭 dependabot（v3.23.22）
+
+- 记录时间：2026-12-25T10:55:00+08:00
+- 摘要：删除远端 9 个多余分支（`auto/aggregate-upstream` + 8 个 `dependabot/*`）并 prune 本地 3 个陈旧远端引用，本地与远端现仅保留 `main` / `dev`；按用户确认删除 `.github/dependabot.yml` 关闭 dependabot，同步 `docs/SPEC.md` §7.1、`docs/config.yaml`、`.github/CONTRIBUTING.md` 表述；全量测试仍 67 套件 / 433 用例；版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第五十二轮 线上巡检接入定时 CI（v3.23.21）
+
+- 记录时间：2026-12-25T10:35:00+08:00
+- 摘要：新增 `.github/workflows/online-consistency.yml`，每日 01:23 UTC 定时 + `workflow_dispatch`（可勾选 `allow-lag`）运行 `scripts/checks/check-online-consistency.mjs`，结果写入 job summary，不阻断 PR；同步 `docs/SPEC.md` §7.2、`PROMPT.md` 与 `.github/actions/setup/action.yml` 注释；全量测试仍为 67 套件 / 433 用例；版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第五十一轮 `.gitignore` 统一忽略全部测试类文件（v3.23.20）
+
+- 记录时间：2026-12-25T10:20:00+08:00
+- 摘要：以 `**/__tests__/`、`**/test-utils/`、`**/__snapshots__/`、`e2e/`、`**/*.test.*`、`**/*.spec.*`、`**/*.bench.*`、`vitest*.config.*`、`playwright*.config.*` 替换仅匹配单层目录的 `*/__tests__/`，覆盖现有全部测试类文件并忽略新增测试类文件；已跟踪测试保持跟踪不变，版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第五十轮 Service Worker 陈旧缓存修复与线上一致性巡检（v3.23.19）
+
+- 记录时间：2026-12-25T10:05:00+08:00
+- 摘要：`public/service-worker.js` 数据文件（`.txt`/`.conf`/`.yaml`/`.db`）与页面导航改 network-first（在线取最新、离线回退缓存），静态资源保持 cache-first，缓存名升 `dns-shield-cache-v4` 并在激活时清理旧缓存；新增 `src/app/__tests__/service-worker.test.ts`（vm 沙箱 7 用例）；新增可选门禁 `scripts/checks/check-online-consistency.mjs`（`npm run check:online`，比对线上版本 / `domains.txt` / `category-index.txt` / `adguard.txt` 一致性）；全量测试 67 套件 / 433 用例；版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第四十九轮 黑名单统计口径统一（v3.23.18）
+
+- 记录时间：2026-12-25T09:50:00+08:00
+- 摘要：`src/utils/parser.ts` `finalizeParsed` 白名单剔除改用 `domainMatch` 的「同域 + 子域继承」口径，与规则生成器 `prepareRuleData` 一致（解析统计与生效统计不再出现 645 vs 495 两套数字），新增 `parser.test.ts` 子域继承用例；版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第四十八轮 任务文档补齐（v3.23.17）
+
+- 记录时间：2026-12-25T09:40:00+08:00
+- 摘要：`docs/tasks-done.md` 补录第四十至四十七轮（v3.23.6～v3.23.16）归档（§二十三），活跃文档头部 `最后审查` / `文档集版本` 统一校准至 2026-12-25 / v3.23.17，版本展示位与 12 格式产物头同步；未完成任务仍为 0 项。
+
+#### 第四十七轮 状态口径并入唯一源（v3.23.16）
+
+- 记录时间：2026-12-25T00:30:00+08:00
+- 摘要：应用户「创建 `docs/STATE.md`」诉求，为守住单一状态源纪律不新建独立文件，改为在本文件头部新增「当前状态速览（替代 `docs/STATE.md`）」记录上轮停在哪 / 下一步 / 已知坑。
+
+#### 第四十六轮 `PROMPT.md` 模板校准（v3.23.15）
+
+- 记录时间：2026-12-24T23:58:00+08:00
+- 摘要：按通用接力执行指令模板复核项目专用版，保留任务单源 / 无 STATE / 版本 bump 链路 / 并行会话冲突预防等适配，并在验收章节前置本机快捷入口 `npm run verify:local` / `-- --full`。
+
+#### 第四十五轮 首屏与统计加载态优化（v3.23.14）
+
+- 记录时间：2026-12-24T23:45:00+08:00
+- 摘要：域名源加载态改为挂载初始即 `true` 并与 URL 操作加载态合并进 `useHomeController.isLoading`；统计栏加载中显示占位符 `—` 与加载提示（`aria-busy`），编辑器显示加载遮罩与占位文案；`vitest.config.mts` 补齐 `@/*` 路径别名并新增加载态回归测试（66 套件，425 用例）。
+
+#### 第四十四轮 线上测试问题修复（v3.23.13）
+
+- 记录时间：2026-12-24T22:50:00+08:00
+- 摘要：修复 `layout.tsx` 首屏内联脚本正则缺少闭合 `/` 导致的 `SyntaxError` 并补契约测试；`scripts/lib/domainSource.mjs` 改用 `domainMatch` 子域继承豁免口径并重建 12 格式产物（有效黑名单 495）；`SITE_URL` 环境变量化（默认 `https://dns.appti.cn`），同步 canonical/JSON-LD/robots/sitemap/产物演示地址并移除重复 hreflang；移除重复 GA4 注入模块与测试，CSP `connect-src` 补 `https://www.google.com`。
+
+#### 第四十三轮 里程碑 `PROMPT.md` 验收命令与 CI 对齐（v3.23.12）
+
+- 记录时间：2026-12-24T22:07:00+08:00
+- 摘要：验收命令补齐 `check-container-ids` / `check-task-drift` / `check-category-index`。
+
+#### 上一轮 一键复验扩展与并行会话冲突预防（v3.23.11）
+
+- 记录时间：2026-12-24T16:45:00+08:00
+- 摘要：`npm run verify:local --full` 追加构建、API 契约冒烟与系统 Chrome a11y 门禁；`PROMPT.md` 新增并行会话冲突预防步骤。
+
+### 遗留疑问 / 审计结论（2026-11-13 第十九轮，均已闭环）
+
+> **遗留疑问 / 审计结论**（2026-11-13 第十九轮）：
+> - ~~`vercel.json` 双源 CSP 差异~~：**已解决**——`vercel.json` 文件已删除，安全响应头现为 `next.config.js` 单一来源（见 §11 与 T-DOC-01）；是否启用 `require-trusted-types-for` 转为安全增强评估项（T-SEC-01，评估已闭环）。
+> - `NEXT_PUBLIC_APP_VERSION` 环境变量：已在 v3.18.1 从代码/文档移除（DEPLOYMENT.md 改为 `APP_VERSION` 单一来源），不属遗留项。
+> - 第十九轮审计新增 11 项待办已全部闭环并归档，见 [tasks-done.md](./tasks-done.md)。

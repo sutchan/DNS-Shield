@@ -5,7 +5,16 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.37 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-26（与 package.json v3.23.38 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.38] - 2026-12-26
+
+### Changed
+- 任务文档清洁（`UI-DOC-CLEAN-01`）：`docs/tasks.md` 头部万字符历轮进度更新日志（第六十六→第四十三轮共 27 条）与已闭环「遗留疑问 / 审计结论」完整迁移至 `docs/tasks-done.md` §二十七，按轮次拆分小标题并保留原文措辞与记录时间；`docs/tasks.md` 仅保留头部元信息、当前状态速览、§一实时指标、§二未完成任务与 §三~§五维护/发布清单，同步时间戳行收敛为归档指引
+
+### Docs
+- 版本三源（`package.json` / `package-lock.json` / `src/config/version.ts`）与 `docs/openapi.yaml`、12 处文档展示位、12 格式产物头统一升至 v3.23.38；`docs/tasks.md` §一静态门禁与 §二归档索引同步
+- 本次提交一并纳入上一轮页脚版本同排最终改动（`footer.css` `md` 断点、`Footer.tsx` 注释、`CHANGELOG.md` v3.23.37 小节）与已强制暂存的 `e2e/ui-regression.spec.ts`
 
 ## [3.23.37] - 2026-12-26
 
