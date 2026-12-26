@@ -1,4 +1,4 @@
-// src/components/CategoryFilter.tsx v3.12.0
+// src/components/CategoryFilter.tsx v3.23.35
 // 域名分类筛选：按上游来源（真实命中关系）多选过滤域名列表。
 // 索引不可用时整个控件不渲染，避免呈现无效交互。
 
@@ -31,10 +31,18 @@ export const CategoryFilter: FC<CategoryFilterProps> = ({
   const labels = (t as unknown as { category?: Record<string, string> }).category;
 
   return (
-    <div className="category-filter" id="category-filter" role="group" aria-label={t.inputTitle}>
+    <div
+      className="category-filter"
+      id="category-filter"
+      role="group"
+      aria-label={t.categoryFilterHint}
+      aria-describedby="category-filter-hint"
+    >
+      <p className="category-hint" id="category-filter-hint">{t.categoryFilterHint}</p>
       {CATEGORY_DEFINITIONS.map((def) => {
         const active = selected.has(def.key);
         const label = labels?.[def.key] ?? def.key;
+        const count = counts[def.key] ?? 0;
         return (
           <button
             key={def.key}
@@ -42,10 +50,11 @@ export const CategoryFilter: FC<CategoryFilterProps> = ({
             id={`category-${def.key}-btn`}
             className={`category-chip${active ? ' active' : ''}`}
             aria-pressed={active}
+            title={count === 0 ? t.categoryFilterHint : undefined}
             onClick={() => onToggle(def.key)}
           >
             <span>{label}</span>
-            <span className="category-chip-count">{counts[def.key] ?? 0}</span>
+            <span className={`category-chip-count${count === 0 ? ' zero' : ''}`}>{count}</span>
           </button>
         );
       })}

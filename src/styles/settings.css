@@ -13,22 +13,27 @@
 }
 
 .settings-dialog {
-  @apply relative w-full max-w-[600px] mt-12 sm:mt-16 rounded-2xl border border-border bg-card;
-  max-height: calc(100vh - 6rem);
-  overflow-y: auto;
+  @apply relative flex flex-col w-full max-w-[600px] mt-6 rounded-2xl border border-border bg-card;
+  max-height: calc(100vh - 3rem);
+  overflow: hidden;
   box-shadow: 0 24px 48px -16px hsl(var(--shadow-panel) / 0.45);
 }
 
 .settings-dialog-header {
-  @apply flex items-center justify-between px-5 py-3.5 border-b border-border sticky top-0 bg-card z-10;
+  @apply flex flex-shrink-0 items-center justify-between px-5 py-3.5 border-b border-border bg-card z-10;
 }
 
 .settings-dialog-title {
-  @apply text-sm font-semibold text-foreground;
+  @apply text-base font-semibold text-foreground;
 }
 
 .settings-close {
-  @apply inline-flex items-center justify-center h-8 w-8 rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+  @apply inline-flex items-center justify-center h-9 w-9 rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+}
+
+/* 独立滚动体：标题固定，表单内容可滚动且底部不裁切主题/语言入口 */
+.settings-scroll-body {
+  @apply flex-1 overflow-y-auto overscroll-contain;
 }
 
 .settings-inner {
@@ -108,5 +113,19 @@
 @media (max-width: 480px) {
   .fmt-grid {
     @apply grid-cols-2;
+  }
+}
+
+@media (max-width: 767px) {
+  .settings-close,
+  .settings-language-select,
+  .theme-seg-btn,
+  .opt-card,
+  .fmt-box {
+    min-height: 2.75rem;
+  }
+
+  .settings-group-title {
+    @apply text-sm;
   }
 }

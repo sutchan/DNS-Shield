@@ -1,4 +1,4 @@
-// src/types/translation.ts v3.19.0
+// src/types/translation.ts v3.23.35
 // 国际化文案类型定义，从 index.ts 拆分以保持类型文件单一职责。
 // 嵌套子类型（header/whitelist/toast）已抽离至 translation.parts.ts 以控制主文件行数。
 import type { TranslationHeader, TranslationWhitelist, TranslationToast } from './translation.parts';
@@ -70,6 +70,12 @@ export interface Translation {
   darkMode: string;
   inputHelp: string;
   urlHelp: string;
+  /** 分类筛选计数口径说明（v3.23.35） */
+  categoryFilterHint: string;
+  /** 自定义 URL host 不在白名单的明确提示（v3.23.35） */
+  urlHostNotAllowed: string;
+  /** 输出预览横向可滚动提示（v3.23.35） */
+  previewScrollHint: string;
   removeUrlAria: string;
   githubLinkAria: string;
   changelogLinkAria: string;

@@ -1,4 +1,4 @@
-// src/components/SettingsForm.tsx v3.23.28
+// src/components/SettingsForm.tsx v3.23.35
 // 设置面板内部的表单内容（项目信息 / 生成选项 / 输出格式开关 / 语言 / 外观主题）。
 // 从 SettingsPanel 抽离以保持主文件 ≤200 行，公开渲染契约不变。
 // v3.16.1：修正重复的「输出规则类型」空分组（仅剩真实标题一处）、
@@ -78,6 +78,40 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
       </div>
 
+      {/* v3.23.35：语言与外观分组上移至首屏可见区，避免弹窗需滚动才发现主题切换 */}
+      <SettingsLanguage
+        currentLang={currentLang}
+        supportedLanguages={supportedLanguages}
+        switchLang={switchLang}
+        t={t}
+      />
+
+      <div className="settings-group" id="settings-group-appearance">
+        <h3 className="settings-group-title" id="settings-group-appearance-title">{t.appearanceGroup}</h3>
+        <div className="inline-flex items-center gap-2" id="settings-theme-segment" role="group" aria-label={t.darkTheme}>
+          <button
+            type="button"
+            className={`theme-seg-btn ${theme === 'light' ? 'active' : ''}`}
+            onClick={() => theme !== 'light' && toggleTheme()}
+            aria-pressed={theme === 'light'}
+            id="theme-seg-light"
+          >
+            <Sun className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            <span>{t.themeLight}</span>
+          </button>
+          <button
+            type="button"
+            className={`theme-seg-btn ${theme === 'dark' ? 'active' : ''}`}
+            onClick={() => theme !== 'dark' && toggleTheme()}
+            aria-pressed={theme === 'dark'}
+            id="theme-seg-dark"
+          >
+            <Moon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+            <span>{t.themeDark}</span>
+          </button>
+        </div>
+      </div>
+
       {/* 生成选项：带边框的卡片 checkbox 网格（对齐原型 .opt-row + .box 视觉，5 项；末项跨列避免半行留白） */}
       <div className="settings-group" id="settings-group-options">
         <div className="opt-grid" id="settings-options-grid">
@@ -138,40 +172,6 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
         <SettingsFormatToggles visibleFormats={settings.visibleFormats} setSettings={setSettings} t={t} />
       </div>
 
-      {/* 语言分组（v3.22.1 由顶栏迁入；明暗切换已在下方外观分组内，顶栏不再重复） */}
-      <SettingsLanguage
-        currentLang={currentLang}
-        supportedLanguages={supportedLanguages}
-        switchLang={switchLang}
-        t={t}
-      />
-
-      {/* 外观分组（对齐原型 appearanceGroup + 主题分段切换） */}
-      <div className="settings-group" id="settings-group-appearance">
-        <h3 className="settings-group-title" id="settings-group-appearance-title">{t.appearanceGroup}</h3>
-        <div className="inline-flex items-center gap-2" id="settings-theme-segment" role="group" aria-label={t.darkTheme}>
-          <button
-            type="button"
-            className={`theme-seg-btn ${theme === 'light' ? 'active' : ''}`}
-            onClick={() => theme !== 'light' && toggleTheme()}
-            aria-pressed={theme === 'light'}
-            id="theme-seg-light"
-          >
-            <Sun className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            <span>{t.themeLight}</span>
-          </button>
-          <button
-            type="button"
-            className={`theme-seg-btn ${theme === 'dark' ? 'active' : ''}`}
-            onClick={() => theme !== 'dark' && toggleTheme()}
-            aria-pressed={theme === 'dark'}
-            id="theme-seg-dark"
-          >
-            <Moon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            <span>{t.themeDark}</span>
-          </button>
-        </div>
-      </div>
     </div>
   );
 };

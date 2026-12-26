@@ -1,4 +1,4 @@
-// src/components/SettingsPanel.tsx v3.22.1
+// src/components/SettingsPanel.tsx v3.23.35
 // 设置面板组件 —— 模态外壳 + 无障碍 Hook（useModalA11y）+ 内部表单（SettingsForm）。
 // 从 OutputPanel 拆分；无障碍逻辑与表单内容已抽离以保持主文件 ≤200 行。
 // v3.22.1：透传语言切换 props（由 Header 迁入设置弹窗）。
@@ -65,16 +65,18 @@ const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </svg>
           </button>
         </div>
-        <SettingsForm
-          settings={settings}
-          setSettings={setSettings}
-          t={t}
-          theme={theme}
-          toggleTheme={toggleTheme}
-          currentLang={currentLang}
-          supportedLanguages={supportedLanguages}
-          switchLang={switchLang}
-        />
+        <div className="settings-scroll-body" id="settings-scroll-body">
+          <SettingsForm
+            settings={settings}
+            setSettings={setSettings}
+            t={t}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            currentLang={currentLang}
+            supportedLanguages={supportedLanguages}
+            switchLang={switchLang}
+          />
+        </div>
       </div>
     </div>
   );

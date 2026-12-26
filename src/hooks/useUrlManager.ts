@@ -1,4 +1,4 @@
-// src/hooks/useUrlManager.ts v3.23.33
+// src/hooks/useUrlManager.ts v3.23.35
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { fetchFromUrls, type FetchUrlsResult } from '../browser/fileUtils';
 import { fetchWithCache } from '../utils/cachedFetch';

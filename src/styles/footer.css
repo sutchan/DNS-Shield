@@ -1,6 +1,7 @@
-/* src/styles/footer.css v3.23.24 — 页脚导航与版本展示
+/* src/styles/footer.css v3.23.35 — 页脚导航与版本展示
    两层结构：链接分组（站内帮助 / 项目社区）+ 构建元信息独立成行；
-   版本编号使用等宽字体、完整 --muted-foreground 对比度（禁止叠透明度）。 */
+   版本编号使用等宽字体、完整 --muted-foreground 对比度（禁止叠透明度）。
+   v3.23.35：窄屏页脚链接触控高度提升至 44px。 */
 
 .app-footer {
   @apply mt-10;
@@ -34,4 +35,11 @@
   @apply text-xs text-muted-foreground;
   font-family: var(--font-mono);
   letter-spacing: 0.02em;
+}
+
+@media (max-width: 767px) {
+  .footer-link,
+  .footer-star-link {
+    min-height: 2.75rem;
+  }
 }
