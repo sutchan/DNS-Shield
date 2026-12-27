@@ -1,4 +1,4 @@
-// src/utils/parseLine.redirect.ts v3.23.30
+// src/utils/parseLine.redirect.ts v3.23.46
 // 入站改道规则识别：从 dnsmasq `address=/domain/IP` 与 SmartDNS `server /domain/IP`
 // 提取自定义 DNS 目标 IP。黑洞地址（0.0.0.0 / 127.0.0.1 / :: / ::1）仍按黑名单处理，
 // 保证导入本项目自身产出的 dnsmasq.conf 时不会把黑名单误判为改道。
@@ -8,7 +8,7 @@ import type { ParseResult } from '../types/formats';
 const BLACKHOLE_IPS = new Set(['0.0.0.0', '127.0.0.1', '::', '::1']);
 
 /** 是否为可作为自定义 DNS 目标的合法非黑洞 IP */
-export const isRedirectIp = (raw: string): boolean => {
+const isRedirectIp = (raw: string): boolean => {
   const ip = raw.trim().toLowerCase();
   return isValidIp(ip) && !BLACKHOLE_IPS.has(ip);
 };

@@ -1,4 +1,4 @@
-// src/utils/regexRules.ts v3.23.28
+// src/utils/regexRules.ts v3.23.46
 // 正则规则的双向语法转换。
 // 技术事实（避免生成无法生效的规则）：
 //   - AdGuard 以 /pattern/ 表达正则过滤，@@/pattern/ 为例外（白名单）；
@@ -9,7 +9,7 @@
 import { forEachLine } from './iterateLines';
 
 /** 正则规则的源语法 */
-export type RegexSource = 'adguard' | 'pihole';
+type RegexSource = 'adguard' | 'pihole';
 
 /** 已识别的正则规则 */
 export interface RegexRule {

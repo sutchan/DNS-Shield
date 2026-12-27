@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.45 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.46 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.46] - 2026-12-27
+
+### Changed
+- 文档精简（`DOC-CODE-SLIM-01`）：`README.md` / `README.en.md` 删除过时的「项目状态（v3.22.12）」大段（过期「最新功能变更」、过期「未完成任务 0 项」与与 SPEC 重复的「关键决策记录」表），改为「项目状态与边界」精简说明；`README.en.md` 尾部不再书写固定版本号（避免偏离徽章与 `package.json`）；`docs/07-improvements.md` 由 267 行压缩为归档索引（保留 O-01~O-13 编号 / 结论 / 归档条目与未来展望，方案正文与实测证据以 `docs/tasks-done.md` 为准）；`docs/SPEC.md` §13 版本历史表精简为指向 `CHANGELOG.md`，不再维护第二份版本表
+- 冗余代码清理：移除 24 个源文件中 29 处无外部引用的 `export` 修饰（类型 / 常量 / 内部工具函数改为文件内私有，对外导出契约与运行行为不变）；新增 `src/components/GuideModalHeader.tsx`，抽取 `RuleTesterModal` / `ScriptGeneratorModal` 重复的弹窗头部 JSX（图标 + 标题 + 关闭按钮，原有语义化 id 与 aria 属性保持不变）
+- 临时文件清理：清空 `.tmp/` 下的诊断扫描脚本与缓存子目录（`node scripts/manage-tmp.mjs --clean`），保留 `.tmp/` 约定子目录；`openwrt-package/`、`archive/`、`.codebuddy/` 等按规范保留
+
+### Docs
+- `docs/SPEC.md` §2 目录树补 `GuideModalHeader.tsx`；`docs/tasks.md` 组件规模统计更新为顶层 22 个组件 `.tsx` + `ui/` 9 个；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.46
+- `DOC-CODE-SLIM-01` 归档至 `docs/tasks-done.md` §三十五
 
 ## [3.23.45] - 2026-12-27
 

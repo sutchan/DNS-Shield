@@ -1,4 +1,4 @@
-// src/utils/scriptGenerator.ts v3.23.33
+// src/utils/scriptGenerator.ts v3.23.46
 // 路由器与 DNS 守护进程一键同步脚本生成器：
 // 支持针对 AsusWRT-Merlin / OpenWrt / SmartDNS / Pi-hole 生成自动拉取、备份与重启的 Shell 脚本。
 // v3.22.0：移除 curl -k / wget --no-check-certificate 降级（T-AUD-H03），脚本以 root 覆盖
@@ -8,7 +8,7 @@ import { SITE_URL } from '../config/site';
 
 export type RouterScriptTarget = 'openwrt' | 'merlin' | 'padavan' | 'smartdns' | 'pihole';
 
-export interface ScriptOptions {
+interface ScriptOptions {
   ruleUrl: string;
   target: RouterScriptTarget;
 }

@@ -1,4 +1,4 @@
-// src/components/ui/Badge.tsx v3.23.24
+// src/components/ui/Badge.tsx v3.23.46
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -26,7 +26,7 @@ const badgeVariants = cva(
   }
 )
 
-export interface BadgeProps
+interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof badgeVariants> {
   /** 语义化容器 id（SPEC §4.4：容器类元素必须带语义化 id） */

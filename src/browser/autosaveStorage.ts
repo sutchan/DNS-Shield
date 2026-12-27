@@ -1,4 +1,4 @@
-// src/browser/autosaveStorage.ts v3.23.34
+// src/browser/autosaveStorage.ts v3.23.46
 // 自动保存存储层：以 IndexedDB 为主（突破 LocalStorage 5MB 上限，支撑超长规则列表），
 // 不可用时（SSR / 隐私模式 / 配额超限）自动降级 localStorage，保证功能不中断。
 // 读取时若 IndexedDB 尚无数据而 localStorage 存有同一新键草稿，会一次性迁移到 IndexedDB。
@@ -116,7 +116,7 @@ export const readAutosaveTime = async (): Promise<number | null> => {
 };
 
 /** 写入结果：失败必须显式返回，禁止静默丢数据（T-AUD-H04） */
-export interface AutosaveWriteResult {
+interface AutosaveWriteResult {
   ok: boolean;
   /** oversize：内容超出 localStorage 降级通道上限；unavailable：两处存储均写入失败 */
   reason?: 'oversize' | 'unavailable';

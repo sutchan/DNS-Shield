@@ -1,4 +1,4 @@
-// src/hooks/useLineNumbers.ts v3.23.43
+// src/hooks/useLineNumbers.ts v3.23.46
 // 视图辅助：依据文本内容为行号槽位生成行号。操作 DOM ref，属 UI 层逻辑，
 // 故置于 hooks/ 而非纯逻辑 utils/（utils/ 约定不含 React/DOM 依赖）。
 // v3.23.43：超长文本（> VIRTUAL_LINE_NUMBER_THRESHOLD 行）改为「滚动窗口」渲染，
@@ -7,11 +7,11 @@
 import { countLines } from '../utils/lineCount';
 
 /** 与 editor.css 中 .line-numbers / .editor-textarea 的 line-height: 1.5rem 对齐 */
-export const LINE_NUMBER_HEIGHT = 24;
+const LINE_NUMBER_HEIGHT = 24;
 /** .line-numbers 的上内边距（0.75rem），虚拟行号首行起始偏移 */
 const GUTTER_PADDING_TOP = 12;
 /** 低于该行数继续整块渲染行号（与既有行为一致，测试依赖） */
-export const VIRTUAL_LINE_NUMBER_THRESHOLD = 500;
+const VIRTUAL_LINE_NUMBER_THRESHOLD = 500;
 /** 视口上下额外渲染的缓冲行数，降低快速滚动时露白 */
 const OVERSCAN_ROWS = 12;
 /** 容器尚未测量高度时的视口兜底值 */

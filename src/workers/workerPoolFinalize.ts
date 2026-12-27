@@ -1,4 +1,4 @@
-// src/workers/workerPoolFinalize.ts v3.23.28
+// src/workers/workerPoolFinalize.ts v3.23.46
 // 并行分片的聚合收尾：把「按分片序拼接 → 全局跨行后处理」收敛为可单测的纯函数，
 // 并统一承接聚合异常，避免 useWorkerPool 中先删除任务再聚合导致 Promise 永挂。
 
@@ -15,7 +15,7 @@ export interface ParallelParseResult {
   elapsed: number;
 }
 
-export interface ShardResult {
+interface ShardResult {
   raw: RawCollected;
   counters: RawCounters;
 }

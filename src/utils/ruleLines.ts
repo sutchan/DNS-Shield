@@ -1,4 +1,4 @@
-// src/utils/ruleLines.ts v3.23.33
+// src/utils/ruleLines.ts v3.23.46
 // 框架无关的规则行单一实现（T-AUD-M15）：运行时惰性生成器与构建期产物生成器共用。
 // 仅覆盖「黑名单 / 自定义 DNS」这两类两侧语义完全一致的行；白名单因发布产物
 // 兼容历史格式（pihole/bind 等带注释）仍由各侧保留适配层，避免改变既有产物字节。
@@ -15,7 +15,7 @@ export const stripControlChars = (value: string): string =>
 export const sanitizeRuleToken = (value: string): string =>
   stripControlChars(value).replace(/\s+/g, '');
 
-export interface RuleLineSettings {
+interface RuleLineSettings {
   ipv4: string;
   ipv6: string;
   blockIPv6: boolean;

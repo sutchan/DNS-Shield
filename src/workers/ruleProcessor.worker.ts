@@ -1,4 +1,4 @@
-// src/workers/ruleProcessor.worker.ts v3.11.0
+// src/workers/ruleProcessor.worker.ts v3.23.46
 // 规则处理 Worker：将大文本的解析 / 排序 / 去重移出主线程，
 // 避免导入 10 万+ 条域名时阻塞 UI 渲染；解析过程按行数分片上报进度。
 // 注意：此处刻意不引入 webworker lib（与 dom lib 存在全局类型冲突），
@@ -11,7 +11,7 @@ import type { ParseStats } from '../types/formats';
 
 export type RuleWorkerTask = 'parse' | 'sort' | 'dedupe';
 
-export interface RuleWorkerRequest {
+interface RuleWorkerRequest {
   id: number;
   task: RuleWorkerTask;
   text: string;

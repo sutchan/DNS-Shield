@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-27（与 package.json v3.23.45 对齐） · 文档集版本：v3.23.45
+> 最后审查：2026-12-27（与 package.json v3.23.46 对齐） · 文档集版本：v3.23.46
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.45 |
+| 当前版本 | v3.23.46 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -155,6 +155,7 @@ dns-shield/
 │   │   ├── CategoryFilter.tsx      # 上游分类筛选（T-P2-01/05）
 │   │   ├── RuleTesterModal.tsx    # 域名匹配测试弹窗
 │   │   ├── ScriptGeneratorModal.tsx # 路由器同步脚本弹窗
+│   │   ├── GuideModalHeader.tsx    # 弹窗头部公共组件（图标 + 标题 + 关闭按钮，v3.23.46）
 │   │   ├── GuideModal.tsx           # 使用指南弹窗
 │   │   └── FlowViz.tsx            # 静态数据快照面板（v3.13.5 起移除下落 token 动效）
 │   ├── config/
@@ -377,7 +378,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.45 |
+| 版本号 | 3.23.46 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -676,20 +677,4 @@ GitHub Release 由 CI 自动发布，不要求手动打 tag。当 `main` 分支�
 
 ## 13. 版本历史
 
-> 下表仅列关键节点；逐版完整变更以 `CHANGELOG.md` 为准，本节不回填近期版本，避免两处维护同一事实。
-
-| 版本 | 日期 | 变更 |
-|------|------|------|
-| v3.7.12 | 2026-08-09 | 文档同步与完善：统一全项目版本号至 v3.7.12；修正 openspec/config.yaml 版本、README.en 域名数与预设源、DEPLOYMENT Dockerfile(pnpm)、CONTRIBUTING 开发命令(pnpm)；对齐各文档与实际代码 |
-| v3.7.10 | 2026-08-09 | 修复 AdGuard 输出 IPv6 通配符前缀、Service Worker 缓存键改用 env.version、补充 fileUtils 流式读取单测；统一全项目版本号至 v3.7.10 |
-| v3.7.0 | 2026-07-21 | 安全与性能加固：fetchFromUrl 增加 10MB 响应体积上限（流式读取防大响应 DoS）、fetchFromUrls 改为并发抓取（Promise.allSettled）；补充 fileUtils 单元测试（体积上限/非法 URL/HTTP 错误/并发容错）；i18n 16 语言键 100% 覆盖验证；统一全项目版本号至 v3.7.0 |
-| v3.6.1 | 2026-07-21 | 全项目代码审查与质量对齐：TypeScript 严格类型检查、ESLint、Vitest(31 项) 全部通过；i18n 16 种语言键全覆盖并验证多语言切换；parser.sortDomains 性能优化（Schwartzian 变换）；新增 rulesGenerator 单元测试覆盖核心规则生成；对齐 openspec/prototype 规范；统一全项目版本号至 v3.6.1 |
-| v3.6.0 | 2026-07-21 | 增量版本对齐：代码与文档版本号统一至 v3.6.0（未单独记录变更日志） |
-| v3.5.0 | 2026-07-17 | 安全加固：Service Worker 缓存策略优化（同源+扩展名白名单）、CSP 增强（frame-ancestors/worker-src）、新增 HSTS/COOP/CORP 安全头部、文件名安全验证（sanitizeFilename）；Badge 组件新增 success/warning 变体、Button 组件新增 loading 状态；设计系统文档同步更新（HSL 色彩空间修正）；README/CHANGELOG/openspec 规范文档全面同步更新；全项目版本号统一至 v3.5.0 |
-| v3.4.0 | 2026-07-03 | 项目目录整理：移除冗余文件，shadcn/ 归入 prototype/ 统一管理；完善 GitHub Issue 模板配置；根目录新增 CHANGELOG.md |
-| v3.3.0 | 2026-07-03 | 完成 4 个超过 200 行文件的模块拆分；新增 SettingsPanel/UrlSection/useSettings/useLoading 模块；移除所有 i18n 翻译中的 emoji 图标；版本统一 v3.4.0 |
-| v3.2.0 | 2026-07-03 | 新增 domainValidator.ts/InputEditor.tsx 模块拆分；清理废弃 i18n 键；版本统一 v3.2.0 |
-| v3.1.0 | 2026-06-30 | 添加 Accordion 组件，完善按钮点击缩放和面板悬停浮起动效 |
-| v3.0.0 | 2026-06-30 | 设计系统全面重构：oklch 色彩空间、Swiss Precision 排版、Apple 风格动效曲线 |
-| v2.3.2 | 2024-06-19 | 添加缺失国际化翻译键，创建 openspec 规范文档 |
-| v2.3.0 | 2024-06-19 | 合并 trae/solo-agent 分支，添加 shadcn/ui，安全加固 |
+> 逐版完整变更以 [`CHANGELOG.md`](../CHANGELOG.md) 为准（含版本号、日期与分类，v2.0.0 起全部保留）；本节不再维护第二份版本表，避免两处重复。

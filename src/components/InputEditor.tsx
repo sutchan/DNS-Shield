@@ -1,4 +1,4 @@
-// src/components/InputEditor.tsx v3.23.43
+// src/components/InputEditor.tsx v3.23.46
 // 域名编辑器组件 —— 从 InputPanel 拆分
 // DOM id 统一为 kebab-case 语义命名（source-editor / input-line-numbers），
 // 与项目规范及 useHomeController.scrollToInput 的 getElementById 契约一致。
@@ -11,8 +11,8 @@ import { countLines } from '../utils/lineCount';
 import { SourceVirtualView } from './SourceVirtualView';
 
 /** 超过该行数或字符数时切换为虚拟只读预览（原生 textarea 排版成本随行数线性膨胀） */
-export const VIRTUAL_INPUT_LINE_THRESHOLD = 20000;
-export const VIRTUAL_INPUT_CHAR_THRESHOLD = 1_000_000;
+const VIRTUAL_INPUT_LINE_THRESHOLD = 20000;
+const VIRTUAL_INPUT_CHAR_THRESHOLD = 1_000_000;
 
 interface InputEditorProps {
   sourceInput: string;

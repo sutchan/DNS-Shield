@@ -1,4 +1,4 @@
-// src/test-utils/renderHook.ts v3.12.0
+// src/test-utils/renderHook.ts v3.23.46
 // 极简 renderHook：仅依赖 react-dom/client 与 React 18.3 内置的 act()。
 // 为什么不用 @testing-library/react：其 peer 依赖 `react` 在当前依赖树下解析不到
 // （Cannot find module 'react'），而引入它只为 hooks 测试并不划算。
@@ -7,7 +7,7 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 
-export interface RenderHookResult<T> {
+interface RenderHookResult<T> {
   /** result.current 指向最近一次渲染的钩子返回值 */
   result: { current: T };
   /** 卸载并清理容器 */

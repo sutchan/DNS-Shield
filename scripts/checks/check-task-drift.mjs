@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// scripts/checks/check-task-drift.mjs v3.23.7 — 任务型表述与任务清单唯一来源巡检
+// scripts/checks/check-task-drift.mjs v3.23.45 — 任务型表述与任务清单唯一来源巡检
+// v3.23.45：PROMPT.md 迁入 docs/ 后进入巡检范围，其「铁律」条款原文列入 PHRASE_ALLOWLIST。
 //
 // 规范：docs/SPEC.md §5.3「任务记录规范（强制）」——docs/tasks.md 是未完成任务
 // 唯一来源；其他文档/代码不得另建任务清单或残留未登记的 TODO / 待评估 / 修： 等
@@ -46,6 +47,7 @@ const PHRASE_ALLOWLIST = [
   { file: 'docs/SPEC.md', text: '任务型表述回流（强制）' },   // §5.3 第 8 条规则原文
   { file: 'docs/README.md', text: '任务型表述（「修：」' },   // §5 文档维护规则原文
   { file: 'docs/05-user-guide.md', text: '输入待验证域名' },  // 用户操作示例（示例域名）
+  { file: 'docs/PROMPT.md', text: '任务唯一来源' },           // 铁律条款原文（v3.23.45 自根目录迁入）
 ];
 
 const CODE_SCAN_DIRS = ['src', 'scripts', 'e2e'];

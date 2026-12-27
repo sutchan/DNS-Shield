@@ -1,4 +1,4 @@
-// src/hooks/useCategoryFilter.ts v3.23.28
+// src/hooks/useCategoryFilter.ts v3.23.46
 // 域名分类筛选：加载真实分类索引，按用户选中的上游来源过滤域名列表。
 // 索引不可用（未运行聚合脚本）时 selected 恒为空、filteredData 等于原数据，
 // 主流程完全不受影响。
@@ -8,7 +8,7 @@ import { useCategoryIndex } from './useCategoryIndex';
 import { filterDomainsByCategory, type CategoryKey } from '../utils/domainCategory';
 import type { ParsedData } from '../types';
 
-export interface UseCategoryFilterResult {
+interface UseCategoryFilterResult {
   index: ReturnType<typeof useCategoryIndex>['index'];
   available: boolean;
   selected: ReadonlySet<CategoryKey>;

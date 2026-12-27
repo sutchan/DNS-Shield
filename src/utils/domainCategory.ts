@@ -1,4 +1,4 @@
-// src/utils/domainCategory.ts v3.11.0
+// src/utils/domainCategory.ts v3.23.46
 // 域名分类与标签过滤：分类完全依据「该域名真实出现在哪些上游规则源中」推导，
 // 不引入任何虚构类别或估算数据。上游清单见 scripts/generators/aggregate-upstream.mjs。
 // 每个上游源对应一个可解释的语义分类，用户可据此打标、筛选与选择性导出。
@@ -7,7 +7,7 @@
 export type CategoryKey = 'adguard' | 'easylist' | 'neohosts' | 'stevenblack' | 'youslist' | 'curated';
 
 /** 分类定义（labelKey 为 i18n 键，由 UI 层翻译） */
-export interface CategoryDefinition {
+interface CategoryDefinition {
   key: CategoryKey;
   labelKey: string;
   /** 语义说明（对应上游源真实定位） */
@@ -27,7 +27,7 @@ export const CATEGORY_DEFINITIONS: readonly CategoryDefinition[] = [
 ] as const;
 
 /** 分类键集合 */
-export type CategoryKeySet = ReadonlySet<CategoryKey>;
+type CategoryKeySet = ReadonlySet<CategoryKey>;
 
 /** 域名 → 命中的分类集合 */
 export type CategoryIndex = ReadonlyMap<string, CategoryKeySet>;

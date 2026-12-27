@@ -1,8 +1,8 @@
-// src/components/ui/EmptyState.tsx v3.19.0
+// src/components/ui/EmptyState.tsx v3.23.46
 // 统一空状态组件：对齐 docs/CHECKLIST.md「空状态有统一组件」。
 import type { ReactNode } from 'react';
 
-export interface EmptyStateProps {
+interface EmptyStateProps {
   /** 语义化容器 id，便于测试与无障碍定位 */
   id: string;
   icon?: ReactNode;

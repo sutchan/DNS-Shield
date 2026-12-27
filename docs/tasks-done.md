@@ -1024,3 +1024,16 @@
 - **影响范围**：`vitest.config.mts`、`playwright.config.ts`、`scripts/manage-tmp.mjs`、`scripts/manage-clean.mjs`、`scripts/checks/verify-local.mjs`、`scripts/checks/check-root-clean.mjs`、`.github/workflows/ci.yml`、`docs/PROMPT.md`（由根目录迁入）、`docs/{SPEC,README,TEMP-FILES,06-faq-troubleshooting,CHECKLIST,tasks,tasks-done}.md`、`README.md` / `README.en.md`、`.github/CONTRIBUTING.md`、`.gitignore`、版本源与 12 格式产物。
 - **验收标准**：`npm run test:coverage` 与 `check:a11y` 产物落 `.tmp/coverage`、`.tmp/test-results`，根目录不再出现 `coverage/` 与 `test-results/`；CI 覆盖率上传路径匹配；根目录不再有 `PROMPT.md`，`check-root-clean` 白名单移除后通过；全量门禁通过。
 - **完成摘要**：`vitest.config.mts` 增加 `coverage.reportsDirectory: '.tmp/coverage'`，`playwright.config.ts` 增加 `outputDir: '.tmp/test-results'`，`verify-local.mjs` 临时 Chrome 配置同步覆写 `outputDir: '../.tmp/test-results'`（临时配置在 `.tmp/` 下相对路径基准不同），`manage-tmp.mjs` 约定子目录新增 `coverage` / `test-results`，CI 上传路径改为 `.tmp/coverage/`；`git mv PROMPT.md docs/PROMPT.md` 并更新头注释与目录边界说明，`check-root-clean.mjs` 根白名单移除 `PROMPT.md`，`docs/tasks.md`、`docs/SPEC.md` 目录树、`docs/README.md` 导航同步；验证后根目录无 `coverage/`、`test-results/`，`.tmp/coverage` 与 `.tmp/test-results` 正常生成；版本升至 v3.23.45，同步展示位、活跃文档头元数据与 12 格式产物。
+
+## 三十五、DOC-CODE-SLIM-01 文档精简与冗余清理归档（v3.23.46，2026-12-27）
+
+> 用户要求「精简项目文档、清理冗余文件、清理冗余代码且不改变现有功能」，并在方案选项中选定：文档「过时段 + 压缩 07 + SPEC §13」、文件「清 `.tmp` 临时脚本与缓存」、代码「去无引用 export + 抽重复弹窗头」、提交发布「提交并推送，升版 v3.23.46」；`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：DOC-CODE-SLIM-01
+- **目标**：去除活跃文档中的过时陈述与重复内容；清理会话级临时文件；消除无引用导出与重复弹窗头部 JSX；功能、导出契约与测试基线保持不变。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`README.md`、`README.en.md`、`docs/{07-improvements,SPEC,tasks,tasks-done}.md`、`CHANGELOG.md`、`src/components/{GuideModalHeader,RuleTesterModal,ScriptGeneratorModal}.tsx` 及 24 个移除无引用导出的源文件、版本三源、`docs/openapi.yaml` 与 12 格式产物。
+- **验收标准**：README / README.en 不再出现 v3.22.12 过时状态段与重复决策表；`docs/07-improvements.md` 压缩为可检索的归档索引且 O-01~O-13 结论完整；`docs/SPEC.md` §13 不再重复 CHANGELOG 版本表；`.tmp/` 仅含约定空子目录；`tsc --noUnusedLocals --noUnusedParameters` 与全量门禁通过，评测数与 e2e 断言不变。
+- **完成摘要**：`README.md` / `README.en.md` 的「项目状态（v3.22.12）」段替换为「项目状态与边界」（已知边界 / 架构要点 / 任务与指标），删除重复的「关键决策记录」表，`README.en.md` 尾部版本行改为指向徽章；`docs/07-improvements.md` 267 行 → 32 行归档索引（保留 13 项编号、优先级、结论摘要与归档条目，方案正文以 `docs/tasks-done.md` 为准）；`docs/SPEC.md` §13 版本历史表改为指向 `CHANGELOG.md`（v2.0.0 起全量保留）；24 个源文件移除 29 处无外部引用的 `export`（类型 / 常量 / 内部函数改为文件内私有）；新增 `src/components/GuideModalHeader.tsx`（图标 + 标题 + 关闭按钮，`idPrefix` 派生原有 kebab-case id），`RuleTesterModal.tsx` 165 → 148 行、`ScriptGeneratorModal.tsx` 142 → 127 行；`node scripts/manage-tmp.mjs --clean` 清空 `.tmp/` 下扫描脚本与缓存目录；`docs/SPEC.md` §2 目录树补 `GuideModalHeader.tsx`，`docs/tasks.md` 组件统计更新为顶层 22 个 `.tsx` + `ui/` 9 个；版本升至 v3.23.46，同步展示位、活跃文档头元数据与 12 格式产物。

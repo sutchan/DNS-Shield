@@ -1,4 +1,4 @@
-// src/utils/domainFetch.ts v3.23.31
+// src/utils/domainFetch.ts v3.23.46
 // 从指定 URL 拉取域名文本，带 10s 超时（AbortController）与体积安全上限。
 // 流式读取并按累计字节数强制截断（不信任 content-length 头，防 DoS）。
 // 支持 ETag 条件请求（If-None-Match）：命中 304 时返回 notModified，由调用方复用缓存正文。
@@ -10,9 +10,9 @@
 import { isValidHttpUrl } from '../browser/fileUtils';
 import { parseContentLength, exceedsSizeLimit, isSameOriginPath } from './fetchGuards';
 
-export type FetchErrorType = 'network' | 'timeout' | 'too_large' | 'empty' | 'aborted';
+type FetchErrorType = 'network' | 'timeout' | 'too_large' | 'empty' | 'aborted';
 
-export interface FetchResult {
+interface FetchResult {
   ok: boolean;
   text?: string;
   error?: FetchErrorType;
@@ -22,7 +22,7 @@ export interface FetchResult {
   notModified?: boolean;
 }
 
-export interface FetchOptions {
+interface FetchOptions {
   /** 上次响应的 ETag，作为 If-None-Match 发送以走 304 增量路径 */
   etag?: string | null;
   /** 外部取消信号：请求被调用方中止时返回 error: 'aborted' */

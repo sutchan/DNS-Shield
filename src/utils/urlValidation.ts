@@ -1,4 +1,4 @@
-// src/utils/urlValidation.ts v3.23.36
+// src/utils/urlValidation.ts v3.23.46
 // URL 校验纯函数（从 useUrlManager 抽出，保持 hooks 主文件 ≤200 行）：
 // 统一同源相对路径 + https host 白名单判定，并区分「语法/协议非法」与
 // 「host 不在允许列表」两类错误，供 hooks 与表单常驻错误共用。
@@ -12,7 +12,7 @@ export const isAllowedClientUrl = (url: string): boolean =>
   isSameOriginPath(url) || isAllowedFetchUrl(url, ALLOWED_FETCH_HOSTS);
 
 /** URL 语法/协议是否合法：同源路径或 http(s) 绝对地址 */
-export const hasValidUrlSyntax = (url: string): boolean => {
+const hasValidUrlSyntax = (url: string): boolean => {
   if (isSameOriginPath(url)) return true;
   try {
     const parsed = new URL(url);

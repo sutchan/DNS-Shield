@@ -2,9 +2,9 @@
 
 ![DNS Shield](public/logo.svg)
 
-<!-- Last reviewed: 2026-12-27 (aligned with package.json v3.23.45) -->
+<!-- Last reviewed: 2026-12-27 (aligned with package.json v3.23.46) -->
 
-[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.45-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.46-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Router-level DNS-based ad blocking filter list with a web management tool. It both **generates** rule lists from a unified domain source and **converts** existing lists between different formats.
 
@@ -111,12 +111,11 @@ npm run test        # unit tests (Vitest)
 npm run clean       # remove build artifacts (.next and legacy coverage / test-results; test output lives in .tmp/)
 ```
 
-## Project Status (v3.22.12 · 2026-12-23)
+## Project Status & Boundaries
 
-- **Latest changes** — Vercel configuration hardening at v3.22.6: deploy token is no longer passed on the command line, GA4 configuration is split between Vercel project env and EdgeOne GitHub Secret, `.vercel/` is gitignored, and stale comments/whitelist entries were removed. Previously: task ledger review at v3.22.5 with 0 open tasks and a complete archive; CI → Deploy → Release green with automatic `v3.22.4` tag / Release (14 assets); axe-core + Playwright a11y gate in CI; three-tier router compatibility mapping; Node constraint `>=24.15.0 <25`; all 13 optimization items archived. Full history: [CHANGELOG.md](CHANGELOG.md).
-- **Known boundaries** — production CSP keeps `'unsafe-inline'` for the first-paint script (Trusted Types assessment: not enabling, see [CSP assessment](docs/05-security-assessment-csp.md)); some ad domains hardcode HTTPS and some devices cap hosts-file size; production Service Worker is registered with network-first for data files and navigations (cache fallback offline), while offline regression is covered only by vm-sandbox unit tests, not browser e2e yet; `/api/` in `robots.txt` is declarative only — there is **no business REST API**.
-- **Open tasks** — 0 as of 2026-11-27. Single source of truth: [docs/tasks.md](docs/tasks.md) §2; completed work archived in [docs/tasks-done.md](docs/tasks-done.md). This document does not maintain a second task list.
-- **Key decisions** — pure front-end with no backend; `domains.txt` as the single source (12 formats = 1 source + 11 derived files); ≥20000-line sharded Worker parsing with fallback; `next.config.js` as the single security-header source. Details: [docs/01-overview.md §4](docs/01-overview.md#4-架构设计) and [docs/SPEC.md §0](docs/SPEC.md#0-规范总览与适用规则).
+- **Known boundaries** — production CSP keeps `'unsafe-inline'` for the first-paint script (Trusted Types assessment: not enabling, see [CSP assessment](docs/05-security-assessment-csp.md)); some ad domains hardcode HTTPS and some devices cap hosts-file size; the Service Worker is network-first for data files and navigations (offline regression covered by unit tests); `/api/` in `robots.txt` is declarative only — there is **no business REST API**.
+- **Architecture** — pure front-end with no business backend; a single `domains.txt` source derives the other 11 format files; inputs of 20000+ lines are sharded across Web Workers with graceful fallback; `next.config.js` is the single security-header source. Details: [docs/01-overview.md](docs/01-overview.md), [docs/SPEC.md](docs/SPEC.md).
+- **Tasks & metrics** — open tasks and live metrics live solely in [docs/tasks.md](docs/tasks.md); completed work is archived in [docs/tasks-done.md](docs/tasks-done.md). Per-release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Docs & Conventions
 
@@ -136,4 +135,4 @@ MIT License
 
 ## Version
 
-Current version: v3.22.12. See [CHANGELOG.md](CHANGELOG.md) for the full history.
+Current version is shown in the badge above; see [CHANGELOG.md](CHANGELOG.md) for the full history.

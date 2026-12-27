@@ -1,4 +1,4 @@
-// src/hooks/useCategoryIndex.ts v3.22.14
+// src/hooks/useCategoryIndex.ts v3.23.46
 // 分类索引加载：从 public/category-index.txt 拉取「<source> <domain>」索引并解析。
 // 该文件由 scripts/generators/gen-format-files.mjs 随构建产物生成（真实上游命中按聚合源写入，
 // 未命中任何上游的黑名单域名标 curated），并由 npm run check:category-index 门禁
@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { parseCategoryIndex, type CategoryIndex } from '../utils/domainCategory';
 
-export interface UseCategoryIndexResult {
+interface UseCategoryIndexResult {
   index: CategoryIndex;
   /** 索引是否可用（有真实数据） */
   available: boolean;

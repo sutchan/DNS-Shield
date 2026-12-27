@@ -1,10 +1,11 @@
-// src/components/ScriptGeneratorModal.tsx v3.23.36
+// src/components/ScriptGeneratorModal.tsx v3.23.46
 // 路由器与 DNS 守护进程同步脚本生成弹窗
 'use client';
 import * as React from 'react';
-import { X, Terminal, Copy, Check } from 'lucide-react';
+import { Terminal, Copy, Check } from 'lucide-react';
 import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
+import { GuideModalHeader } from './GuideModalHeader';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/Select';
 import { copyToClipboard } from '../browser/fileUtils';
 import { defaultRuleUrlForTarget, generateRouterScript, RouterScriptTarget } from '../utils/scriptGenerator';
@@ -62,27 +63,13 @@ export const ScriptGeneratorModal: React.FC<ScriptGeneratorModalProps> = ({ open
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="guide-modal-header" id="script-generator-header">
-          <div className="flex items-center gap-2" id="script-generator-title-row">
-            <Terminal className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h2 className="guide-modal-title text-lg font-semibold" id="script-generator-modal-title">
-              {t.routerScriptTitle}
-            </h2>
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-            className="guide-modal-close"
-            id="script-generator-close-btn"
-            aria-label={t.close}
-            title={t.close}
-            ref={closeBtnRef}
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </Button>
-        </div>
+        <GuideModalHeader
+          idPrefix="script-generator"
+          title={t.routerScriptTitle}
+          icon={Terminal}
+          onClose={onClose}
+          closeBtnRef={closeBtnRef}
+        />
 
         <div className="guide-modal-body space-y-4 pt-2" id="script-generator-body">
           <p className="text-sm text-muted-foreground">{t.routerScriptDesc}</p>

@@ -1,11 +1,12 @@
-// src/components/RuleTesterModal.tsx v3.23.36
+// src/components/RuleTesterModal.tsx v3.23.46
 // 域名拦截匹配独立测试弹窗：支持实时输入任意域名或 URL 进行规则匹配分析
 'use client';
 import * as React from 'react';
-import { X, SearchCheck, CheckCircle2, ShieldAlert, Globe, HelpCircle } from 'lucide-react';
+import { SearchCheck, CheckCircle2, ShieldAlert, Globe, HelpCircle } from 'lucide-react';
 import { useT } from '../context/AppContext';
 import { Button } from './ui/Button';
 import { Input } from './ui/Input';
+import { GuideModalHeader } from './GuideModalHeader';
 import { ParsedData } from '../types';
 import { matchDomainRule, RuleMatchResult } from '../utils/ruleMatcher';
 import { useModalA11y } from '../hooks/useModalA11y';
@@ -51,27 +52,13 @@ export const RuleTesterModal: React.FC<RuleTesterModalProps> = ({ open, onClose,
         ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="guide-modal-header" id="rule-tester-header">
-          <div className="flex items-center gap-2" id="rule-tester-title-row">
-            <SearchCheck className="w-5 h-5 text-primary" aria-hidden="true" />
-            <h2 className="guide-modal-title text-lg font-semibold" id="rule-tester-modal-title">
-              {t.ruleTesterTitle}
-            </h2>
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-            className="guide-modal-close"
-            id="rule-tester-close-btn"
-            aria-label={t.close}
-            title={t.close}
-            ref={closeBtnRef}
-          >
-            <X className="w-4 h-4" aria-hidden="true" />
-          </Button>
-        </div>
+        <GuideModalHeader
+          idPrefix="rule-tester"
+          title={t.ruleTesterTitle}
+          icon={SearchCheck}
+          onClose={onClose}
+          closeBtnRef={closeBtnRef}
+        />
 
         <div className="guide-modal-body space-y-4 pt-2" id="rule-tester-body">
           <p className="text-sm text-muted-foreground">{t.ruleTesterDesc}</p>

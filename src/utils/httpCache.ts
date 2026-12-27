@@ -1,10 +1,10 @@
-// src/utils/httpCache.ts v3.23.2
+// src/utils/httpCache.ts v3.23.46
 // 远程规则源的增量缓存：记录正文 + ETag + 抓取时间，
 // 供条件请求（If-None-Match）复用与离线兜底，避免重复下载大体量规则文件。
 
 import { idbGet, idbSet, STORE_HTTP } from '../browser/idb';
 
-export interface HttpCacheRecord {
+interface HttpCacheRecord {
   text: string;
   /** 上次响应的 ETag，无 ETag 时为 null（下次走全量请求） */
   etag: string | null;

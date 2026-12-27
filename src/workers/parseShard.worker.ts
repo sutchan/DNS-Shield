@@ -1,4 +1,4 @@
-// src/workers/parseShard.worker.ts v3.16.0
+// src/workers/parseShard.worker.ts v3.23.46
 // 多核并行解析的分片 Worker：接收一段按行边界切分的文本，执行逐行收集阶段
 //（collectLines，无跨行状态），返回原始产物与计数器；跨分片的去重 /
 // 白名单剔除黑名单由主线程聚合后统一执行（finalizeParsed），保证并行结果
@@ -9,7 +9,7 @@
 import { collectLines } from '../utils/parser';
 import type { RawCollected, RawCounters } from '../utils/parser';
 
-export interface ParseShardRequest {
+interface ParseShardRequest {
   id: number;
   taskId: number;
   shardIndex: number;
