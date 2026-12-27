@@ -1,9 +1,9 @@
-// src/hooks/useRules.ts v3.23.28
+// src/hooks/useRules.ts v3.23.43
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { computeEffectiveStats } from '../utils/rulesGenerator';
 import { generateSingleFormat } from '../utils/formatGenerators.single';
 import { downloadOutput as downloadOutputUtil, copyToClipboard } from '../browser/fileUtils';
-import { generateLineNumbers } from './useLineNumbers';
+import { generateLineNumbers, refreshLineNumbers } from './useLineNumbers';
 import { Settings, ParsedData, Translation, FormatType, Stats } from '../types';
 
 // 判断解析结果是否含有可生成内容（含正则规则）
@@ -111,10 +111,11 @@ export const useRules = (
     setCurrentFormat(format);
   }, []);
 
-  // 同步输出滚动
+  // 同步输出滚动（v3.23.43：同时刷新超长输出的虚拟行号窗口）
   const syncOutputScroll = useCallback(() => {
     if (outputPreviewRef.current && outputLineNumbersRef.current) {
       outputLineNumbersRef.current.scrollTop = outputPreviewRef.current.scrollTop;
+      refreshLineNumbers(outputLineNumbersRef.current);
     }
   }, []);
 

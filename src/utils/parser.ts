@@ -1,4 +1,4 @@
-// src/utils/parser.ts v3.23.30
+// src/utils/parser.ts v3.23.43
 import { parseDomainLine, ParseStats } from './domainValidator';
 import { CustomDnsEntry, ParsedData, RegexRule } from '../types';
 import { forEachLine, countIterableLines } from './iterateLines';
@@ -144,14 +144,20 @@ export const finalizeParsed = (
   });
   // v3.23.30：白名单最高优先——自定义 DNS 也按同域 + 子域继承豁免剔除，
   // 与 prepareRuleData / domainSource.mjs / ruleMatcher 口径一致
-  const effectiveCustomDns = uniqueCustomDns.filter((c) => !isCoveredByWhitelist(c.domain, whitelistSet));
+  // v3.23.43：按需短路——自定义 DNS / 白名单为空时跳过多余的归一化与匹配，
+  // 20 万行清单下可省去十余万次无意义字符串替换。
+  const effectiveCustomDns = whitelistSet.size > 0
+    ? uniqueCustomDns.filter((c) => !isCoveredByWhitelist(c.domain, whitelistSet))
+    : uniqueCustomDns;
   const customDnsSet = new Set(effectiveCustomDns.map((c) => c.domain.replace(/^\*\./, '')));
 
-  const filteredDomains = domains.filter(
-    (d) =>
-      !isCoveredByWhitelist(d, whitelistSet) &&
-      !customDnsSet.has(d.replace(/^\*\./, '')),
-  );
+  const filteredDomains = whitelistSet.size === 0 && customDnsSet.size === 0
+    ? [...domains]
+    : domains.filter(
+        (d) =>
+          !(whitelistSet.size > 0 && isCoveredByWhitelist(d, whitelistSet)) &&
+          !(customDnsSet.size > 0 && customDnsSet.has(d.replace(/^\*\./, ''))),
+      );
   const uniqueWhitelist = [...new Set(whitelist)];
 
   const stats: ParseStats = {

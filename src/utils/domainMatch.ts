@@ -1,4 +1,4 @@
-// src/utils/domainMatch.ts v3.23.0
+// src/utils/domainMatch.ts v3.23.43
 // 域名匹配的单一实现（T-AUD-M15）：规则测试器（ruleMatcher）与规则生成（rulesGenerator
 // 的 prepareRuleData）共用同一套「全等 + 子域」语义，避免两处判断结果不一致——
 // 历史上生成侧按全等剔除白名单、测试器按子域匹配，出现「测试器说已豁免、导出仍拦截子域」。
@@ -7,12 +7,20 @@
 // 这与 AdGuard/Clash 等主流客户端的域名规则行为一致，也是 ruleMatcher 既有口径。
 
 /** 去掉通配前缀、首尾点号并转小写；空串或仅剩点号时返回 ''。 */
-export const normalizeRuleDomain = (raw: string): string =>
-  (raw ?? '')
-    .trim()
-    .toLowerCase()
-    .replace(/^\*\./, '')
-    .replace(/^\.+|\.+$/g, '');
+// v3.23.43：用 startsWith/endsWith + 下标裁切替代正则替换，避免 20 万行白名单
+// 判定时每条域名都跑多次正则（语义与原 .replace 链完全一致）。
+export const normalizeRuleDomain = (raw: string): string => {
+  let value = (raw ?? '').trim().toLowerCase();
+  if (value.startsWith('*.')) value = value.slice(2);
+  if (value.startsWith('.') || value.endsWith('.')) {
+    let start = 0;
+    let end = value.length;
+    while (start < end && value.charCodeAt(start) === 46) start += 1;
+    while (end > start && value.charCodeAt(end - 1) === 46) end -= 1;
+    value = value.slice(start, end);
+  }
+  return value;
+};
 
 /**
  * queryDomain 是否等于 ruleDomain 或为其子域。

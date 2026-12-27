@@ -87,7 +87,7 @@ export interface UseHomeControllerReturn {
   setIsGuideOpen: (value: boolean) => void;
   openGuide: () => void;
   sourceTextareaRef: React.RefObject<HTMLTextAreaElement | null>;
-  syncScroll: () => void;
+  syncScroll: (scrollEl?: HTMLElement | null) => void;
   toggleSection: (section: string) => void;
   openSettings: () => void;
   closeSettings: () => void;

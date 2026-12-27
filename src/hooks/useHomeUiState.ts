@@ -1,7 +1,8 @@
-// src/hooks/useHomeUiState.ts v3.15.0
+// src/hooks/useHomeUiState.ts v3.23.43
 // 首页本地 UI 状态编排（从 useHomeController 抽离）：区域折叠 / 设置弹窗 / 指南弹窗
 // 的开关、编辑器滚动同步、滚动到输入区并聚焦。与领域数据/规则生成解耦，单一职责。
 import { useState, useRef, useCallback } from 'react';
+import { refreshLineNumbers } from './useLineNumbers';
 
 export function useHomeUiState(lineNumbersRef: React.RefObject<HTMLDivElement | null>) {
   // 区域折叠状态
@@ -16,10 +17,14 @@ export function useHomeUiState(lineNumbersRef: React.RefObject<HTMLDivElement | 
   const sourceTextareaRef = useRef<HTMLTextAreaElement>(null);
 
   // 同步滚动（仅用 ref，依赖为空，useCallback 稳定引用）
-  const syncScroll = useCallback(() => {
-    if (sourceTextareaRef.current && lineNumbersRef.current) {
-      lineNumbersRef.current.scrollTop = sourceTextareaRef.current.scrollTop;
-    }
+  // v3.23.43：支持传入实际滚动容器（超长输入为虚拟预览 div，而非 textarea），
+  // 并刷新虚拟行号窗口（超长行号槽位只渲染可视区附近行）。
+  const syncScroll = useCallback((scrollEl?: HTMLElement | null) => {
+    const source = scrollEl ?? sourceTextareaRef.current;
+    const gutter = lineNumbersRef.current;
+    if (!source || !gutter) return;
+    gutter.scrollTop = source.scrollTop;
+    refreshLineNumbers(gutter);
   }, [sourceTextareaRef, lineNumbersRef]);
 
   // 切换区域（函数式 setState 使依赖为空，useCallback 稳定引用，避免下游重渲染）

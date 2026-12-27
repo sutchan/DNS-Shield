@@ -1,4 +1,4 @@
-// src/utils/rulesGenerator.ts v3.23.33
+// src/utils/rulesGenerator.ts v3.23.43
 // 规则生成核心：将解析后的域名数据转换为 Dnsmasq / Hosts / AdGuard / 白名单 /
 // Unbound / Pi-hole / 纯域名 / Bind RPZ / SmartDNS 12 种格式。纯函数、可单测。
 // 头部注释配置（HEADER_CONFIGS）已拆分至 headerConfigs.ts。
@@ -79,12 +79,37 @@ export const generateHeader = (
 // computeEffectiveStats（UI 统计面板）共用，确保两处口径永不漂移（T-P2-07）。
 // 口径约定：blockedDomains = 实际拦截域名（黑名单剔除白名单）+ 自定义 DNS；
 // 统计面板的「有效规则数」另含白名单豁免，属不同指标，不得与前者混用。
+// 单槽结果缓存（v3.23.43）：同一次渲染中 useVisibleFormats / generateSingleFormat /
+// computeEffectiveStats 会以同一组数组与 settings 引用各调用一次；20 万行清单下每次
+// 去重排序 + 白名单剔除耗时约百毫秒，缓存后只计算一次（返回值供只读消费，禁止调用方原地修改）。
+let lastPreparedInputs: {
+  domains: string[];
+  whitelist: string[];
+  customDns: CustomDnsEntry[];
+  settings: Settings;
+} | null = null;
+let lastPreparedResult: {
+  filteredWhitelist: string[];
+  blockedDomains: string[];
+  customDns: CustomDnsEntry[];
+} | null = null;
+
 export const prepareRuleData = (
   domains: string[],
   whitelist: string[],
   customDns: CustomDnsEntry[],
   settings: Settings
 ): { filteredWhitelist: string[]; blockedDomains: string[]; customDns: CustomDnsEntry[] } => {
+  if (
+    lastPreparedInputs &&
+    lastPreparedResult &&
+    lastPreparedInputs.domains === domains &&
+    lastPreparedInputs.whitelist === whitelist &&
+    lastPreparedInputs.customDns === customDns &&
+    lastPreparedInputs.settings === settings
+  ) {
+    return lastPreparedResult;
+  }
   const { dedupDomains, removeWildcard } = settings;
 
   let filteredDomains = [...domains];
@@ -114,7 +139,10 @@ export const prepareRuleData = (
   const blockedDomains = filteredDomains.filter((domain) => !isCoveredByWhitelist(domain, whitelistSet));
   const filteredCustomDns = customDns.filter((item) => !isCoveredByWhitelist(item.domain, whitelistSet));
 
-  return { filteredWhitelist, blockedDomains, customDns: filteredCustomDns };
+  const result = { filteredWhitelist, blockedDomains, customDns: filteredCustomDns };
+  lastPreparedInputs = { domains, whitelist, customDns, settings };
+  lastPreparedResult = result;
+  return result;
 };
 
 // 生成规则：编排解析后的数据经过格式拼接（已拆分至 formatGenerators.ts）

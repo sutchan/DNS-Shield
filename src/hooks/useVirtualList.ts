@@ -1,4 +1,4 @@
-// src/hooks/useVirtualList.ts v3.22.0
+// src/hooks/useVirtualList.ts v3.23.43
 // 轻量虚拟列表：仅渲染可视区域 + overscan 的行，配合固定行高使用。
 // 面向「等宽等高」文本场景（行号列、规则预览），显著降低超长文本的
 // DOM 节点数与首次布局/绘制成本。低于阈值的小文本直接全量渲染。
@@ -10,6 +10,10 @@ export const LINE_HEIGHT_PX = 24;
 
 /** 小于该行数不启用虚拟化 */
 const DEFAULT_THRESHOLD = 500;
+/** 超过该行数时即使首帧未测量视口高度也直接虚拟化，避免超长全文首次渲染卡死主线程 */
+const ALWAYS_VIRTUALIZE_THRESHOLD = 5000;
+/** 首帧尚未测得视口高度时的兜底可视高度（像素） */
+const FALLBACK_VIEWPORT_HEIGHT = 480;
 
 interface UseVirtualListParams {
   itemCount: number;
@@ -64,8 +68,11 @@ export const useVirtualList = ({
     };
   }, [containerRef]);
 
-  // 视口高度未测量前（首帧）不启用虚拟化，避免内容闪烁
-  const isVirtualized = itemCount >= threshold && viewportHeight > 0;
+  // 视口高度未测量前默认不虚拟化（避免首帧闪烁）；但超长文本必须虚拟化，
+  // 否则首帧会把十余万行全文渲染进 DOM，造成秒级主线程阻塞（v3.23.43）。
+  const isVirtualized =
+    itemCount >= threshold && (viewportHeight > 0 || itemCount >= ALWAYS_VIRTUALIZE_THRESHOLD);
+  const effectiveViewportHeight = viewportHeight > 0 ? viewportHeight : FALLBACK_VIEWPORT_HEIGHT;
 
   const { startIndex, endIndex, offsetY, totalHeight } = useMemo(() => {
     const total = itemCount * LINE_HEIGHT_PX;
@@ -73,10 +80,10 @@ export const useVirtualList = ({
       return { startIndex: 0, endIndex: itemCount, offsetY: 0, totalHeight: total };
     }
     const first = Math.max(0, Math.floor(scrollTop / LINE_HEIGHT_PX) - overscan);
-    const visibleCount = Math.ceil(viewportHeight / LINE_HEIGHT_PX) + overscan * 2;
+    const visibleCount = Math.ceil(effectiveViewportHeight / LINE_HEIGHT_PX) + overscan * 2;
     const last = Math.min(itemCount, first + visibleCount);
     return { startIndex: first, endIndex: last, offsetY: first * LINE_HEIGHT_PX, totalHeight: total };
-  }, [itemCount, scrollTop, viewportHeight, isVirtualized, overscan]);
+  }, [itemCount, scrollTop, effectiveViewportHeight, isVirtualized, overscan]);
 
   /** 取出可视区间内的数据切片（未虚拟化时返回原数组） */
   const slice = useCallback(

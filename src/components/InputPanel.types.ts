@@ -19,7 +19,7 @@ export interface InputPanelProps {
   clearUrlError: () => void;
   toggleSection: (section: string) => void;
   handleSourceInput: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
-  syncScroll: () => void;
+  syncScroll: (scrollEl?: HTMLElement | null) => void;
   clearAll: () => void;
   sortDomains: () => void;
   generateRules: () => void;
