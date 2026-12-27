@@ -1,6 +1,6 @@
 # 临时文件管理规范
 
-> 最后审查：2026-12-27（与 package.json v3.23.44 对齐） · 文档集版本：v3.23.44
+> 最后审查：2026-12-27（与 package.json v3.23.45 对齐） · 文档集版本：v3.23.45
 > 权威级别：规范 · 适用版本：v3.21.0 起 · 门禁实现：`scripts/checks/check-root-clean.mjs`（CI `rootclean` job） · 管理工具：`scripts/manage-tmp.mjs`
 
 ## 1. 唯一合法临时目录
@@ -21,7 +21,9 @@
 | `.tmp/logs/` | 运行日志（`vitest`、`lint`、`build`、预览服务重定向输出） |
 | `.tmp/cache/` | 构建缓存（如 `tsconfig.tsbuildinfo` 指定到此） |
 | `.tmp/downloads/` | 临时下载文件 |
-| `.tmp/test-output/` | 测试输出、覆盖率报告（可覆写 `coverage/` 到此） |
+| `.tmp/test-output/` | 通用测试输出 / 临时报告 |
+| `.tmp/coverage/` | Vitest 覆盖率报告默认输出目录（`vitest.config.mts` 的 `coverage.reportsDirectory`，v3.23.45 起；CI 上传同一路径） |
+| `.tmp/test-results/` | Playwright 运行产物（trace 等，`playwright.config.ts` 的 `outputDir`，v3.23.45 起） |
 
 ## 2. 自动创建与清理
 

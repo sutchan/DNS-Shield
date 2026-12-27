@@ -1,6 +1,6 @@
 # 06 FAQ 与故障排除
 
-> 最后审查：2026-12-27（与 package.json v3.23.44 对齐） · 文档集版本：v3.23.44
+> 最后审查：2026-12-27（与 package.json v3.23.45 对齐） · 文档集版本：v3.23.45
 > 权威级别：权威说明 · 事实源：`src/config/seo-content.ts` 的 `FAQ_ITEMS`（页面可见文本 / JSON-LD / `llms.txt` 共用）；本文补充技术类问答。
 
 ## 目录
@@ -99,7 +99,7 @@ flowchart TD
 | `engine-strict` / Node 版本不匹配 | 要求 `>=24.15.0 <25`、npm ≥11 | 切换 Node 24.15+ / npm 11；`.npmrc` 已启用 `engine-strict=true`，不满足约束会在安装期直接失败（见 [07 O-05](./07-improvements.md)） |
 | `npm ci` 失败 | 锁文件与 `package.json` 不一致 | 先本地 `npm install` 更新并提交 `package-lock.json` |
 | `next build` 取字体失败 | 使用 `next/font/google` 的外部字体 | 本项目已统一系统字体栈，不应出现；若出现请检查是否误引入外部字体依赖 |
-| `vitest --coverage` 清理 `coverage/` 卡死 | IDE safe-delete shim 超时（环境限制） | 改用 `--coverage.reportsDirectory=.tmp/coverage`；CI 不受影响 |
+| `vitest --coverage` 清理 `coverage/` 卡死 | IDE safe-delete shim 超时（环境限制） | v3.23.45 起 `vitest.config.mts` 默认把覆盖率输出到 `.tmp/coverage`，不再在根目录生成 `coverage/`；历史残留可执行 `npm run clean` 清理 |
 | 根目录清洁度门禁失败 | 临时脚本 / 日志 / 缓存散落在根目录或 `scripts/` | 按类型移入 `.tmp/scripts/`、`.tmp/logs/`、`.tmp/cache/`（详见 [TEMP-FILES.md](./TEMP-FILES.md)）；`npm run tmp:clean` 可一键清理 |
 | `.tmp/` 目录不存在 | 未被自动创建 | 执行 `npm run tmp:init`（幂等），或运行门禁时会自动初始化 |
 

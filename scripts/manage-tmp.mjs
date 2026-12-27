@@ -1,14 +1,15 @@
 #!/usr/bin/env node
-// scripts/manage-tmp.mjs — 临时目录管理工具（init / clean）
+// scripts/manage-tmp.mjs v3.23.45 — 临时目录管理工具（init / clean）
 // 规范：仓库唯一合法临时位置为根目录 .tmp/，子目录由本脚本幂等创建。
 // 用法：node scripts/manage-tmp.mjs [--init|--clean]（默认 --init）
+// v3.23.45：新增 coverage / test-results 约定子目录，承接 Vitest 覆盖率与 Playwright 输出。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
 const TMP = path.join(ROOT, '.tmp');
-const SUBDIRS = ['scripts', 'logs', 'cache', 'downloads', 'test-output'];
+const SUBDIRS = ['scripts', 'logs', 'cache', 'downloads', 'test-output', 'coverage', 'test-results'];
 
 const mode = process.argv[2] || '--init';
 

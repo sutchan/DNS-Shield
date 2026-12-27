@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// scripts/checks/verify-local.mjs v3.23.43
+// scripts/checks/verify-local.mjs v3.23.45
 // 本机等价复验一键入口：绕开 Windows forks worker 异常与 IDE safe-delete 护栏，
 // 串联覆盖率测试、Vitest JSON 报告预生成、文档事实门禁、lint、类型检查；
 // --full 追加生产构建、API 契约冒烟与系统 Chrome a11y 门禁。
@@ -36,6 +36,8 @@ if (full) {
     'export default defineConfig({',
     '  ...base,',
     "  testDir: '../e2e',",
+    // 临时配置位于 .tmp/，相对 outputDir 会按配置所在目录解析，需显式指回根下 .tmp/test-results
+    "  outputDir: '../.tmp/test-results',",
     "  use: { ...base.use, channel: 'chrome' },",
     "  webServer: base.webServer ? { ...base.webServer, cwd: '..' } : undefined,",
     '});',

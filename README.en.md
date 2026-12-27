@@ -2,9 +2,9 @@
 
 ![DNS Shield](public/logo.svg)
 
-<!-- Last reviewed: 2026-12-27 (aligned with package.json v3.23.44) -->
+<!-- Last reviewed: 2026-12-27 (aligned with package.json v3.23.45) -->
 
-[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.44-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![中文](https://img.shields.io/badge/language-中文-red)](README.md) [![Version](https://img.shields.io/badge/version-3.23.45-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Router-level DNS-based ad blocking filter list with a web management tool. It both **generates** rule lists from a unified domain source and **converts** existing lists between different formats.
 
@@ -108,7 +108,7 @@ npm run dev         # dev mode (port 3000)
 npm run build       # production build
 npm run lint        # lint
 npm run test        # unit tests (Vitest)
-npm run clean       # remove generated artifacts (.next / coverage / test-results)
+npm run clean       # remove build artifacts (.next and legacy coverage / test-results; test output lives in .tmp/)
 ```
 
 ## Project Status (v3.22.12 · 2026-12-23)

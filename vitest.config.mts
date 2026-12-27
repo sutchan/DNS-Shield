@@ -1,5 +1,6 @@
-// vitest.config.mts v3.23.14
+// vitest.config.mts v3.23.45
 // 单元测试配置：覆盖纯逻辑层（src/utils）、编排层（src/hooks）、浏览器适配层（src/browser）与 SEO 层（src/seo）。
+// v3.23.45：覆盖率报告默认输出到 `.tmp/coverage`（reportsDirectory），避免在仓库根目录生成 coverage/ 产物。
 // v3.23.0：vitest 3.2.7 → 5.1.2（配套 vite 8）。两处配置随大版本移除：
 //  - `esbuild.jsx: 'automatic'`：vite 8 的转换管线默认对 .tsx 启用 automatic
 //    runtime，该字段已不在 ESBuildOptions 类型中，保留会让 tsc 报 TS2769。
@@ -28,6 +29,8 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.ts'],
     coverage: {
       provider: 'v8',
+      // v3.23.45：产物统一落 .tmp/（已被 gitignore + root-clean 允许），根目录不再生成 coverage/
+      reportsDirectory: '.tmp/coverage',
       // 统计口径：v5 起 `coverage.include` 是「必须纳入统计的文件集合」——匹配到的文件即使
       // 未被任何测试 import 也会以 0% 计入分母（等价于旧版的 all:true）。因此这里只列
       // 四个被测层，并显式排除非产品文件（基准脚本、纯类型声明），避免分母被稀释。

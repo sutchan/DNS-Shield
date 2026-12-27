@@ -5,7 +5,18 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.44 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.45 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.45] - 2026-12-27
+
+### Changed
+- 验证产物输出重定向到 `.tmp/`（`CHORE-ROOT-02`）：`vitest.config.mts` 新增 `coverage.reportsDirectory: '.tmp/coverage'`，`playwright.config.ts` 新增 `outputDir: '.tmp/test-results'`，运行覆盖率 / a11y 回归后根目录不再生成 `coverage/` 与 `test-results/`；`scripts/manage-tmp.mjs` 约定子目录新增 `coverage` / `test-results`，`verify-local.mjs` 的临时 Chrome 配置显式覆写 `outputDir: '../.tmp/test-results'`（临时配置位于 `.tmp/`，相对路径基准不同）；CI 覆盖率上传路径改为 `.tmp/coverage/`
+- `npm run clean`（`scripts/manage-clean.mjs`）保留对历史遗留根目录 `coverage/` / `test-results/` 的清理能力，默认仅需清理 `.next`
+- 根目录 `PROMPT.md` 迁移至 `docs/PROMPT.md`：`docs/PROMPT.md` 更新头注释、目录边界（补充 `manage-clean.mjs`）与迁移说明；`scripts/checks/check-root-clean.mjs` 根白名单移除 `PROMPT.md`；`docs/tasks.md` 引用、`docs/SPEC.md` 目录树、`docs/README.md` 导航索引同步
+
+### Docs
+- `docs/TEMP-FILES.md`、`docs/06-faq-troubleshooting.md`、`docs/CHECKLIST.md`、`.github/CONTRIBUTING.md`、`.gitignore`、`README.md` / `README.en.md` 同步产物新路径与 `npm run clean` 说明；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.45
+- `CHORE-ROOT-02` 归档至 `docs/tasks-done.md` §三十四
 
 ## [3.23.44] - 2026-12-27
 

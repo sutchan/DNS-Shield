@@ -1,11 +1,13 @@
-// playwright.config.ts v3.22.4
+// playwright.config.ts v3.23.45
 // 无障碍自动化回归（T-A11Y-01 / O-09）：复用 build job 产出的 .next，
 // 以独立端口启动 next start，避免与 API 契约冒烟的 3100 端口冲突。
+// v3.23.45：运行产物（trace 等）输出到 .tmp/test-results，根目录不再生成 test-results/
 import process from 'node:process';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './e2e',
+  outputDir: '.tmp/test-results',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

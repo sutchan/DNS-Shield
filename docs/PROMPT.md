@@ -1,4 +1,4 @@
-<!-- PROMPT.md v3.23.19 -->
+<!-- docs/PROMPT.md v3.23.45 -->
 # 项目接力执行指令（DNS Shield 专用）
 
 你是本项目唯一执行者。目标：按 `docs/tasks.md` 逐项推进，直到全部完成且验收通过。
@@ -12,7 +12,7 @@
 4. **单一任务、最小范围**：只做当前这一条，不顺手重构、不扩范围、不跨项目引用资源；源文件超过 200 行按项目规则拆分，而非临时扩写。
 5. **决策必问**：技术选型、范围取舍、删改数据、是否发布等需停下给 2~4 个互斥选项（AskUserQuestion），等用户选择后执行，不自行拍板；版本 bump 是强制规则，按「执行中」条款直接执行，不另行询问。
 6. **项目红线**：单一数据源 `public/domains.txt`，11 个格式产物只由 `npm run build:formats` 生成，不手改；安全响应头单一来源 `next.config.js`；密钥 / Token 不进代码、日志与响应体；不删除 `.code-workspace` / `.codebuddy`；临时文件一律放 `.tmp/` 且会话结束清理。
-7. **现行目录边界**（v3.23.3 归位后，详见 `docs/SPEC.md` §2.1）：`src/seo/` 承载 `<head>` 注入，`src/browser/` 承载浏览器适配，`src/utils/` 仅纯函数，`src/hooks/` 仅 React Hooks，`src/workers/` 承载 Worker 与分片调度，测试与基准统一放各层 `__tests__/`；冻结快照集中归档于 `archive/`（只迁移不回填、不维护任务状态）；`scripts/` 根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `locale-baseline.json`，门禁与生成器分别在 `checks/` 与 `generators/`。
+7. **现行目录边界**（v3.23.3 归位后，详见 `docs/SPEC.md` §2.1）：`src/seo/` 承载 `<head>` 注入，`src/browser/` 承载浏览器适配，`src/utils/` 仅纯函数，`src/hooks/` 仅 React Hooks，`src/workers/` 承载 Worker 与分片调度，测试与基准统一放各层 `__tests__/`；冻结快照集中归档于 `archive/`（只迁移不回填、不维护任务状态）；`scripts/` 根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `manage-clean.mjs` / `locale-baseline.json`，门禁与生成器分别在 `checks/` 与 `generators/`；本文件位于 `docs/PROMPT.md`（v3.23.45 自根目录迁入），文中路径均相对仓库根。
 
 ## 每轮开始
 

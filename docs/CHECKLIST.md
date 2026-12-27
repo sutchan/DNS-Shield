@@ -1,6 +1,6 @@
 # 质量检查清单
 
-> 最后审查：2026-12-27（与 package.json v3.23.44 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.23.44
+> 最后审查：2026-12-27（与 package.json v3.23.45 对齐；第十九轮 UI 改进新增可读性与对比度、CTA 与统计口径、引导与 FAQ 折叠等验收项；第十八轮全量文档核查同步组件/依赖删除与 CI npm 门禁、语言/主题切换位置；冻结快照按声明保留） · 文档集版本：v3.23.45
 > 权威级别：发布验收规范 · 任务状态见 `docs/tasks.md`，本文只作逐项核验、不维护任务条目。
 
 ## 目录
@@ -36,6 +36,7 @@ node scripts/checks/check-security-headers.mjs # next.config.js 与 edgeone.json
 npm run check:api-contract             # 端点契约冒烟
 npm run check:a11y                     # axe 无障碍扫描 + 视觉契约回归（CI build job）
 npm run lint && npx tsc --noEmit && npm run test
+npm run clean                          # 清理 .next 与历史遗留 coverage / test-results（测试产物默认输出到 .tmp/）
 ```
 
 完整门禁与发布流程见 [SPEC §7.2](./SPEC.md#72-协作流程与提交前门禁2026-11-22-起)；任一失败不得提交。

@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-27T23:40:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
+> **本次同步时间戳：2026-12-27T23:55:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`CHORE-ROOT-02`（验证产物重定向与 PROMPT 迁移）归档至 §三十四；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -1011,3 +1011,16 @@
 - **影响范围**：`scripts/manage-clean.mjs`（新增）、`package.json`、`README.md`、`README.en.md`、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本源与 12 格式产物。
 - **验收标准**：根目录无 `.next` / `coverage` / `test-results`；`npm run clean` 可重复执行并正确报告已删除 / 不存在；受 SPEC / 工具约束的根目录条目不被移动；`check:root-clean` / `sync-facts --check` / `check:doc-facts` / `check:task-drift` / lint / tsc / vitest 通过。
 - **完成摘要**：删除根目录 `coverage/`（1.2MB）、`test-results/`（5KB）与 `.next/`（154MB）三类 gitignored 生成产物（Git 跟踪条目零变化），`check:root-clean` 通过；新增 `scripts/manage-clean.mjs`（固定白名单 `.next` / `coverage` / `test-results`，不接受路径参数，目录不存在时跳过，失败非零退出）并在 `package.json` 注册 `clean` 脚本；`docs/SPEC.md` scripts 目录树与分组说明、`README.md` / `README.en.md` 命令清单同步；版本升至 v3.23.44 并同步展示位、活跃文档头元数据与 12 格式产物。
+
+## 三十四、CHORE-ROOT-02 验证产物重定向与 PROMPT 迁移归档（v3.23.45，2026-12-27）
+
+> 用户在 v3.23.44 上线后从后续建议中同时采纳「验证产物输出到 .tmp」与「迁移 PROMPT.md」两项；`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：CHORE-ROOT-02
+- **目标**：从源头避免验证后根目录再次生成产物目录，并将根目录非工具文档 `PROMPT.md` 迁入 `docs/` 继续精简根目录。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`vitest.config.mts`、`playwright.config.ts`、`scripts/manage-tmp.mjs`、`scripts/manage-clean.mjs`、`scripts/checks/verify-local.mjs`、`scripts/checks/check-root-clean.mjs`、`.github/workflows/ci.yml`、`docs/PROMPT.md`（由根目录迁入）、`docs/{SPEC,README,TEMP-FILES,06-faq-troubleshooting,CHECKLIST,tasks,tasks-done}.md`、`README.md` / `README.en.md`、`.github/CONTRIBUTING.md`、`.gitignore`、版本源与 12 格式产物。
+- **验收标准**：`npm run test:coverage` 与 `check:a11y` 产物落 `.tmp/coverage`、`.tmp/test-results`，根目录不再出现 `coverage/` 与 `test-results/`；CI 覆盖率上传路径匹配；根目录不再有 `PROMPT.md`，`check-root-clean` 白名单移除后通过；全量门禁通过。
+- **完成摘要**：`vitest.config.mts` 增加 `coverage.reportsDirectory: '.tmp/coverage'`，`playwright.config.ts` 增加 `outputDir: '.tmp/test-results'`，`verify-local.mjs` 临时 Chrome 配置同步覆写 `outputDir: '../.tmp/test-results'`（临时配置在 `.tmp/` 下相对路径基准不同），`manage-tmp.mjs` 约定子目录新增 `coverage` / `test-results`，CI 上传路径改为 `.tmp/coverage/`；`git mv PROMPT.md docs/PROMPT.md` 并更新头注释与目录边界说明，`check-root-clean.mjs` 根白名单移除 `PROMPT.md`，`docs/tasks.md`、`docs/SPEC.md` 目录树、`docs/README.md` 导航同步；验证后根目录无 `coverage/`、`test-results/`，`.tmp/coverage` 与 `.tmp/test-results` 正常生成；版本升至 v3.23.45，同步展示位、活跃文档头元数据与 12 格式产物。

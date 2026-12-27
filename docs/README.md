@@ -1,6 +1,6 @@
 # DNS Shield 文档中心
 
-> 最后审查：2026-12-27（与 package.json v3.23.44 对齐） · 文档集版本：v3.23.44
+> 最后审查：2026-12-27（与 package.json v3.23.45 对齐） · 文档集版本：v3.23.45
 > 权威级别：索引 · 事实源：`package.json` 为版本权威源，`next.config.js` 的 `env.version` 在构建期由其派生，`src/config/version.ts` 的 `APP_VERSION` 为运行时展示常量（由 `src/config/version.test.ts` 守护）。
 > 本文档集随产品版本演进；每次变更按 [§4 版本控制](#4-版本控制) 更新头部信息。
 
@@ -30,6 +30,7 @@
 | — | [规范配置](./config.yaml) | 上下文、按产物规则、UI 组件注册表 | 规范配置 |
 | — | [发布检查清单](./CHECKLIST.md) | 发版逐项验收 | 规范 |
 | — | [临时文件管理规范](./TEMP-FILES.md) | `.tmp/` 唯一合法临时目录、自动创建/清理、门禁判定 | 规范 |
+| — | [接力执行指令 PROMPT](./PROMPT.md) | 开发接力流程、铁律与验收命令（v3.23.45 自根目录迁入） | 管理 |
 | — | [任务清单](./tasks.md) / [已完成任务](./tasks-done.md) | 未完成 / 已完成工作 | 管理 |
 | — | [变更日志](../CHANGELOG.md) | 版本发布历史 | 历史 |
 | — | [审计报告 v3.19.0](../archive/AUDIT-REPORT-v3.19.0.md) / [结构审查](../archive/STRUCTURE-REVIEW.md) | 阶段审计证据 | 历史 |

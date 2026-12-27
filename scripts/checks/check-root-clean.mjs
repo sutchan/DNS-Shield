@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// scripts/checks/check-root-clean.mjs — 根目录清洁度门禁（白名单制）
+// scripts/checks/check-root-clean.mjs v3.23.45 — 根目录清洁度门禁（白名单制）
+// v3.23.45：PROMPT.md 已迁至 docs/PROMPT.md，移出根目录白名单。
 //
 // 规范：所有临时文件（一次性脚本、探针、运行日志、中间产物、缓存、下载文件）
 // 统一存放于仓库根的 .tmp/ 子目录（已被 .gitignore 忽略），禁止在仓库根或
@@ -27,7 +28,7 @@ const ALLOWED = new Set([
   'LICENSE', 'next-env.d.ts', 'next.config.js', 'package.json',
   // 包管理器锁文件属于工程配置，不是临时产物；CI 以 package-lock.json 做 npm ci
   'package-lock.json',
-  'playwright.config.ts', 'postcss.config.js', 'PROMPT.md', 'README.en.md', 'README.md',
+  'playwright.config.ts', 'postcss.config.js', 'README.en.md', 'README.md',
   'tailwind.config.js', 'tsconfig.json', 'vitest.bench.config.mts', 'vitest.config.mts',
   // 目录
   '.github', 'docs', 'e2e', 'openwrt-package', 'archive', 'public', 'scripts', 'src',
