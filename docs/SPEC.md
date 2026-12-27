@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-27（与 package.json v3.23.43 对齐） · 文档集版本：v3.23.43
+> 最后审查：2026-12-27（与 package.json v3.23.44 对齐） · 文档集版本：v3.23.44
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.43 |
+| 当前版本 | v3.23.44 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -97,6 +97,7 @@ dns-shield/
 ├── scripts/                        # 构建/校验脚本（v3.23.3 按职责分组）
 │   ├── sync-facts.mjs              # 版本号写入 12 处文档展示位（--check 为 CI 门禁；硬编码路径不迁移）
 │   ├── manage-tmp.mjs              # 临时目录管理工具（npm run tmp:init / tmp:clean；root-clean 调用）
+│   ├── manage-clean.mjs            # 根目录生成产物清理工具（npm run clean：清理 .next / coverage / test-results，v3.23.44）
 │   ├── locale-baseline.json        # i18n 独立基线清单（防「集体缺键」）
 │   ├── checks/                     # CI 门禁与校验脚本
 │   │   ├── check-locales.mjs / check-container-ids.mjs / check-prototype-ids.mjs / check-category-index.mjs
@@ -302,7 +303,7 @@ dns-shield/
 | `src/**/__tests__/` | 各层测试与基准文件集中目录（v3.23.3 起） | 同层实现不得再混放 `*.test.ts` / `*.bench.ts`；相对 import 随层级调整 |
 | `src/test-utils/` | Vitest 共享装置与 setup | 属测试辅助代码，不计入覆盖率门禁 |
 | `public/` | 静态交付物：数据源、11 个规则产物、PWA 与品牌资源 | **产物文件名即线上订阅 URL，禁止改名/移动**；产物由 `gen-format-files.mjs` 生成，不得手改；不存放 Markdown 文档 |
-| `scripts/` | 离线生成与 CI 门禁脚本；`checks/`、`generators/`、`lib/` 按职责分组，根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `locale-baseline.json` | 一次性脚本归 `.tmp/scripts/`，不得留 `_` 前缀临时文件（`check-root-clean.mjs` 拦截）；移动脚本须同步修正相对根路径与全部硬编码引用；完整规范见 `docs/TEMP-FILES.md` |
+| `scripts/` | 离线生成与 CI 门禁脚本；`checks/`、`generators/`、`lib/` 按职责分组，根目录仅保留 `sync-facts.mjs` / `manage-tmp.mjs` / `manage-clean.mjs` / `locale-baseline.json` | 一次性脚本归 `.tmp/scripts/`，不得留 `_` 前缀临时文件（`check-root-clean.mjs` 拦截）；移动脚本须同步修正相对根路径与全部硬编码引用；完整规范见 `docs/TEMP-FILES.md` |
 | `docs/` | 活跃规范与任务文档 | `tasks.md` 为未完成任务唯一来源，禁止在别处另建任务清单；`TEMP-FILES.md` 为临时文件权威规范；不放冻结快照 |
 | `archive/` | 冻结快照集中归档：`prototype/`、审计报告、结构审查、品牌色板 | 不代表当前实现，不回填当前指标、不维护任务状态；仅迁移不删除 |
 
@@ -375,7 +376,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.43 |
+| 版本号 | 3.23.44 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

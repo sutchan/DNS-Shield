@@ -4,9 +4,9 @@
 
 # DNS Shield - 路由器广告过滤工具
 
-> 最后审查：2026-12-27（与 package.json v3.23.43 对齐）
+> 最后审查：2026-12-27（与 package.json v3.23.44 对齐）
 
-[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.43-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![中文](https://img.shields.io/badge/语言-中文-red)](README.md) [![English](https://img.shields.io/badge/language-English-blue)](README.en.md) [![Version](https://img.shields.io/badge/version-3.23.44-green)](https://github.com/sutchan/DNS_Shield) [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 基于 DNS 的广告过滤规则库：在路由器或 DNS 服务上配置一次，即可为全屋设备拦截广告与追踪域名。既支持从统一域名数据源**生成** 12 种格式规则，也支持把已有清单在**常见格式之间互相转换**。
 
@@ -131,6 +131,7 @@ npm run build            # 生产构建（standalone 输出）
 npm run lint             # ESLint 检查（ESLint 9 flat config，`eslint .`）
 npm run test             # Vitest 单元测试（86 套件 / 535 用例）
 npm run test:coverage    # 覆盖率报告（门槛 80/75/85/80）
+npm run clean            # 清理生成产物（.next / coverage / test-results）
 ```
 
 维护脚本（改版本号或域名清单后需执行）：
@@ -192,4 +193,4 @@ MIT License
 
 ## 版本
 
-当前版本：v3.23.43，完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：v3.23.44，完整变更见 [CHANGELOG.md](CHANGELOG.md)。

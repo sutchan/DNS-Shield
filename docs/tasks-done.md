@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-27T16:30:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
+> **本次同步时间戳：2026-12-27T23:40:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -997,4 +997,17 @@
 - **实际完成时间**：2026-12-27
 - **影响范围**：`src/components/{InputEditor,SourceVirtualView}.tsx`、`src/hooks/{useLineNumbers,useVirtualList,useHomeUiState,useRules}.ts`、`src/styles/editor.css`、`src/utils/{rulesGenerator,prepareRuleData,domainMatch,parser}.ts`、相关单测、`docs/SPEC.md`、`docs/03-modules.md`、版本源与 12 格式产物。
 - **验收标准**：20.9 万行 / 约 5MB 仿 AdGuard 清单加载后页面可交互、滚动行号同步正确、切回普通文本恢复可编辑 textarea；新增/扩充单测全绿；全量门禁（vitest、lint、tsc、build、api-contract、a11y、doc-facts 等）通过。
-- **完成摘要**：① 超长输入（≥20000 行或 ≥100 万字符）由 `<textarea>` 切换为只读虚拟预览 `SourceVirtualView`（复用 `useVirtualList` + 行偏移切片，语义化 `role="textbox"` / `aria-readonly="true"` / `tabIndex=0`）；② `useVirtualList` 新增 `ALWAYS_VIRTUALIZE_THRESHOLD=5000`，首帧 `viewportHeight=0` 时也强制虚拟化，杜绝 20 万行整份渲染为 DOM；③ `useLineNumbers` >500 行改为绝对定位 `.line-numbers-window` + `translateY` 滚动窗口并新增 `syncLineNumberScroll`（修复首版用 padding 撑高导致槽位 `clientHeight` 被撑成 500 万像素、`scrollTop` 被夹取的缺陷）；④ `prepareRuleData` 单槽引用缓存并拆至 `prepareRuleData.ts`（`rulesGenerator.ts` 原路径再导出）、`normalizeRuleDomain` 去正则、`finalizeParsed` 空集合短路。实测 20.9 万行清单（本地生产构建 + Chrome，mock GitHub/jsdelivr 响应）：加载完成约 5.4s → 约 1.6s，主线程最长阻塞 4743ms → 约 613ms，点击到可交互约 8.1s → 约 1.6s；滚动 1,000,000px 行号窗口显示 41655–41690、输出滚动 2,000,000px 显示 83322–83357、切回内置预设恢复 `TEXTAREA` 且行号自 1 起。新增 `InputEditor.virtual.test.ts`（3 用例）并扩充 `useLineNumbers`（+4）、`useVirtualList`（+1）、`useHomeController.ui`（+1）、`redirectWhitelist`（+1）测试（85/525 → 86/535）。
+- **完成摘要**：① 超长输入（≥20000 行或 ≥100 万字符）由 `<textarea>` 切换为只读虚拟预览 `SourceVirtualView`（复用 `useVirtualList` + 行偏移切片，语义化 `role="textbox"` / `aria-readonly="true"` / `tabIndex=0`）；② `useVirtualList` 新增 `ALWAYS_VIRTUALIZE_THRESHOLD=5000`，首帧 `viewportHeight=0` 时也强制虚拟化，杜绝 20 万行整份渲染为 DOM；③ `useLineNumbers` >500 行改为绝对定位 `.line-numbers-window` + `translateY` 滚动窗口并新增 `syncLineNumberScroll`（修复首版用 padding 撑高导致槽位 `clientHeight` 被撑成 500 万像素、`scrollTop` 被夹取的缺陷）；④ `prepareRuleData` 单槽引用缓存并拆至 `prepareRuleData.ts`（`rulesGenerator.ts` 原路径再导出）、`normalizeRuleDomain` 去正则、`finalizeParsed` 空集合短路。实测 20.9 万行清单（本地生产构建 + Chrome，mock GitHub/jsdelivr 响应）：加载完成约 5.4s → 约 1.6s，主线程最长阻塞 4743ms → 约 613ms，点击到可交互约 8.1s → 约 1.6s；滚动 1,000,000px 行号窗口显示 41655–41690、输出滚动 2,000,000px 显示 83322–83357、切回内置预设恢复 `TEXTAREA` 且行号自 1 起。新增 `InputEditor.virtual.test.ts`（3 用例）并扩充 `useLineNumbers`（+4）、`useVirtualList`（+1）、`useHomeController.ui`（+1）、`redirectWhitelist`（+1）测试（85/525 → 86/535）。上线后于 `dns.appti.cn` 用真实 AdGuard DNS filter（211,175 行 / 5,324,111 字节）实测：加载完成 4627ms、可交互 4697ms、主线程最长阻塞 485ms，输入/输出预览各 32 行 DOM，切回内置预设 168ms。
+
+## 三十三、CHORE-CLEAN-01 根目录精简与 clean 脚本归档（v3.23.44，2026-12-27）
+
+> 用户选择「清理产物并删除 .next 缓存」后完成根目录清理，并在后续建议选项中采纳「添加 npm run clean 清理脚本」；`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：CHORE-CLEAN-01
+- **目标**：清理仓库根目录可重建产物，并固化一键清理命令供日后重复使用。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`scripts/manage-clean.mjs`（新增）、`package.json`、`README.md`、`README.en.md`、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本源与 12 格式产物。
+- **验收标准**：根目录无 `.next` / `coverage` / `test-results`；`npm run clean` 可重复执行并正确报告已删除 / 不存在；受 SPEC / 工具约束的根目录条目不被移动；`check:root-clean` / `sync-facts --check` / `check:doc-facts` / `check:task-drift` / lint / tsc / vitest 通过。
+- **完成摘要**：删除根目录 `coverage/`（1.2MB）、`test-results/`（5KB）与 `.next/`（154MB）三类 gitignored 生成产物（Git 跟踪条目零变化），`check:root-clean` 通过；新增 `scripts/manage-clean.mjs`（固定白名单 `.next` / `coverage` / `test-results`，不接受路径参数，目录不存在时跳过，失败非零退出）并在 `package.json` 注册 `clean` 脚本；`docs/SPEC.md` scripts 目录树与分组说明、`README.md` / `README.en.md` 命令清单同步；版本升至 v3.23.44 并同步展示位、活跃文档头元数据与 12 格式产物。

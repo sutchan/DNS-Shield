@@ -5,7 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.43 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.44 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.44] - 2026-12-27
+
+### Added
+- `npm run clean`（`scripts/manage-clean.mjs`，`CHORE-CLEAN-01`）：一键删除根目录可重建生成产物 `.next` / `coverage` / `test-results`；固定白名单、不接受命令行路径参数，防止误删源码；目录不存在时跳过并提示，删除失败以非零码退出
+
+### Changed
+- 根目录精简：清理手工残留的 `coverage/`、`test-results/` 与 `154MB` 的 `.next/` 构建缓存（均为 gitignore 产物，Git 跟踪条目零变化），并确认受工具 / SPEC 约束的条目（`DEPLOYMENT.md`、`DNS_Shield.code-workspace` 等）原样保留
+
+### Docs
+- `docs/SPEC.md` scripts 目录树与分组说明补 `manage-clean.mjs`；`README.md` / `README.en.md` 命令清单补 `npm run clean`；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.44
+- `CHORE-CLEAN-01` 归档至 `docs/tasks-done.md` §三十三
 
 ## [3.23.43] - 2026-12-27
 
