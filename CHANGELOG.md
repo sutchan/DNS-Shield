@@ -11,7 +11,8 @@
 
 ### Fixed
 - 文档头一致性（`REVIEW-01`）：`sync-facts.mjs` 新增 10 条对齐版本规则，把 docs 头部「最后审查…（与 package.json vX.Y.Z 对齐）」纳入同步与 `--check`（此前仅同步「文档集版本」，多份文档头对齐版本仍停留在 v3.23.17）；全部活跃文档审查日期统一为 2026-12-27
-- 被改动的源文件头版本注释同步至 v3.23.42（`output.css` / `layout.css` / `input.css` / `OutputPanel.parts.tsx` / `layout.tsx` / `ui-regression.spec.ts` / `check-doc-facts.mjs` / `sync-facts.mjs`）
+- 被改动的源文件头版本注释同步至 v3.23.42（`output.css` / `layout.css` / `input.css` / `OutputPanel.parts.tsx` / `layout.tsx` / `ui-regression.spec.ts` / `visual.spec.ts` / `check-doc-facts.mjs` / `sync-facts.mjs`）
+- 视觉回归 e2e 稳定化：`e2e/visual.spec.ts` 的 `openWithTheme` 在首页等待 `#stats-bar aria-busy="false"`（`/about` 等静态页跳过），修复窄屏输出工具栏用例在数据加载前测到旧坐标（此前偶发、v3.23.42 复验时复现）
 
 ### Changed
 - 拆分布局样式 `src/styles/input.css`（217 行）：分类筛选规则迁至 `src/styles/category.css`（84 行），`layout.tsx` 导入 `category.css`，`input.css` 降至 146 行

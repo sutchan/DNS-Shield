@@ -1,4 +1,4 @@
-// e2e/visual.spec.ts v3.23.29
+// e2e/visual.spec.ts v3.23.42
 // 视觉回归基线门禁：用计算样式断言锁定「信号控制台」视觉契约
 // （令牌、Hero 深墨顶罩、输出面板钴蓝顶线、代码纸编辑器、等宽读数与明暗按钮对比），
 // 相比像素截图基线不受本机字体/渲染差异影响，随 `npm run check:a11y` 一并执行。
@@ -16,6 +16,17 @@ async function openWithTheme(page: Page, path: string, theme: Theme): Promise<vo
   }, theme);
   await page.goto(path, { waitUntil: 'domcontentloaded' });
   await page.locator('#main-content').waitFor({ state: 'visible' });
+  // 等待远端数据加载完成（#stats-bar aria-busy=false）：加载态下分类筛选/统计条尚未就绪，
+  // 窄屏单列时输出面板会被上方面板高度变化推移（v3.23.42 修复本用例偶发测到旧坐标）。
+  // 仅首页有 #stats-bar；/about 等静态页直接继续。
+  if (path === '/') {
+    await page.waitForFunction(
+      () => document.querySelector('#stats-bar')?.getAttribute('aria-busy') === 'false',
+      undefined,
+      { timeout: 15000 }
+    );
+  }
+  await page.waitForLoadState('load');
 }
 
 /** 读取 CSS 变量当前主题下的真实颜色（rgb 字符串），用于和计算样式比对 */
