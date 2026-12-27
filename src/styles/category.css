@@ -1,0 +1,84 @@
+/* src/styles/category.css v3.23.42 — 域名分类筛选（v3.23.42 自 input.css 拆出以控制单文件 ≤200 行）
+   口径：分类芯片与预设标签同为 6px 圆角、30px 高（桌面 26px 紧凑），计数 12px 等宽数字；
+   窄屏（≤767px）触控目标 ≥44px。导入顺序位于 input.css 之后。 */
+
+/* ============================================
+   Category Filter（域名分类筛选）
+   ============================================ */
+.category-filter {
+  @apply flex flex-wrap items-center gap-1.5 mb-3.5;
+}
+
+.category-chip {
+  @apply inline-flex items-center gap-1.5 border text-xs cursor-pointer;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-md);
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--muted-foreground));
+  font-size: var(--fs-secondary);
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.category-chip:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  background: hsl(var(--accent) / 0.6);
+  color: hsl(var(--foreground));
+}
+
+.category-chip.active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+.category-chip.clear {
+  border-style: dashed;
+  color: hsl(var(--muted-foreground));
+}
+
+.category-chip-count {
+  padding: 0 0.25rem;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--muted));
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-chip.active .category-chip-count {
+  background: hsl(var(--primary) / 0.16);
+}
+
+/* 分类筛选口径说明：解释芯片数字为上游命中数，避免 0 被误认为未加载 */
+.category-hint {
+  @apply w-full text-[0.8125rem] text-muted-foreground;
+}
+
+.category-chip-count.zero {
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .category-chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* v3.23.35：桌面压缩分类筛选区间距与芯片高度，为主操作在首屏可见让位 */
+@media (min-width: 1024px) {
+  .category-filter {
+    margin-bottom: 0.625rem;
+    row-gap: 0.25rem;
+  }
+
+  .category-chip {
+    min-height: 1.625rem;
+    padding: 0.1875rem 0.5rem;
+  }
+}

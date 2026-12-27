@@ -1,4 +1,4 @@
-/* src/styles/output.css v3.23.36 — 输出面板（工具栏 / 产物读数带）
+/* src/styles/output.css v3.23.42 — 输出面板（工具栏 / 产物读数带）
    方向：产物读数带为 4 格细线栅格（值在上、标签在下，值用等宽数字），
    顶部 3px 钴蓝标线由 layout.css 的 .output-panel::before 提供；
    设置弹窗/选项网格/格式开关样式自 v3.23.26 拆至 settings.css（原文件超 200 行）。

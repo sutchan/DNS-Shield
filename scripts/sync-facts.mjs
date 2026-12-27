@@ -1,4 +1,4 @@
-// scripts/sync-facts.mjs v3.23.39
+// scripts/sync-facts.mjs v3.23.42
 // 事实同步脚本：把 package.json 的 version 写入所有文档展示位。
 // 存在理由：版本号曾分散在 40+ 处手工维护（README 徽章、DEPLOYMENT、SPEC、config.yaml 等），
 // 每次 bump 都要手工逐处改，极易漏改（历史上 archive/prototype/ 停在 3.9.3、DEPLOYMENT 停在 3.8.8）。
@@ -54,6 +54,18 @@ const HEADER_RULES = [
   { file: 'docs/CHECKLIST.md', re: /(文档集版本：v)[0-9.]+/g },
   { file: 'docs/config.yaml', re: /(文档集版本 v)[0-9.]+/g },
   { file: 'docs/openapi.yaml', re: /(文档集版本 v)[0-9.]+/g },
+  // v3.23.42：docs 头部「最后审查…（与 package.json vX.Y.Z 对齐）」中的对齐版本同样纳入同步，
+  // 修复此前仅更新「文档集版本」导致多份文档头停留在 v3.23.17 的漂移。
+  { file: 'docs/README.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/01-overview.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/03-modules.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/04-api.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/05-security-assessment-csp.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/05-user-guide.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/06-faq-troubleshooting.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/07-improvements.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/TEMP-FILES.md', re: /(与 package\.json v)[0-9.]+/g },
+  { file: 'docs/CHECKLIST.md', re: /(与 package\.json v)[0-9.]+/g },
 ];
 
 const drift = [];

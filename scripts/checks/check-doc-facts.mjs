@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// scripts/checks/check-doc-facts.mjs v3.23.3
+// scripts/checks/check-doc-facts.mjs v3.23.42
 // 文档事实自动化门禁（T-DOC-03）：从代码/脚本/测试权威源推导指标，核对活跃文档中的同类数字。
+// v3.23.42：超行源文件扫描范围由 src/scripts 扩至 src/scripts/e2e 并纳入 .css（此前仅 .ts/.tsx/.js/.mjs），
+// 防止样式表与 Playwright 用例超 200 行却漏过门禁；活跃文档清单补齐安全评估与 TEMP-FILES 两篇。
 // 冻结快照（CHANGELOG 历史段、tasks-done、STRUCTURE-REVIEW、AUDIT-REPORT、prototype）不参与校验。
 // 用法：node scripts/checks/check-doc-facts.mjs 或 npm run check:doc-facts
 import { readFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
@@ -14,9 +16,9 @@ const errors = [];
 const activeDocs = [
   'README.md', 'README.en.md', 'DEPLOYMENT.md',
   'docs/README.md', 'docs/01-overview.md', 'docs/03-modules.md',
-  'docs/04-api.md', 'docs/05-user-guide.md', 'docs/06-faq-troubleshooting.md',
-  'docs/07-improvements.md', 'docs/SPEC.md', 'docs/tasks.md',
-  'docs/CHECKLIST.md', 'docs/config.yaml', 'docs/openapi.yaml',
+  'docs/04-api.md', 'docs/05-user-guide.md', 'docs/05-security-assessment-csp.md',
+  'docs/06-faq-troubleshooting.md', 'docs/07-improvements.md', 'docs/SPEC.md',
+  'docs/TEMP-FILES.md', 'docs/tasks.md', 'docs/CHECKLIST.md', 'docs/config.yaml', 'docs/openapi.yaml',
 ];
 
 const walk = (dir, cb) => {
@@ -28,8 +30,8 @@ const walk = (dir, cb) => {
   }
 };
 const codeFiles = [];
-for (const dir of ['src', 'scripts']) {
-  walk(dir, (p) => { if (['.ts', '.tsx', '.js', '.mjs'].includes(extname(p))) codeFiles.push(p); });
+for (const dir of ['src', 'scripts', 'e2e']) {
+  walk(dir, (p) => { if (['.ts', '.tsx', '.js', '.mjs', '.css'].includes(extname(p))) codeFiles.push(p); });
 }
 const testFiles = codeFiles.filter((p) => /\.test\.(ts|tsx)$/.test(p));
 const testSuites = testFiles.length;

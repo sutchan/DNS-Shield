@@ -972,3 +972,16 @@
 - **影响范围**：`src/styles/output.css`、`src/styles/layout.css`、`src/components/OutputPanel.parts.tsx`、`e2e/ui-regression.spec.ts`、`docs/SPEC.md` §4.4、版本三源与文档。
 - **验收标准**：1440×900 / 1080×720 / 900×800 / 768×900 下两编辑框 top/bottom/height/width 差 ≤1px、面板内边距镜像、两侧标题同行且无横向溢出；移动端 390×844 单列布局不变；`#parse-btn` 仍在 1440×900 首屏内；Playwright 全部通过。
 - **完成摘要**：`output.css` 将 `.output-body` 基础内边距改为 `p-5 sm:p-6`，并在基础规则之后新增 ≥1024 的 `p-4` 与 `.output-header mb-3`（修复样式加载顺序覆盖导致的 8px 宽差与 8px 高差），`layout.css` 桌面收紧规则只保留 `.input-section`；`.preview-stats` 在 ≥768px 设 `margin-top: auto` 吸收右栏富余高度，`#output-actions` 移除 `mt-auto`，两编辑框在双栏下自动同顶同底同宽（右栏标题与读数带之间按左栏辅助区高度留白，用户已确认接受）；`e2e/ui-regression.spec.ts` 新增左右编辑框对称断言（Playwright 19 → 20，本机 20/20 通过）；本机生产构建实测（1080：左右 editor y=565、w=462、x=49/569；1440：y=551、w=498；900：y=946、w=364；390 单列布局不变）。
+
+## 三十一、REVIEW-01 项目审查整改归档（v3.23.42，2026-12-27）
+
+> 用户经项目审查后选定「修复低危规范项」与「拆分超行文件与扩门禁」两项；`docs/tasks.md` 未完成任务为 **0 项**，实时指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **任务编号**：REVIEW-01
+- **目标**：修复审查发现的规范一致性问题（改动文件头版本注释、活跃文档审查日期与对齐版本漂移），并拆分超 200 行的样式/用例文件、补齐门禁扫描盲区。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`src/styles/{input,category,output,layout}.css`、`src/app/layout.tsx`、`src/components/OutputPanel.parts.tsx`、`e2e/{ui-regression,symmetry}.spec.ts`、`scripts/checks/check-doc-facts.mjs`、`scripts/sync-facts.mjs`、活跃文档头元数据、版本源与 12 格式产物。
+- **验收标准**：`input.css` 与 `e2e/ui-regression.spec.ts` 拆分后所有代码文件（`src/`、`scripts/`、`e2e/` 含 `.css`）≤200 行且 `check:doc-facts` 实扫 0 个超行；`sync-facts --check` 覆盖全部活跃文档头「文档集版本」与「与 package.json vX.Y.Z 对齐」且日期统一 2026-12-27；被改动源文件头版本注释为 v3.23.42；`check:doc-facts` 扫描范围含 `e2e/` 与 `.css` 并在文档写明。
+- **完成摘要**：新增 `src/styles/category.css`（分类筛选，84 行），`input.css` 由 217 降至 146 行，`layout.tsx` 调整导入顺序；新增 `e2e/symmetry.spec.ts`（59 行），`ui-regression.spec.ts` 回到 197 行（Playwright 仍 20 条）；`check-doc-facts.mjs` 扫描目录增加 `e2e` 并纳入 `.css` 与 `05-security-assessment-csp.md` / `TEMP-FILES.md` 活跃文档；`sync-facts.mjs` HEADER_RULES 增补 10 条对齐版本规则并修正所有文档头对齐版本至 v3.23.42，审查日期统一 2026-12-27；`docs/SPEC.md` §4.5 文件规模行与样式模块清单（15 个）、`docs/README.md`、`docs/CHECKLIST.md` 同步；版本三源、展示位、12 格式产物统一至 v3.23.42。

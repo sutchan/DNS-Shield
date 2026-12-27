@@ -5,7 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.41 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.42 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.42] - 2026-12-27
+
+### Fixed
+- 文档头一致性（`REVIEW-01`）：`sync-facts.mjs` 新增 10 条对齐版本规则，把 docs 头部「最后审查…（与 package.json vX.Y.Z 对齐）」纳入同步与 `--check`（此前仅同步「文档集版本」，多份文档头对齐版本仍停留在 v3.23.17）；全部活跃文档审查日期统一为 2026-12-27
+- 被改动的源文件头版本注释同步至 v3.23.42（`output.css` / `layout.css` / `input.css` / `OutputPanel.parts.tsx` / `layout.tsx` / `ui-regression.spec.ts` / `check-doc-facts.mjs` / `sync-facts.mjs`）
+
+### Changed
+- 拆分布局样式 `src/styles/input.css`（217 行）：分类筛选规则迁至 `src/styles/category.css`（84 行），`layout.tsx` 导入 `category.css`，`input.css` 降至 146 行
+- 拆分 Playwright 用例：左右编辑框对称断言自 `e2e/ui-regression.spec.ts` 迁至 `e2e/symmetry.spec.ts`（59 行），`ui-regression.spec.ts` 回到 197 行，总计仍 20 条
+- `check-doc-facts.mjs` 超行扫描范围扩至 `src/`、`scripts/`、`e2e/` 并纳入 `.css`；活跃文档清单补齐 `05-security-assessment-csp.md` 与 `TEMP-FILES.md`
+- `docs/SPEC.md`（样式模块 15 个 / e2e 目录说明 / 文件规模扫描范围）、`docs/README.md`、`docs/CHECKLIST.md` 同步；`REVIEW-01` 归档至 `docs/tasks-done.md` §三十一
 
 ## [3.23.41] - 2026-12-27
 

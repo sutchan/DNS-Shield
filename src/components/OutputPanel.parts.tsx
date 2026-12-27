@@ -1,4 +1,4 @@
-// src/components/OutputPanel.parts.tsx v3.23.36
+// src/components/OutputPanel.parts.tsx v3.23.42
 // OutputPanel 的纯展示子组件：预览统计条、工具栏与操作按钮。
 // 格式切换控件已抽离至 OutputPanel.formatSelect.tsx（单一「格式」下拉），此处仅 re-export 保持导出契约。
 // 派生逻辑（格式标签映射 / 可见格式计算）已抽离至 OutputPanel.derived.ts。

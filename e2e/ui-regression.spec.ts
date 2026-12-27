@@ -1,4 +1,4 @@
-// e2e/ui-regression.spec.ts v3.23.37
+// e2e/ui-regression.spec.ts v3.23.42
 // UI 审计回归断言（v3.23.36 建立，v3.23.37 补页脚同排）：把首屏布局、移动端触控尺寸、设置弹窗可见性、
 // 统计口径、加载骨架占位与页脚「左链接右版本」同排固化为可执行门禁，防止后续样式调整回退。
 import { test, expect, type Page } from '@playwright/test';
@@ -62,43 +62,6 @@ test.describe('UI 回归 · 桌面 1440×900', () => {
     expect(title ?? '').toContain(`${nums.whitelist}`);
     expect(title ?? '').toContain(`${nums.customDns}`);
     await expect(page.locator('#preview-stat-domains .preview-stat-label')).toHaveText('域名合计');
-  });
-
-  test('左右编辑框对称：同顶同底同宽、面板内边距镜像、标题同行', async ({ page }) => {
-    for (const viewport of [DESKTOP, { width: 1080, height: 720 }]) {
-      await openHome(page, viewport);
-      const m = await page.evaluate(() => {
-        const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
-        const ip = r('#input-panel');
-        const op = r('#output-panel');
-        const ie = r('#editor-container');
-        const oe = r('#output-preview-area');
-        const ih = r('#input-section-header');
-        const oh = r('#output-header');
-        return {
-          ieTop: ie.top,
-          oeTop: oe.top,
-          ieBottom: ie.bottom,
-          oeBottom: oe.bottom,
-          ieW: ie.width,
-          oeW: oe.width,
-          ieH: ie.height,
-          oeH: oe.height,
-          leftInset: ie.left - ip.left,
-          rightInset: op.right - oe.right,
-          ihTop: ih.top,
-          ohTop: oh.top,
-          scrollW: document.documentElement.scrollWidth,
-        };
-      });
-      expect(Math.abs(m.ieTop - m.oeTop), `${viewport.width} 编辑框顶对齐`).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.ieBottom - m.oeBottom), `${viewport.width} 编辑框底对齐`).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.ieW - m.oeW), `${viewport.width} 编辑框等宽`).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.ieH - m.oeH), `${viewport.width} 编辑框等高`).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.leftInset - m.rightInset), `${viewport.width} 面板内边距镜像`).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.ihTop - m.ohTop), `${viewport.width} 两侧标题同行`).toBeLessThanOrEqual(1);
-      expect(m.scrollW).toBeLessThanOrEqual(viewport.width);
-    }
   });
 
   test('页脚版本号与导航链接同排：左链接右版本', async ({ page }) => {

@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-26（与 package.json v3.23.41 对齐） · 文档集版本：v3.23.41
+> 最后审查：2026-12-27（与 package.json v3.23.42 对齐） · 文档集版本：v3.23.42
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.41 |
+| 当前版本 | v3.23.42 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -209,12 +209,13 @@ dns-shield/
 │   │   ├── hi.json, id.json, it.json, nl.json
 │   │   ├── pl.json, ru.json, sv.json, th.json
 │   │   ├── tr.json, vi.json, zh-cn.json, zh-tw.json
-│   ├── styles/                     # 设计系统样式模块（14 个，按职责拆分）
+│   ├── styles/                     # 设计系统样式模块（15 个，按职责拆分）
 │   │   ├── tokens.css              # design tokens（:root 浅色 / .dark 深色，未分层，含 --fs-* 字号阶梯）
 │   │   ├── layout.css              # 布局骨架与面板容器
 │   │   ├── stats.css               # 统计胶囊与 Worker 进度条
 │   │   ├── skeleton.css            # 加载骨架屏（统计条 / 读数带 / 预览区，v3.23.36）
-│   │   ├── input.css               # URL 导入区 / 预设标签 / 分类筛选
+│   │   ├── input.css               # URL 导入区 / 预设标签
+│   │   ├── category.css            # 域名分类筛选芯片与计数（v3.23.42 自 input.css 拆出）
 │   │   ├── editor.css              # 输入编辑器 / 预览空态与操作按钮
 │   │   ├── preview.css             # 规则预览滚动提示 / 焦点环 / 打印静态副本（v3.23.35）
 │   │   ├── output.css              # 输出面板工具栏与产物读数带
@@ -260,7 +261,7 @@ dns-shield/
 │       ├── lineSlice.ts           # 行偏移表与按需行切片（虚拟预览，v3.23.26）
 │       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
 │       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
-├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径/页脚同排/左右编辑框对称回归，npm run check:a11y）
+├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径/页脚同排回归 + symmetry.spec.ts 左右编辑框对称回归，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
 ├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
 ├── .gitattributes                  # Git 行尾与属性配置
@@ -372,7 +373,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.41 |
+| 版本号 | 3.23.42 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -414,7 +415,7 @@ dns-shield/
 | 项 | 约定 |
 |------|------|
 | 语言与类型 | TypeScript `strict: true`；生产代码禁用 `any`（当前 0 处）、禁用游离 `console.*`（统一走 `utils/logger`）；类型导入用 `import type` |
-| 文件规模 | `src/` 与 `scripts/` 下代码文件（含测试）**≤200 行**，超限先拆分再提交（2026-11-26 实扫 0 个超限，由 `npm run check:doc-facts` 持续守护，见 `docs/tasks-done.md` T-REFACTOR-01 / `docs/07-improvements.md` O-13）；组件拆分沿用 `Xxx.parts.tsx` / `Xxx.derived.ts` / `Xxx.types.ts` 既有命名法 |
+| 文件规模 | `src/`、`scripts/` 与 `e2e/` 下代码文件（含测试与 `.css`，v3.23.42 起扫描范围扩至 `e2e/` 与 `.css`）**≤200 行**，超限先拆分再提交（2026-12-27 实扫 0 个超限，由 `npm run check:doc-facts` 持续守护，见 `docs/tasks-done.md` T-REFACTOR-01 / `docs/07-improvements.md` O-13）；组件拆分沿用 `Xxx.parts.tsx` / `Xxx.derived.ts` / `Xxx.types.ts` 既有命名法 |
 | 纯函数优先 | 可独立测试的计算放 `src/utils/`，不得混入 React 依赖；`utils/` 代码必须能在 node 环境（Vitest 默认环境）直接单测 |
 | 单一数据源 | 版本号取 `src/config/version.ts`；默认设置取 `config/defaults.json`；格式清单、头部模板、SEO 文案等**同一事实只允许一处定义**（发现第二处即视为待重构）；生成物头部由 `scripts/` 统一派生，禁止手改 |
 | Hook 稳定性 | 返回对象/函数须 `useMemo` / `useCallback` 稳定；`Context` 的 `value` 必须 memo 化（`Home.tsx` 已用 `useMemo(() => ({ t: c.t }), [c.t])` 稳定 `AppProvider` 的 value，2026-11-25 已闭环 M-12）；Worker 池等返回对象同样须稳定，避免触发 effect 自持循环 |
