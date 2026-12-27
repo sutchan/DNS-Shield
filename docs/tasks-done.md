@@ -3,7 +3,7 @@
 > 本文件归档 DNS Shield 项目**已完成**的任务条目。
 > 活跃任务清单见 [tasks.md](./tasks.md)（唯一来源，仅保留未完成任务与实时指标）。
 > 归档时间：2026-10-19 20:30（自 tasks.md「五、已完成任务」迁出）
-> **本次同步时间戳：2026-12-27T00:20:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
+> **本次同步时间戳：2026-12-27T16:30:00+08:00**。本文件仅作已完成任务与历轮进度归档（冻结快照，不回填当前指标）；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`UI-DOC-CLEAN-01`（v3.23.38）已将 `docs/tasks.md` 历轮进度日志与遗留审计结论归档至 §二十七，原第 6 行混合历史日志（第四十八轮及更早）亦已移入 §二十七「头部历史日志（冻结原文）」。
 > 维护团队：Sut / ArcesTeam
 
 ---
@@ -985,3 +985,16 @@
 - **影响范围**：`src/styles/{input,category,output,layout}.css`、`src/app/layout.tsx`、`src/components/OutputPanel.parts.tsx`、`e2e/{ui-regression,symmetry}.spec.ts`、`scripts/checks/check-doc-facts.mjs`、`scripts/sync-facts.mjs`、活跃文档头元数据、版本源与 12 格式产物。
 - **验收标准**：`input.css` 与 `e2e/ui-regression.spec.ts` 拆分后所有代码文件（`src/`、`scripts/`、`e2e/` 含 `.css`）≤200 行且 `check:doc-facts` 实扫 0 个超行；`sync-facts --check` 覆盖全部活跃文档头「文档集版本」与「与 package.json vX.Y.Z 对齐」且日期统一 2026-12-27；被改动源文件头版本注释为 v3.23.42；`check:doc-facts` 扫描范围含 `e2e/` 与 `.css` 并在文档写明。
 - **完成摘要**：新增 `src/styles/category.css`（分类筛选，84 行），`input.css` 由 217 降至 146 行，`layout.tsx` 调整导入顺序；新增 `e2e/symmetry.spec.ts`（59 行），`ui-regression.spec.ts` 回到 197 行（Playwright 仍 20 条）；`e2e/visual.spec.ts` 的 `openWithTheme` 在首页等待 `#stats-bar aria-busy=false`（`/about` 跳过），修复窄屏输出工具栏用例在数据加载前测到旧坐标的竞态；`check-doc-facts.mjs` 扫描目录增加 `e2e` 并纳入 `.css` 与 `05-security-assessment-csp.md` / `TEMP-FILES.md` 活跃文档；`sync-facts.mjs` HEADER_RULES 增补 10 条对齐版本规则并修正所有文档头对齐版本至 v3.23.42，审查日期统一 2026-12-27；`docs/SPEC.md` §4.5 文件规模行与样式模块清单（15 个）、`docs/README.md`、`docs/CHECKLIST.md` 同步；版本三源、展示位、12 格式产物统一至 v3.23.42。
+
+## 三十二、PERF-ADGUARD-01 AdGuard 清单加载卡死修复归档（v3.23.43，2026-12-27）
+
+> 用户报告「加载 AdGuard 清单时页面卡死」后定位四重根因并修复；`docs/tasks.md` 未完成任务为 **0 项**，实时指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **任务编号**：PERF-ADGUARD-01
+- **目标**：首页点击「AdGuard」预设（约 5MB / 20.9 万行过滤清单）后不再整页卡死，加载、解析与渲染主线程阻塞降到可接受范围。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`src/components/{InputEditor,SourceVirtualView}.tsx`、`src/hooks/{useLineNumbers,useVirtualList,useHomeUiState,useRules}.ts`、`src/styles/editor.css`、`src/utils/{rulesGenerator,prepareRuleData,domainMatch,parser}.ts`、相关单测、`docs/SPEC.md`、`docs/03-modules.md`、版本源与 12 格式产物。
+- **验收标准**：20.9 万行 / 约 5MB 仿 AdGuard 清单加载后页面可交互、滚动行号同步正确、切回普通文本恢复可编辑 textarea；新增/扩充单测全绿；全量门禁（vitest、lint、tsc、build、api-contract、a11y、doc-facts 等）通过。
+- **完成摘要**：① 超长输入（≥20000 行或 ≥100 万字符）由 `<textarea>` 切换为只读虚拟预览 `SourceVirtualView`（复用 `useVirtualList` + 行偏移切片，语义化 `role="textbox"` / `aria-readonly="true"` / `tabIndex=0`）；② `useVirtualList` 新增 `ALWAYS_VIRTUALIZE_THRESHOLD=5000`，首帧 `viewportHeight=0` 时也强制虚拟化，杜绝 20 万行整份渲染为 DOM；③ `useLineNumbers` >500 行改为绝对定位 `.line-numbers-window` + `translateY` 滚动窗口并新增 `syncLineNumberScroll`（修复首版用 padding 撑高导致槽位 `clientHeight` 被撑成 500 万像素、`scrollTop` 被夹取的缺陷）；④ `prepareRuleData` 单槽引用缓存并拆至 `prepareRuleData.ts`（`rulesGenerator.ts` 原路径再导出）、`normalizeRuleDomain` 去正则、`finalizeParsed` 空集合短路。实测 20.9 万行清单（本地生产构建 + Chrome，mock GitHub/jsdelivr 响应）：加载完成约 5.4s → 约 1.6s，主线程最长阻塞 4743ms → 约 613ms，点击到可交互约 8.1s → 约 1.6s；滚动 1,000,000px 行号窗口显示 41655–41690、输出滚动 2,000,000px 显示 83322–83357、切回内置预设恢复 `TEXTAREA` 且行号自 1 起。新增 `InputEditor.virtual.test.ts`（3 用例）并扩充 `useLineNumbers`（+4）、`useVirtualList`（+1）、`useHomeController.ui`（+1）、`redirectWhitelist`（+1）测试（85/525 → 86/535）。

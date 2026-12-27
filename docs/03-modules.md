@@ -1,6 +1,6 @@
 # 03 功能模块说明
 
-> 最后审查：2026-12-27（与 package.json v3.23.42 对齐） · 文档集版本：v3.23.42
+> 最后审查：2026-12-27（与 package.json v3.23.43 对齐） · 文档集版本：v3.23.43
 > 权威级别：权威说明 · 事实源：`src/` 实现；约束级规则见 [SPEC](./SPEC.md)，数字以脚本实算为准。
 
 ## 目录
@@ -116,8 +116,9 @@ flowchart LR
 
 ## 6. M5 输出与交付
 
-- **预览**：`OutputPreview` 使用虚拟列表（阈值 500 行，行高 24px），避免大清单渲染数千 DOM 节点。
-- **行数统计**：`countLines` 非分配计数；行数未变化时跳过行号重绘（WeakMap 缓存）。
+- **预览**：`OutputPreview` 与超长输入源 `SourceVirtualView` 共用虚拟列表（阈值 500 行，行高 24px；≥5000 行时首帧未测视口也强制虚拟化，v3.23.43），避免大清单渲染数千 DOM 节点。
+- **超长输入保护**：输入 ≥20000 行或 ≥100 万字符时由 `<textarea>` 切换为只读虚拟预览（`role="textbox"` / `aria-readonly="true"`），避免 20 万行文本排版数秒卡死（v3.23.43）。
+- **行数统计**：`countLines` 非分配计数；行数未变化时跳过行号重绘（WeakMap 缓存）；>500 行时行号槽改用绝对定位滚动窗口按可视区渲染并通过 `syncLineNumberScroll` 平移（v3.23.43）。
 - **复制 / 下载**：`fileUtils` 生成 Blob 与净化后的文件名；下载名包含格式与版本。
 - **路由同步脚本**：`src/utils/scriptGenerator.ts` 生成 OpenWrt / Merlin / Padavan / SmartDNS / Pi-hole 定时更新脚本。
 

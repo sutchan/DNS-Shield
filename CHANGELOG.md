@@ -5,7 +5,25 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.42 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.43 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.43] - 2026-12-27
+
+### Fixed
+- 首页加载 AdGuard 等超大过滤清单（实测约 5MB / 20.9 万行）时页面卡死（`PERF-ADGUARD-01`）：四重根因分别修复
+  - 超长输入（≥20000 行或 ≥100 万字符）由原生 `<textarea>` 切换为只读虚拟预览 `SourceVirtualView`（复用 `useVirtualList` + 行偏移切片，仅挂载可视区行，`role="textbox"` / `aria-readonly="true"` / `tabIndex=0`），消除 textarea 对 20 万行文本的数秒排版
+  - `useVirtualList` 新增 `ALWAYS_VIRTUALIZE_THRESHOLD=5000`：首帧未测得视口高度（`viewportHeight=0`）时超大文本也强制虚拟化，修复首帧把 9.5 万~20 万行整份渲染为 DOM 节点（此前 `isVirtualized` 为 false）
+  - `useLineNumbers` 对 >500 行文本改为绝对定位滚动窗口 `.line-numbers-window` + `translateY`，仅渲染可视区附近行号；新增 `syncLineNumberScroll` 供输入 / 输出滚动同步，小文本仍沿用整块行号与原生 `scrollTop`
+  - 主线程重复计算优化：`prepareRuleData` 增加单槽引用相等缓存（同一次渲染内 `useVisibleFormats` / `generateSingleFormat` / `computeEffectiveStats` 只算一次）；`normalizeRuleDomain` 由正则替换链改为 `trim/toLowerCase` + 下标裁切；`finalizeParsed` 在白名单 / 自定义 DNS 为空时短路
+- 输入文本变化（程序化替换预设 / 清空 / 从虚拟预览切回 textarea）后同步刷新行号槽，修复从超大清单切回内置预设时行号停留在旧滚动位置
+
+### Changed
+- `prepareRuleData` 自 `src/utils/rulesGenerator.ts` 拆至 `src/utils/prepareRuleData.ts`（`rulesGenerator.ts` 208→142 行），原导入路径由 `rulesGenerator.ts` 再导出保持不变
+- `InputEditor.tsx` 导出 `VIRTUAL_INPUT_LINE_THRESHOLD` / `VIRTUAL_INPUT_CHAR_THRESHOLD`；`useHomeUiState.syncScroll` 与 `useRules.syncOutputScroll` 统一走 `syncLineNumberScroll`
+- 新增单测 `src/components/__tests__/InputEditor.virtual.test.ts` 并扩充 4 处既有用例（套件 85→86、用例 525→535）；`docs/SPEC.md` 目录树与 `docs/03-modules.md` 说明同步
+
+### Performance
+- 仿 AdGuard DNS filter 20.9 万行清单本机生产构建 + Chrome 实测：加载完成约 5.4s → 约 1.6s，主线程最长阻塞 4743ms → 约 613ms，点击到可交互约 8.1s → 约 1.6s
 
 ## [3.23.42] - 2026-12-27
 

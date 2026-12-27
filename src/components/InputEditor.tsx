@@ -37,6 +37,11 @@ const InputEditor: React.FC<InputEditorProps> = ({
   const isOversize =
     sourceInput.length >= VIRTUAL_INPUT_CHAR_THRESHOLD ||
     countLines(sourceInput) >= VIRTUAL_INPUT_LINE_THRESHOLD;
+  // 文本内容变化（含程序化替换预设/清空）后刷新行号槽：
+  // 从虚拟预览切回 textarea 时重置旧滚动位置；输入时同步虚拟行号窗口的行数变化。
+  React.useEffect(() => {
+    if (!isOversize) syncScroll(sourceTextareaRef.current);
+  }, [sourceInput, isOversize, sourceTextareaRef, syncScroll]);
   return (
     <>
       <div className="editor-container" id="editor-container" aria-busy={isLoading}>

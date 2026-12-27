@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useHomeController.ui.test.ts v3.23.6
+// src/hooks/__tests__/useHomeController.ui.test.ts v3.23.43
 // @vitest-environment jsdom
 // 界面状态编排契约（弹窗开关、滚动聚焦、折叠）
 // （原 useHomeController.test.ts 按关注点拆分，本文件承接其中一个分组）
@@ -158,6 +158,22 @@ describe('useHomeController · 界面状态编排', () => {
         result.current.syncScroll();
       });
     }).not.toThrow();
+    unmount();
+  });
+
+  it('syncScroll 支持传入虚拟预览滚动容器（textarea ref 为空时）', () => {
+    const { result, unmount } = renderHook(() => useHomeController());
+    const lineNumbers = document.createElement('div');
+    document.body.appendChild(lineNumbers);
+    mutableRef(result.current.lineNumbersRef).current = lineNumbers;
+    mutableRef(result.current.sourceTextareaRef).current = null;
+
+    const viewer = document.createElement('div');
+    viewer.scrollTop = 480;
+    act(() => {
+      result.current.syncScroll(viewer);
+    });
+    expect(lineNumbers.scrollTop).toBe(480);
     unmount();
   });
 });

@@ -1,4 +1,4 @@
-// src/utils/__tests__/redirectWhitelist.test.ts v3.23.30
+// src/utils/__tests__/redirectWhitelist.test.ts v3.23.43
 // v3.23.30 口径统一回归：白名单最高优先于自定义 DNS，AdGuard 改道输出注释而非阻断规则，
 // 入站 dnsmasq/SmartDNS 带非黑洞 IP 的规则识别为自定义 DNS，且运行时与预生成生成器一致。
 import { describe, it, expect } from 'vitest';
@@ -83,6 +83,20 @@ describe('白名单最高优先于自定义 DNS', () => {
     ].join('\n'));
     expect(prebuilt.customDns).toEqual(runtime.customDns);
     expect(prebuilt.blockedDomains).toEqual(runtime.blockedDomains);
+  });
+
+  it('prepareRuleData 同引用重复调用复用缓存，输入变化后重算', () => {
+    const domains = ['b.example.com', 'a.example.com'];
+    const whitelist = ['a.example.com'];
+    const customDns: { domain: string; ip: string }[] = [];
+    const first = prepareRuleData(domains, whitelist, customDns, settings);
+    const second = prepareRuleData(domains, whitelist, customDns, settings);
+    expect(second).toBe(first);
+    expect(first.blockedDomains).toEqual(['b.example.com']);
+
+    const changed = prepareRuleData(['c.example.com'], whitelist, customDns, settings);
+    expect(changed).not.toBe(first);
+    expect(changed.blockedDomains).toEqual(['c.example.com']);
   });
 
   it('generateRules / generateSingleFormat / computeEffectiveStats / ruleMatcher 判定一致', () => {

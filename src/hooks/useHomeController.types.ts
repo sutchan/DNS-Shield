@@ -1,4 +1,4 @@
-// src/hooks/useHomeController.types.ts v3.23.36
+// src/hooks/useHomeController.types.ts v3.23.43
 // useHomeController 的返回契约类型（从 useHomeController.ts 抽离以控制主文件行数）。
 // 通过各子钩子的 ReturnType 派生，避免重复声明且随子钩子变更自动同步。
 import { useTheme } from './useTheme';

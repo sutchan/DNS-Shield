@@ -1,6 +1,6 @@
 # 07 优化建议与未来展望
 
-> 最后审查：2026-12-27（与 package.json v3.23.42 对齐） · 文档集版本：v3.23.42
+> 最后审查：2026-12-27（与 package.json v3.23.43 对齐） · 文档集版本：v3.23.43
 > 权威级别：规划与实施留档 · 事实源：2026-11-25 代码 / 架构 / 性能 / 安全 / UX 评估 + `archive/AUDIT-REPORT-v3.19.0.md`。
 > 每条建议统一包含：**问题背景 → 实施方案（技术选型 + 步骤）→ 实测 / 预期效果 → 实施优先级 → 归档状态**。
 > 任务唯一来源为 [tasks.md](./tasks.md)；闭环证据见 [tasks-done.md](./tasks-done.md)，本文不维护第二份状态。
@@ -152,7 +152,7 @@
 3. 拆分后逐一跑 `npm run lint`、`node node_modules/typescript/bin/tsc --noEmit`、`npm test` 与 `npm run build`。
 4. 在 CI `data` job 增加行数扫描门禁（含 `scripts/`），超限直接失败，防止再次漂移。
 
-**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 85 套件 / 525 用例全绿。
+**实测效果**：按真实换行数实扫 `src/` + `scripts/` 为 **0 个 >200 行文件**；`npm run check:doc-facts` 已把超行数作为权威指标纳入 CI data job；全量测试 86 套件 / 535 用例全绿。
 
 **优先级**：P2 — 不阻塞功能，但直接影响长期可维护性与规范可信度（已闭环）。
 

@@ -1,4 +1,4 @@
-/* src/styles/editor.css v3.23.36 — 输入/输出共用的代码编辑器、行号槽、预览与空态
+/* src/styles/editor.css v3.23.43 — 输入/输出共用的代码编辑器、行号槽、预览与空态
    方向：编辑器为凹陷「代码纸」表面（--code-bg），行号槽位细线分隔；
    自 v3.23.26 由 input.css 拆出（原文件超 200 行），URL/预设/分类样式留在 input.css。
    v3.23.35：桌面/窄屏收敛编辑器高度让主操作更早可见；预览提示/焦点环/打印样式拆至 preview.css。 */
@@ -22,6 +22,7 @@
 .line-numbers {
   @apply absolute left-0 top-0 bottom-0 text-right text-xs select-none overflow-hidden font-mono;
   width: 2.75rem;
+  height: 100%;
   padding: 0.75rem 0.625rem 0.75rem 0;
   line-height: 1.5rem;
   color: hsl(var(--code-gutter));
@@ -29,6 +30,18 @@
   border-right: 1px solid hsl(var(--border));
   white-space: pre;
   pointer-events: none;
+}
+
+/* v3.23.43：超长文本的虚拟行号窗口子层（绝对定位，不撑开槽位高度） */
+.line-numbers-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0.625rem;
+  text-align: right;
+  white-space: pre;
+  line-height: 1.5rem;
+  will-change: transform;
 }
 
 .editor-textarea {

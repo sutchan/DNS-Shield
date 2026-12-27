@@ -1,4 +1,4 @@
-// src/hooks/__tests__/useVirtualList.test.ts v3.23.6
+// src/hooks/__tests__/useVirtualList.test.ts v3.23.43
 // @vitest-environment jsdom
 // 虚拟列表的切片数学：阈值以下全量返回；阈值以上按行高换算可视区间并叠加 overscan。
 import { describe, it, expect, afterEach } from 'vitest';
@@ -36,6 +36,17 @@ describe('useVirtualList', () => {
     );
     expect(result.current.isVirtualized).toBe(false);
     expect(result.current.startIndex).toBe(0);
+    unmount();
+  });
+
+  it('超长文本首帧未测视口也强制虚拟化，避免首次渲染全文卡死', () => {
+    const items = Array.from({ length: 20000 }, (_, i) => 'line-' + i);
+    const { result, unmount } = renderHook(() =>
+      useVirtualList({ itemCount: items.length, containerRef: makeContainer(0) })
+    );
+    expect(result.current.isVirtualized).toBe(true);
+    expect(result.current.slice(items).length).toBeLessThan(100);
+    expect(result.current.totalHeight).toBe(items.length * LINE_HEIGHT_PX);
     unmount();
   });
 

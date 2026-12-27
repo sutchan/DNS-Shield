@@ -1,4 +1,4 @@
-// src/components/InputPanel.types.ts v3.23.36
+// src/components/InputPanel.types.ts v3.23.43
 // InputPanel 的纯类型与常量定义（从 InputPanel.tsx 抽离以控制主文件行数）。
 import type { CategoryIndex, CategoryKey } from '../utils/domainCategory';
 import type { UrlErrorCode } from '../utils/urlValidation';

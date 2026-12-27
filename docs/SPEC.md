@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-27（与 package.json v3.23.42 对齐） · 文档集版本：v3.23.42
+> 最后审查：2026-12-27（与 package.json v3.23.43 对齐） · 文档集版本：v3.23.43
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.42 |
+| 当前版本 | v3.23.43 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -138,7 +138,8 @@ dns-shield/
 │   │   ├── SettingsLanguage.tsx    # 设置弹窗内的语言选择控件（v3.22.1）
 │   │   ├── Header.tsx              # 页头（Shield 图标 + 分享/设置入口；语言/主题切换已移入设置弹窗）
 │   │   ├── Footer.tsx              # 页脚（链接 + 使用说明）
-│   │   ├── InputEditor.tsx         # 域名编辑器子组件
+│   │   ├── InputEditor.tsx         # 域名编辑器子组件（超长输入切换只读虚拟预览，v3.23.43）
+│   │   ├── SourceVirtualView.tsx   # 超长输入源的只读虚拟预览（复用 useVirtualList，v3.23.43）
 │   │   ├── InputPanel.tsx          # 输入面板（域名编辑 + URL 导入）
 │   │   ├── InputPanel.types.ts     # 输入面板 props 接口与统计常量（v3.13.6 拆分）
 │   │   ├── OutputPanel.tsx        # 输出面板（规则预览 + 设置）
@@ -193,7 +194,7 @@ dns-shield/
 │   │   ├── useHomeController.ts   # 首页交互编排（toast 回退/进度）
 │   │   ├── useHomeController.types.ts # 首页控制器返回契约类型（v3.13.6 拆分）
 │   │   ├── useHomeUiState.ts      # 首页本地 UI 状态编排（折叠/弹窗/滚动聚焦，v3.13.6 拆分）
-│   │   ├── useLineNumbers.ts       # 输出行号同步
+│   │   ├── useLineNumbers.ts       # 输入 / 输出行号槽（超长文本虚拟窗口 + syncLineNumberScroll，v3.23.43）
 │   │   ├── useAsyncRuleProcessing.ts # Worker 解析/排序/去重调度
 │   │   ├── useRuleWorker.ts        # Web Worker 封装与阈值（parse 超阈值走多核并行池）
 │   │   ├── useWorkerPool.ts        # 分片解析 Worker 池（负载均衡/聚合/回退，v3.16.0）
@@ -202,7 +203,7 @@ dns-shield/
 │   │   ├── useCategoryIndex.ts     # 上游分类索引加载
 │   │   ├── useModalA11y.ts         # 弹窗无障碍焦点管理
 │   │   ├── useModalEscape.ts       # 弹窗栈 Escape 管理（仅栈顶响应，T-P1-16）
-│   │   ├── useVirtualList.ts      # 虚拟滚动（超大规模预览）
+│   │   ├── useVirtualList.ts      # 虚拟滚动（预览 ≥500 行；≥5000 行首帧未测视口也强制虚拟化，v3.23.43）
 │   │   └── __tests__/              # 编排层单测（按关注点拆分）
 │   ├── locales/                    # 国际化翻译文件（16 种语言，zh-cn 为基准缺失键深合并回退）
 │   │   ├── ar.json, cs.json, en.json, es.json
@@ -245,7 +246,8 @@ dns-shield/
 │       ├── parser.ts               # 域名解析器（collectLines 逐行收集 + finalizeParsed 全局后处理，v3.16.0 拆分支持分片并行）
 │       ├── parseAggregate.ts       # 并行度决策 / 行边界分片 / 原始产物聚合（v3.16.0）
 │       ├── sortDedupe.ts           # 域名排序与去重（纯函数）
-│       ├── rulesGenerator.ts       # 规则生成核心（12 格式编排 + prepareRuleData 统一口径）
+│       ├── rulesGenerator.ts       # 规则生成核心（12 格式编排；prepareRuleData 统一口径，v3.23.43 拆出并再导出）
+│       ├── prepareRuleData.ts      # 规则生成公共变换（去通配 / 去重 / 白名单剔除 + 单槽引用缓存，v3.23.43）
 │       ├── formatGenerators.ts     # 全量格式拼接（blocked/customDns/whitelist/regex/header）
 │       ├── formatGenerators.single.ts # 惰性单格式生成（T-P1-06，与全量逐字节一致）
 │       ├── headerConfigs.ts         # 各格式头部注释配置（HEADER_CONFIGS）
@@ -373,7 +375,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.42 |
+| 版本号 | 3.23.43 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
