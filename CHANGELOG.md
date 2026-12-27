@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-26（与 package.json v3.23.40 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.41 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.41] - 2026-12-27
+
+### Fixed
+- 左右面板编辑框对称（`UI-ALIGN-01`）：`output.css` 的 `.output-body { p-5 }` 与 `.output-header { mb-4 }` 因加载顺序晚于 `layout.css` 覆盖了桌面收紧规则，右栏内容区比左栏窄 8px、低 8px；现 `.output-body` 基础改为 `p-5 sm:p-6`，并在基础规则之后重声明 ≥1024 的 `p-4` / `mb-3`，与左侧 `.input-section` / `.panel-header` 一致
+- 桌面双栏下两编辑框垂直错位（1080 宽 121px、1440 宽 107px、900 宽 156px）：`.preview-stats` 在 ≥768px 设 `margin-top: auto` 吸收右栏全部富余高度，`#output-actions` 移除 `mt-auto`，使 `#output-preview-area` 与 `#editor-container` 自动同顶同底同高同宽（右栏标题与读数带之间按左栏辅助区高度留白）
+
+### Changed
+- `layout.css` 桌面收紧 media 块移除 `.output-body`（内边距改由 `output.css` 单点维护）；`OutputPanel.parts.tsx` 操作区不再带 `mt-auto`
+- `docs/SPEC.md` §4.4 视觉层级与栅格补充双栏编辑框对齐约束，目录 e2e 描述更新为含对称回归
+- 版本三源、`docs/openapi.yaml`、`docs/config.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物头统一升至 v3.23.41；`UI-ALIGN-01` 归档至 `docs/tasks-done.md` §三十
+
+### Added
+- `e2e/ui-regression.spec.ts` 新增桌面「左右编辑框对称」断言：1440×900 与 1080×720 下编辑框同顶/同底/同宽/等高、面板内边距镜像、两侧标题同行且无横向溢出（Playwright 19 → 20 条）
 
 ## [3.23.40] - 2026-12-26
 

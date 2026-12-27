@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-26（与 package.json v3.23.40 对齐） · 文档集版本：v3.23.40
+> 最后审查：2026-12-26（与 package.json v3.23.41 对齐） · 文档集版本：v3.23.41
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.40 |
+| 当前版本 | v3.23.41 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -260,7 +260,7 @@ dns-shield/
 │       ├── lineSlice.ts           # 行偏移表与按需行切片（虚拟预览，v3.23.26）
 │       ├── domainPrimitives.ts     # 原始域名/IP 类型原语
 │       └── __tests__/              # 纯逻辑单测与 largeInput.bench.ts
-├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径/页脚同排回归，npm run check:a11y）
+├── e2e/                            # Playwright 门禁（a11y.spec.ts 无障碍 + visual.spec.ts 视觉契约 + ui-regression.spec.ts 布局/触控/口径/页脚同排/左右编辑框对称回归，npm run check:a11y）
 ├── .env.example                    # 环境变量样例（GA / 预设源等，不含真实密钥）
 ├── eslint.config.mjs               # ESLint 9 flat config（next/core-web-vitals + next/typescript）
 ├── .gitattributes                  # Git 行尾与属性配置
@@ -372,7 +372,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.40 |
+| 版本号 | 3.23.41 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |
@@ -405,7 +405,7 @@ dns-shield/
 | 纯图标按钮 | 纯图标按钮（顶栏「分享/设置」、输出工具栏「规则测试/路由器脚本」、弹窗关闭、URL 移除等）必须同时提供 `aria-label` 与描述性 `title` 提示（v3.23.36） |
 | 加载态骨架 | 首屏加载期间 `#stats-bar` 数值以骨架条占位（`aria-busy`，`.sr-only` 保留 `—` 与 `#stats-loading`），`#preview-stats` 同步骨架并固定最小高度，`#output-preview-area` 显示 `#output-preview-skeleton`；统计条 `min-height: 1.5rem`、编辑器固定高度（桌面 280px / 移动 360px）避免跳动，加载完成后移除（v3.23.36） |
 | 空状态 | 统一使用 `src/components/ui/EmptyState.tsx`，带语义化 `id` 与 `role="status"`，禁止各处内联空态（v3.19.0） |
-| 视觉层级与栅格 | 设计方向为「信号控制台」：Hero 为深墨色仪表顶罩（蓝图网格 + 浅蓝强调 + 浅色实底主 CTA，快速入门为细线列表与等宽序号）；工作台为浅色纸质底 + 1px 细线分层，输出面板以 3px 钴蓝顶线标识产物角色；唯一强调色为品牌钴蓝，等宽字体仅用于代码/数据/版本号；圆角收紧至 4–12px（`--radius-*` 映射到 Tailwind），编辑器使用凹陷代码纸表面 `--code-bg`；工作台双栏等宽（`md` 起 1:1，两列 `minmax(0,1fr)` 防内容撑破），窄屏单列；中文标题统一 sans 700 + 负字距，Hero 标题按标点断行（`word-break: keep-all`）；暗色主按钮用深墨文字保证 ≥4.5:1；窄屏输出工具栏的格式下拉与图标按钮保持同排（v3.23.25）；v3.23.35 收紧面板内边距与 Hero 间距并将 Hero/预览/字号令牌纳入移动端优化 |
+| 视觉层级与栅格 | 设计方向为「信号控制台」：Hero 为深墨色仪表顶罩（蓝图网格 + 浅蓝强调 + 浅色实底主 CTA，快速入门为细线列表与等宽序号）；工作台为浅色纸质底 + 1px 细线分层，输出面板以 3px 钴蓝顶线标识产物角色；唯一强调色为品牌钴蓝，等宽字体仅用于代码/数据/版本号；圆角收紧至 4–12px（`--radius-*` 映射到 Tailwind），编辑器使用凹陷代码纸表面 `--code-bg`；工作台双栏等宽（`md` 起 1:1，两列 `minmax(0,1fr)` 防内容撑破），窄屏单列；中文标题统一 sans 700 + 负字距，Hero 标题按标点断行（`word-break: keep-all`）；暗色主按钮用深墨文字保证 ≥4.5:1；窄屏输出工具栏的格式下拉与图标按钮保持同排（v3.23.25）；v3.23.35 收紧面板内边距与 Hero 间距并将 Hero/预览/字号令牌纳入移动端优化；v3.23.41 双栏编辑框对齐约束：`.output-body` 内边距与 `.input-section` 同源（基础 `p-5 sm:p-6`、≥1024 `p-4`）、`.output-header` 桌面下间距与 `.panel-header` 一致（`mb-3`），右栏 `.preview-stats` 在 ≥768px 以 `margin-top: auto` 吸收双栏富余高度（`#output-actions` 不带 `mt-auto`），保证 `#editor-container` 与 `#output-preview-area` 自动同顶同底同高同宽 |
 
 ### 4.5 编码规范（2026-11-22 起）
 

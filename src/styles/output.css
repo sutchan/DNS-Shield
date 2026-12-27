@@ -5,17 +5,24 @@
    v3.23.35：桌面收紧内边距，窄屏工具栏 44px 触控目标与读数带字号阶梯优化。 */
 
 .output-body {
-  @apply flex flex-1 flex-col p-5;
-}
-
-@media (min-width: 1024px) {
-  .output-header {
-    @apply mb-3;
-  }
+  /* 与 .input-section 对称：基础 p-5 / sm:p-6，桌面收紧由文件末尾 media 统一覆盖
+     （本文件导入晚于 layout.css，需在此重新声明，否则右侧比左侧窄 8px） */
+  @apply flex flex-1 flex-col p-5 sm:p-6;
 }
 
 .output-header {
   @apply flex items-center justify-between gap-3 mb-4 flex-wrap;
+}
+
+/* v3.23.41：桌面标题下间距与左侧 .panel-header 同为 12px（置于基础规则之后才生效） */
+@media (min-width: 1024px) {
+  .output-header {
+    @apply mb-3;
+  }
+
+  .output-body {
+    @apply p-4;
+  }
 }
 
 .output-header .panel-title {
@@ -152,5 +159,13 @@
 
   #output-actions button {
     min-height: 2.75rem;
+  }
+}
+
+/* v3.23.41：桌面双栏下左栏编辑框上方辅助区更高，把右栏富余高度全部留在读数带上方，
+   使 #output-preview-area 与 #editor-container 自动同顶同底同宽（配合移除 #output-actions 的 mt-auto） */
+@media (min-width: 768px) {
+  .preview-stats {
+    margin-top: auto;
   }
 }

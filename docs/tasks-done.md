@@ -959,3 +959,16 @@
 - **影响范围**：`.github/workflows/release.yml`、`docs/SPEC.md` §7.2、`PROMPT.md`、`CHANGELOG.md`、版本三源与文档头元数据。
 - **验收标准**：`release.yml` 创建 GitHub Release 后自动运行 `check-online-consistency.mjs`（部署传播轮询最长 3 分钟、结果写入 job summary，仍不一致则工作流失败告警）；v3.23.40 发布链路 CI → Deploy → Release 全绿且该步骤通过；线上 `https://dns.appti.cn` 为 `V3.23.40· build <10 位>` 且页面结构 / 数据一致。
 - **完成摘要**：`release.yml` 新增「Verify online consistency after release」步骤（仅新版本发布时执行，12 次 × 15 秒轮询，日志写入 `$RUNNER_TEMP/online-check.log` 与 `$GITHUB_STEP_SUMMARY`，12 次失败则 `::error::` 退出 1）；v3.23.39 实际发布链路复核为 CI run `51972653088` success → Deploy run `51972856960` success → Release run `51972882610` success（tag `v3.23.39`，14 资产），线上 `V3.23.39· build 2612261606` 桌面 1440×900 页脚链接/版本同排（纵坐标 899）且移动端 390×844 换行居中无横向溢出；`docs/SPEC.md` §7.2 与 `PROMPT.md` 同步说明；版本升至 v3.23.40 并同步展示位、文档头元数据与 12 格式产物头。
+
+## 三十、UI-ALIGN-01 左右编辑框对称修复归档（v3.23.41，2026-12-27）
+
+> 用户选定方案「右栏弹性留白对齐」后实施并归档；`docs/tasks.md` 未完成任务为 **0 项**，实时指标以 `docs/tasks.md` §一 与脚本实跑为准。
+
+- **任务编号**：UI-ALIGN-01
+- **目标**：消除首页桌面双栏左右面板编辑框的宽度差（右栏窄 8px）与垂直错位（左栏编辑框上方多出预设 / 分类筛选 / 统计条共约 100–156px），使 `#editor-container` 与 `#output-preview-area` 同顶同底同高同宽。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-27
+- **实际完成时间**：2026-12-27
+- **影响范围**：`src/styles/output.css`、`src/styles/layout.css`、`src/components/OutputPanel.parts.tsx`、`e2e/ui-regression.spec.ts`、`docs/SPEC.md` §4.4、版本三源与文档。
+- **验收标准**：1440×900 / 1080×720 / 900×800 / 768×900 下两编辑框 top/bottom/height/width 差 ≤1px、面板内边距镜像、两侧标题同行且无横向溢出；移动端 390×844 单列布局不变；`#parse-btn` 仍在 1440×900 首屏内；Playwright 全部通过。
+- **完成摘要**：`output.css` 将 `.output-body` 基础内边距改为 `p-5 sm:p-6`，并在基础规则之后新增 ≥1024 的 `p-4` 与 `.output-header mb-3`（修复样式加载顺序覆盖导致的 8px 宽差与 8px 高差），`layout.css` 桌面收紧规则只保留 `.input-section`；`.preview-stats` 在 ≥768px 设 `margin-top: auto` 吸收右栏富余高度，`#output-actions` 移除 `mt-auto`，两编辑框在双栏下自动同顶同底同宽（右栏标题与读数带之间按左栏辅助区高度留白，用户已确认接受）；`e2e/ui-regression.spec.ts` 新增左右编辑框对称断言（Playwright 19 → 20，本机 20/20 通过）；本机生产构建实测（1080：左右 editor y=565、w=462、x=49/569；1440：y=551、w=498；900：y=946、w=364；390 单列布局不变）。

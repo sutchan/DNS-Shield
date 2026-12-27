@@ -162,7 +162,7 @@ export const OutputActions: FC<OutputActionsProps> = ({
   onDownload,
   onCopy,
 }) => (
-  <div className="flex flex-wrap gap-2 justify-end mt-auto" id="output-actions" role="group" aria-label={t.outputActionsAria}>
+  <div className="flex flex-wrap gap-2 justify-end" id="output-actions" role="group" aria-label={t.outputActionsAria}>
     {/* 主「生成规则」按钮固定在输入区 #parse-btn；此处仅刷新当前格式预览，
         避免两个同名主按钮造成主次不清（T-UI-06）。 */}
     <Button type="button" variant={'outline' as const} onClick={onGenerate} id="generate-rules-btn">

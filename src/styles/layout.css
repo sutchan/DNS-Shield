@@ -128,8 +128,8 @@
     @apply mb-3 pb-2;
   }
 
-  .input-section,
-  .output-body {
+  /* .output-body 的桌面内边距在 output.css 内维护（本文件先于 output.css 加载，写在这里会被覆盖） */
+  .input-section {
     @apply p-4;
   }
 
