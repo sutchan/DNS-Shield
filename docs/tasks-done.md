@@ -1065,3 +1065,18 @@
 - **影响范围**：`src/components/{OutputPanel.tsx,OutputPanel.parts.tsx,OutputPanel.derived.ts,CategoryFilter.tsx,InputPanel.tsx}`、`src/styles/{format-spec.css,stats.css,category.css}`、`src/app/layout.tsx`、两处组件单测、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
 - **验收标准**：全部单测 / e2e / 静态门禁与 `verify:local --full` 通过；`e2e/symmetry.spec.ts` 与 `#preview-stat-domains` 口径断言保持；无新增 i18n 键。
 - **完成摘要**：① 新增 `FormatSpecBand`（`#format-spec-band`）与 `format-spec.css`，展示当前格式名、与 `ruleLines.ts` 逐格式一致的单行语法样例、复用 16 语既有词条的部署提示；桌面由说明带承接 `margin-top:auto`，统计条与编辑框位置不变。② `CategoryFilter` 只渲染命中数 >0 或已选中的来源芯片，「清空」改为文字按钮 `.category-clear-btn`（窄屏 ≥44px）。③ 统计栏前 3 项主读数（700/15px）与后 3 项辅助读数（600/13px）之间加 `#stats-divider` 细分隔线，辅助标签 12px，窄屏仍为 3 列网格。④ 根目录执行 `npm run clean` 删除 70M `.next/`、`npm run tmp:clean` 重建 `.tmp/` 子目录；31 个 Git 跟踪根条目按约束全部保留，`check:root-clean` 通过。⑤ 版本升至 v3.23.48，同步 12 处展示位、活跃文档头元数据与 12 格式产物。
+
+---
+
+## 三十八、REVIEW-02 项目审查与 OpenWrt 控制器 P1 修复归档（v3.23.49，2026-12-28）
+
+> 用户发起「审查项目」请求；审查以只读方式完成（VCS / 版本 / 根目录 / 门禁 / 安全实现 / 代码卫生），结论中列出 P1 两项（OpenWrt 控制器）与 P2 三项（CSP、dev 监听地址、贴上限源文件），用户选择仅采纳「修复 OpenWrt P1」。`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：REVIEW-02
+- **目标**：对 v3.23.48 现状做只读全面审查；按用户选择修复 OpenWrt LuCI 控制器的 URL 命令注入面与状态变更无防护问题，不动 Web 主应用。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-28
+- **实际完成时间**：2026-12-28
+- **影响范围**：`openwrt-package/luasrc/controller/dnsshield.lua`、`openwrt-package/Makefile`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
+- **验收标准**：`valid_url` 拒绝单引号等 shell 元字符；`action=refresh` 仅同源 POST 可触发（否则 405）；下载内容须含合法 hosts 行（否则 422）；全部静态门禁、`tsc`、lint、单测、构建与 API 契约通过；e2e / 视觉无行为变化。
+- **完成摘要**：① 审查确认 Web 端护栏完整：`next.config.js` 8 项安全头 + 由 `fetchHosts.ts` 派生的 `connect-src`；`fetchGuards.ts` 的 https-only / host 白名单 / 同源路径校验 / 32MB 与 5 次重定向上限；`domainFetch.ts` 10MB + 10s；`fileUtils.ts` 批量 50MB 上限；`logger.ts` 生产静默；无 `any` / `@ts-ignore` / TODO 漂移。② 发现并修复 `dnsshield.lua`：`^https?://[^%s]+$` 放行单引号（实测可通过校验）而 URL 直接拼入单引号包裹的 `os.execute`，改为 RFC 3986 字符集白名单（≤2048 字符，拒绝 `' " \` $ \` 与空白）；`action=refresh` 原为任意 GET 可触发且无 CSRF 校验，改为同源 POST（`REQUEST_METHOD=POST` 且 `Origin`/`Referer` 主机与 `Host` 一致）否则 405；新增下载内容 hosts 规则行校验（失败 422）与 `fs.rename` 失败处理（500）。③ `openwrt-package/Makefile` 的 `PKG_VERSION` 由 3.11.0 校准为 3.23.49。④ 未采纳的 P2（CSP `'unsafe-inline'`、`dev`/`start` 绑定 `0.0.0.0`、7 个贴 200 行上限的源文件）仅保留审查结论，未改动。

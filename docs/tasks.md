@@ -3,14 +3,14 @@
 > **本文件是项目「未完成任务」与「实时指标」的唯一来源（Single Source of Truth）**。
 > 已完成任务条目、历轮变更详情与开发进度全景已归档至 [tasks-done.md](./tasks-done.md)（含全部 T-P0/P1/P2/P3/P4 结构化任务、专项整改、验收标准与诊断证据、完成度快照），本文件不再重复维护已完成条目与历史叙述，避免两处口径漂移。
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
-> **本次同步时间戳：2026-12-28T15:40:00+08:00**。历轮进度更新日志与已闭环遗留疑问/审计结论已完整归档至 [tasks-done.md](./tasks-done.md) §二十七（`UI-DOC-CLEAN-01`）；v3.23.39 的 `REL-SYNC-01` / `DOC-HEADER-01` / `TEST-TRACK-01` / `ONLINE-FOOTER-01` 归档至 §二十八；`REL-ONLINE-01`（发版后自动线上巡检）归档至 §二十九；`UI-ALIGN-01`（左右编辑框对称修复）归档至 §三十；`REVIEW-01`（项目审查整改）归档至 §三十一；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`CHORE-ROOT-02`（验证产物重定向与 PROMPT 迁移）归档至 §三十四；`DOC-CODE-SLIM-01`（文档精简与冗余清理）归档至 §三十五；`UI-SETTINGS-DESIGN-01`（设置弹窗 UI 优化）归档至 §三十六；本轮 `UI-P0-DESIGN-01`（首页 UI 三项优化 + 根目录 P0 缓存清理）归档至 §三十七；本文件仅保留未完成任务、实时指标与维护/发布清单，不再维护历史进度叙述。
+> **本次同步时间戳：2026-12-28T16:20:00+08:00**。历轮进度更新日志与已闭环遗留疑问/审计结论已完整归档至 [tasks-done.md](./tasks-done.md) §二十七（`UI-DOC-CLEAN-01`）；v3.23.39 的 `REL-SYNC-01` / `DOC-HEADER-01` / `TEST-TRACK-01` / `ONLINE-FOOTER-01` 归档至 §二十八；`REL-ONLINE-01`（发版后自动线上巡检）归档至 §二十九；`UI-ALIGN-01`（左右编辑框对称修复）归档至 §三十；`REVIEW-01`（项目审查整改）归档至 §三十一；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`CHORE-ROOT-02`（验证产物重定向与 PROMPT 迁移）归档至 §三十四；`DOC-CODE-SLIM-01`（文档精简与冗余清理）归档至 §三十五；`UI-SETTINGS-DESIGN-01`（设置弹窗 UI 优化）归档至 §三十六；`UI-P0-DESIGN-01`（首页 UI 三项优化 + 根目录 P0 缓存清理）归档至 §三十七；本轮 `REVIEW-02`（项目审查与 OpenWrt 控制器 P1 修复）归档至 §三十八；本文件仅保留未完成任务、实时指标与维护/发布清单，不再维护历史进度叙述。
 
-> 最后审查：2026-12-28（与 package.json v3.23.48 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.48
+> 最后审查：2026-12-28（与 package.json v3.23.49 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.49
 > 维护团队：Sut / ArcesTeam
 
 ### 当前状态速览（替代 `docs/STATE.md`，本项目不另建状态文档）
 
-- **上轮停在**：v3.23.48 首页 UI 三项优化（`UI-P0-DESIGN-01`）——右栏新增格式说明带（格式名 + 真实单行语法 + 复用既有 16 语部署提示，占用读数带上方弹性留白）、分类筛选默认收敛零计数来源并将「清空」改为文字操作、输入统计栏按主/辅读数分组加细分隔线；同时执行根目录 P0 缓存清理（删除 70M `.next/`、重建 `.tmp/` 子目录）。此前 v3.23.47 设置弹窗 UI 优化（`UI-SETTINGS-DESIGN-01`）、v3.23.46 文档精简与冗余清理（`DOC-CODE-SLIM-01`）均已归档。全量测试 86 套件 / 536 用例；未完成任务 0 项。
+- **上轮停在**：v3.23.49 项目审查与 OpenWrt 控制器 P1 加固（`REVIEW-02`）——审查确认 Web 端安全护栏与门禁基线完整，发现并修复 `openwrt-package` 的 URL 注入面（单引号可跳出 `os.execute` 命令拼接）与 GET 刷新 / 跨站 CSRF，下载内容补 hosts 规则行校验，`Makefile` 的 `PKG_VERSION` 校准至 3.23.49。此前 v3.23.48 首页 UI 三项优化（`UI-P0-DESIGN-01`）、v3.23.47 设置弹窗 UI 优化（`UI-SETTINGS-DESIGN-01`）均已归档。全量测试 86 套件 / 536 用例；未完成任务 0 项。
 - **下一步**：§二 无未完成任务，无需接续；出现新需求先登记 §二，再按 `docs/PROMPT.md` 流程执行。
 - **已知坑**：见 `docs/PROMPT.md`「本机环境注意」——默认 forks worker 异常用 `npm run verify:local`、构建清空 `NODE_OPTIONS`、3100 端口常被占用、Playwright 用系统 Chrome channel、`node_modules` 受损执行 `npm ci`、`npm warn cache-dir` 属非阻断。
 
@@ -20,7 +20,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.48 | `package.json` version（权威源），2026-12-28 三源同步 |
+| 应用版本 | v3.23.49 | `package.json` version（权威源），2026-12-28 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **218** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「218 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **86 套件 / 536 用例**（2026-12-28 `vitest run --pool=vmForks` 实跑全绿，536/536） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；86/536（当前）+ e2e Playwright 20 条；86/535、85/525、83/521、83/513、82/504、80/494、80/490、76/471、68/446、67/439、67/433、66/426、66/425、65/422、61/381、59/376、57/364、54/349 为历史快照 |
@@ -38,7 +38,7 @@
 
 ## 二、待办任务（未完成，按优先级排序）
 
-> **任务合计：0 项**（`UI-P0-DESIGN-01` 首页 UI 三项优化与根目录 P0 缓存清理已于 2026-12-28 完成并归档至 [tasks-done.md](./tasks-done.md) §三十七；`UI-SETTINGS-DESIGN-01` 设置弹窗 UI 优化已于 2026-12-28 完成并归档至 [tasks-done.md](./tasks-done.md) §三十六；`DOC-CODE-SLIM-01` 文档精简与冗余清理已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十五；`CHORE-ROOT-02` 验证产物重定向与 PROMPT 迁移已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十四；`CHORE-CLEAN-01` 根目录精简与 `npm run clean` 清理脚本已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十三；`PERF-ADGUARD-01` AdGuard 清单加载卡死修复已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十二；`REVIEW-01` 项目审查整改已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十一；`UI-ALIGN-01` 左右编辑框对称修复已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十；`REL-ONLINE-01` 发版后自动线上巡检已于 2026-12-26 完成并归档至 [tasks-done.md](./tasks-done.md) §二十九；`REL-SYNC-01` 发布同步与线上复核、`DOC-HEADER-01` 文档头与归档口径收口、`TEST-TRACK-01` 测试文件入库防漏治理、`ONLINE-FOOTER-01` 线上巡检覆盖页脚版本均已于 2026-12-26 完成并归档至 [tasks-done.md](./tasks-done.md) §二十八；UI-DOC-CLEAN-01 已于 2026-12-26 文档清洁完成并归档至 [tasks-done.md](./tasks-done.md) §二十七；UI-FOOTER-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十六；UI-AUDIT-02 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十五；UI-AUDIT-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十四；T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
+> **任务合计：0 项**（`REVIEW-02` 项目审查与 OpenWrt 控制器 P1 修复已于 2026-12-28 完成并归档至 [tasks-done.md](./tasks-done.md) §三十八；`UI-P0-DESIGN-01` 首页 UI 三项优化与根目录 P0 缓存清理已于 2026-12-28 完成并归档至 [tasks-done.md](./tasks-done.md) §三十七；`UI-SETTINGS-DESIGN-01` 设置弹窗 UI 优化已于 2026-12-28 完成并归档至 [tasks-done.md](./tasks-done.md) §三十六；`DOC-CODE-SLIM-01` 文档精简与冗余清理已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十五；`CHORE-ROOT-02` 验证产物重定向与 PROMPT 迁移已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十四；`CHORE-CLEAN-01` 根目录精简与 `npm run clean` 清理脚本已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十三；`PERF-ADGUARD-01` AdGuard 清单加载卡死修复已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十二；`REVIEW-01` 项目审查整改已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十一；`UI-ALIGN-01` 左右编辑框对称修复已于 2026-12-27 完成并归档至 [tasks-done.md](./tasks-done.md) §三十；`REL-ONLINE-01` 发版后自动线上巡检已于 2026-12-26 完成并归档至 [tasks-done.md](./tasks-done.md) §二十九；`REL-SYNC-01` 发布同步与线上复核、`DOC-HEADER-01` 文档头与归档口径收口、`TEST-TRACK-01` 测试文件入库防漏治理、`ONLINE-FOOTER-01` 线上巡检覆盖页脚版本均已于 2026-12-26 完成并归档至 [tasks-done.md](./tasks-done.md) §二十八；UI-DOC-CLEAN-01 已于 2026-12-26 文档清洁完成并归档至 [tasks-done.md](./tasks-done.md) §二十七；UI-FOOTER-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十六；UI-AUDIT-02 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十五；UI-AUDIT-01 已于 2026-12-26 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十四；T-STRUCT-01 已于 2026-12-24 全门禁实跑通过并归档至 [tasks-done.md](./tasks-done.md) §二十；此前 T-CI-01 / T-SEC-01 / T-DOC-03 / T-COMPAT-01 / T-PERF-01 / T-AUD-M02 / T-DOC-04 / T-REFACTOR-01 / T-AUD-M15 / T-FEAT-01 / T-A11Y-01 亦均已归档）。
 > 若后续新增任务，每条仍须含「目标 / 责任人 / 计划完成时间（绝对日期）/ 影响范围 / 验收标准」。
 
 > **唯一来源纪律**：任何位置的任务型表述（审计报告「修：」、优化方案 O-xx、FAQ「待评估/待验证」、源码 TODO 等）必须在本文件登记；原位置只保留证据与方案，不维护第二份状态（见 SPEC §5.3）。

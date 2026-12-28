@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-28（与 package.json v3.23.48 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-28（与 package.json v3.23.49 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.49] - 2026-12-28
+
+### Security
+- OpenWrt LuCI 控制器加固（`openwrt-package/luasrc/controller/dnsshield.lua`，审查发现 P1）：
+  - `valid_url` 改为 RFC 3986 字符集白名单（上限 2048 字符，显式拒绝 `'`、`"`、反引号、`$`、`\` 与空白），修复原 `^https?://[^%s]+$` 放行单引号、使 URL 可跳出 `os.execute` 单引号参数拼接的命令注入面
+  - `action=refresh` 仅接受同源 POST（`REQUEST_METHOD=POST` 且 `Origin`/`Referer` 主机与 `Host` 一致），否则返回 405，阻断 GET 刷新与跨站表单 CSRF
+  - 下载内容须至少含一条合法 hosts 规则行（`0.0.0.0` / `127.0.0.1` / `::` + 域名），否则返回 422；`fs.rename` 失败返回 500 并清理临时文件
+
+### Changed
+- `openwrt-package/Makefile` 的 `PKG_VERSION` 从 3.11.0 校准为 3.23.49，与 Web 权威源 `package.json` 对齐（原注释已声明同步但长期停留旧值）
+
+### Docs
+- `REVIEW-02`（项目审查与 OpenWrt P1 修复）归档至 `docs/tasks-done.md` §三十八；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.49
 
 ## [3.23.48] - 2026-12-28
 
