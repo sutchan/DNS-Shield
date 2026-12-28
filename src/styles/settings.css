@@ -1,6 +1,6 @@
-/* src/styles/settings.css v3.23.36 — 设置弹窗（居中模态）、选项卡片网格与格式开关
-   自 v3.23.26 由 output.css 拆出（原文件超 200 行）；输出面板工具栏/读数带留在 output.css。
-   v3.23.35：弹窗改弹性列 + 独立滚动体与更大可用高度，主题/语言分组上移至首屏可见。 */
+/* src/styles/settings.css v3.23.47 — 设置弹窗「控制台配置单」
+   v3.23.26 由 output.css 拆出；v3.23.35 改弹性列 + 独立滚动体；
+   v3.23.47 收敛蓝色块：参数凹槽 + 界面控制带 + 浅色选项托盘 + 格式信号格（状态点）。 */
 
 /* ============================================
    Settings Panel（居中弹窗）
@@ -13,8 +13,8 @@
 }
 
 .settings-dialog {
-  @apply relative flex flex-col w-full max-w-[600px] mt-6 rounded-2xl border border-border bg-card;
-  max-height: calc(100vh - 3rem);
+  @apply relative flex flex-col w-full max-w-[600px] mt-4 rounded-2xl border border-border bg-card;
+  max-height: calc(100vh - 2rem);
   overflow: hidden;
   box-shadow: 0 24px 48px -16px hsl(var(--shadow-panel) / 0.45);
 }
@@ -24,49 +24,92 @@
 }
 
 .settings-dialog-title {
-  @apply text-base font-semibold text-foreground;
+  @apply inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground;
+}
+
+/* 标题左侧钴蓝信号条：与首页「信号控制台」设计语言呼应 */
+.settings-dialog-title::before {
+  content: '';
+  @apply inline-block w-[3px] h-4 rounded-sm flex-none;
+  background: hsl(var(--primary));
 }
 
 .settings-close {
-  @apply inline-flex items-center justify-center h-9 w-9 rounded-md border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+  @apply inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
 }
 
-/* 独立滚动体：标题固定，表单内容可滚动且底部不裁切主题/语言入口 */
 .settings-scroll-body {
   @apply flex-1 overflow-y-auto overscroll-contain;
 }
 
 .settings-inner {
-  @apply p-4 sm:p-5;
+  @apply flex flex-col gap-4 p-4 sm:p-5;
 }
 
 .settings-group {
-  @apply flex flex-col gap-2.5 pt-4 mt-4 border-t border-border first:border-t-0 first:pt-0 first:mt-0;
+  @apply flex flex-col gap-2.5;
 }
 
 .settings-group-title {
-  @apply text-[0.8125rem] font-semibold text-muted-foreground;
+  @apply text-[0.8125rem] font-semibold tracking-tight text-muted-foreground;
+}
+
+/* 参数凹槽：可编辑生成参数与数据值用凹陷纸面收敛视觉重量 */
+.settings-fields-tray {
+  @apply grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-lg border border-border p-3;
+  background: hsl(var(--code-bg));
+}
+
+.settings-field {
+  @apply flex flex-col gap-1 min-w-0;
+}
+
+.settings-field-label {
+  @apply text-[0.75rem] font-medium text-muted-foreground;
+}
+
+.settings-fields-tray input {
+  @apply h-8 text-[0.8125rem] bg-card;
+}
+
+.settings-fields-tray input.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 界面控制带：桌面语言 / 外观同行底对齐，移动端堆叠 */
+.settings-ui-bar {
+  @apply grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end;
+}
+
+.theme-segment {
+  @apply inline-flex gap-1 p-1 rounded-lg border border-border;
+  background: hsl(var(--muted) / 0.7);
 }
 
 .theme-seg-btn {
-  @apply inline-flex items-center gap-1.5 h-9 px-3 rounded-md text-sm border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+  @apply inline-flex items-center gap-1.5 h-8 px-3 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
 }
 
 .theme-seg-btn.active {
-  @apply bg-primary text-primary-foreground border-primary font-medium;
+  @apply bg-primary text-primary-foreground font-medium;
 }
 
 .settings-language-select {
-  @apply w-full h-10 rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-primary/50;
+  @apply w-full h-9 rounded-lg border border-input bg-card px-3 text-sm text-foreground transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
 }
 
-/* 生成选项卡片 checkbox 网格（2 列） */
+/* 生成选项矩阵：浅色托盘 + 柔和勾选态 */
+.settings-tray {
+  @apply rounded-xl border border-border p-3;
+  background: hsl(var(--code-bg) / 0.55);
+}
+
 .opt-grid {
-  @apply grid grid-cols-2 gap-2.5 mt-2;
+  @apply grid grid-cols-2 gap-2;
 }
 
 .opt-card {
-  @apply inline-flex items-center gap-2.5 px-3 py-2.5 rounded-md border border-border bg-card text-sm cursor-pointer select-none transition-colors;
+  @apply inline-flex items-center gap-2.5 px-3 py-2.5 rounded-lg border border-border bg-card text-sm cursor-pointer select-none transition-colors;
 }
 
 .opt-card:hover {
@@ -74,8 +117,12 @@
 }
 
 .opt-card:has([data-state="checked"]) {
-  @apply border-primary;
+  border-color: hsl(var(--primary) / 0.5);
   background: hsl(var(--primary) / 0.08);
+}
+
+.opt-card:focus-within {
+  @apply ring-2 ring-ring;
 }
 
 .opt-card-wide {
@@ -83,31 +130,44 @@
 }
 
 .opt-card-inline {
-  @apply mb-2.5;
+  @apply mb-1 border-dashed;
 }
 
 .opt-card-label {
   @apply text-sm text-foreground;
 }
 
-/* 输出规则类型：12 个格式等宽 3 列（≤480px 回落 2 列） */
+/* 输出格式信号格：状态点 + 细蓝框替代实心蓝块 */
 .fmt-grid {
-  @apply grid grid-cols-3 gap-2 mt-1;
+  @apply grid grid-cols-3 gap-2;
 }
 
 .fmt-box {
-  @apply inline-flex items-center justify-center px-2 py-2.5 rounded-md border border-border bg-card text-xs font-medium text-muted-foreground cursor-pointer select-none transition-colors;
+  @apply inline-flex items-center justify-center gap-1.5 px-2 py-2.5 rounded-lg border border-border bg-card text-xs font-medium text-muted-foreground cursor-pointer select-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+.fmt-box::before {
+  content: '';
+  @apply inline-block w-1.5 h-1.5 rounded-[2px] flex-none;
+  background: hsl(var(--border));
+}
+
 .fmt-box:hover {
-  @apply border-primary/40 bg-accent/40 text-accent-foreground;
+  @apply border-primary/40 bg-accent/40 text-foreground;
 }
 
 .fmt-box.on {
-  @apply border-primary bg-primary text-primary-foreground font-semibold;
+  border-color: hsl(var(--primary) / 0.55);
+  background: hsl(var(--primary) / 0.09);
+  @apply text-foreground font-semibold;
+}
+
+.fmt-box.on::before {
+  background: hsl(var(--primary));
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.16);
 }
 
 @media (max-width: 480px) {
@@ -121,7 +181,8 @@
   .settings-language-select,
   .theme-seg-btn,
   .opt-card,
-  .fmt-box {
+  .fmt-box,
+  .settings-fields-tray input {
     min-height: 2.75rem;
   }
 

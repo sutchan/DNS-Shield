@@ -1,16 +1,12 @@
-// src/components/SettingsForm.tsx v3.23.35
-// 设置面板内部的表单内容（项目信息 / 生成选项 / 输出格式开关 / 语言 / 外观主题）。
-// 从 SettingsPanel 抽离以保持主文件 ≤200 行，公开渲染契约不变。
-// v3.16.1：修正重复的「输出规则类型」空分组（仅剩真实标题一处）、
-// 项目信息字段改为 2 列避免 560px 弹窗内挤压截断、选项卡片末项跨列、
-// 格式开关改为等宽 3 列网格（原 auto-fill 导致按钮宽度不一、文字换行）。
-// v3.22.1：语言切换由 Header 迁入，独立组件 SettingsLanguage 保持本文件 ≤200 行。
+// src/components/SettingsForm.tsx v3.23.47
+// 设置面板内部的表单内容（参数区 / 界面控制带 / 生成选项 / 输出格式开关）。
+// v3.23.47：参数区抽至 SettingsProjectFields，语言与外观合并为桌面同行控制带，
+// 选项与格式矩阵改用「控制台配置单」浅色托盘与状态点表达，降低蓝色块密度。
 'use client';
 import * as React from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { Input } from './ui/Input';
-import { Label } from './ui/Label';
 import { Checkbox } from './ui/Checkbox';
+import SettingsProjectFields from './SettingsProjectFields';
 import SettingsLanguage from './SettingsLanguage';
 import SettingsFormatToggles from './SettingsFormatToggles';
 import { Language, Settings as SettingsType } from '../types';
@@ -32,88 +28,46 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
 }) => {
   return (
     <div className="settings-inner" id="settings-inner">
-      {/* 项目信息字段（独立分组，原型无独立标题，仅视觉分隔；2 列避免 IPv6 等长值被截断） */}
-      <div className="settings-group" id="settings-group-project">
-        <div className="grid grid-cols-2 gap-3" id="settings-fields-grid">
-          <div className="flex flex-col gap-1.5" id="settings-field-project">
-            <Label htmlFor="project-name-input" className="text-xs font-medium text-muted-foreground">{t.projectName}</Label>
-            <Input
-              type="text"
-              id="project-name-input"
-              name="projectName"
-              value={settings.projectName}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSettings((prev) => ({ ...prev, projectName: e.target.value }))}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5" id="settings-field-version">
-            <Label htmlFor="version-input" className="text-xs font-medium text-muted-foreground">{t.version}</Label>
-            <Input
-              type="text"
-              id="version-input"
-              name="version"
-              value={settings.version}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSettings((prev) => ({ ...prev, version: e.target.value }))}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5" id="settings-field-ipv4">
-            <Label htmlFor="ipv4-input" className="text-xs font-medium text-muted-foreground">{t.ipV4}</Label>
-            <Input
-              type="text"
-              id="ipv4-input"
-              name="ipv4"
-              value={settings.ipv4}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSettings((prev) => ({ ...prev, ipv4: e.target.value }))}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5" id="settings-field-ipv6">
-            <Label htmlFor="ipv6-input" className="text-xs font-medium text-muted-foreground">{t.ipV6}</Label>
-            <Input
-              type="text"
-              id="ipv6-input"
-              name="ipv6"
-              value={settings.ipv6}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSettings((prev) => ({ ...prev, ipv6: e.target.value }))}
-            />
+      <SettingsProjectFields settings={settings} setSettings={setSettings} t={t} />
+
+      {/* 界面控制带：桌面语言与外观同行对齐，移动端纵向堆叠（分组 id 与 e2e 首屏断言保持不变） */}
+      <div className="settings-ui-bar" id="settings-ui-bar">
+        <SettingsLanguage
+          currentLang={currentLang}
+          supportedLanguages={supportedLanguages}
+          switchLang={switchLang}
+          t={t}
+        />
+
+        <div className="settings-group" id="settings-group-appearance">
+          <h3 className="settings-group-title" id="settings-group-appearance-title">{t.appearanceGroup}</h3>
+          <div className="theme-segment" id="settings-theme-segment" role="group" aria-label={t.darkTheme}>
+            <button
+              type="button"
+              className={`theme-seg-btn ${theme === 'light' ? 'active' : ''}`}
+              onClick={() => theme !== 'light' && toggleTheme()}
+              aria-pressed={theme === 'light'}
+              id="theme-seg-light"
+            >
+              <Sun className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              <span>{t.themeLight}</span>
+            </button>
+            <button
+              type="button"
+              className={`theme-seg-btn ${theme === 'dark' ? 'active' : ''}`}
+              onClick={() => theme !== 'dark' && toggleTheme()}
+              aria-pressed={theme === 'dark'}
+              id="theme-seg-dark"
+            >
+              <Moon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+              <span>{t.themeDark}</span>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* v3.23.35：语言与外观分组上移至首屏可见区，避免弹窗需滚动才发现主题切换 */}
-      <SettingsLanguage
-        currentLang={currentLang}
-        supportedLanguages={supportedLanguages}
-        switchLang={switchLang}
-        t={t}
-      />
-
-      <div className="settings-group" id="settings-group-appearance">
-        <h3 className="settings-group-title" id="settings-group-appearance-title">{t.appearanceGroup}</h3>
-        <div className="inline-flex items-center gap-2" id="settings-theme-segment" role="group" aria-label={t.darkTheme}>
-          <button
-            type="button"
-            className={`theme-seg-btn ${theme === 'light' ? 'active' : ''}`}
-            onClick={() => theme !== 'light' && toggleTheme()}
-            aria-pressed={theme === 'light'}
-            id="theme-seg-light"
-          >
-            <Sun className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            <span>{t.themeLight}</span>
-          </button>
-          <button
-            type="button"
-            className={`theme-seg-btn ${theme === 'dark' ? 'active' : ''}`}
-            onClick={() => theme !== 'dark' && toggleTheme()}
-            aria-pressed={theme === 'dark'}
-            id="theme-seg-dark"
-          >
-            <Moon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-            <span>{t.themeDark}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 生成选项：带边框的卡片 checkbox 网格（对齐原型 .opt-row + .box 视觉，5 项；末项跨列避免半行留白） */}
-      <div className="settings-group" id="settings-group-options">
+      {/* 生成选项：浅色托盘内的 2 列 checkbox 矩阵，末项跨列 */}
+      <div className="settings-group settings-tray" id="settings-group-options">
         <div className="opt-grid" id="settings-options-grid">
           <label className="opt-card" id="settings-option-addheader">
             <Checkbox
@@ -158,7 +112,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
       </div>
 
-      {/* 输出规则类型分组（对齐原型 fmtGroup：showAllFormats 开关 + 12 个格式逐格式显示/隐藏开关） */}
+      {/* 输出规则类型：总开关 + 12 格格式信号矩阵 */}
       <div className="settings-group" id="settings-group-outtypes">
         <h3 className="settings-group-title" id="settings-group-outtypes-title">{t.fmtGroup}</h3>
         <label className="opt-card opt-card-inline" id="settings-option-show-all-formats">
