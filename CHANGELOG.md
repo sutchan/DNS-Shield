@@ -5,7 +5,21 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.46 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-27（与 package.json v3.23.47 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.47] - 2026-12-27
+
+### Changed
+- 设置弹窗视觉重构（`UI-SETTINGS-DESIGN-01`）：沿用「信号控制台」设计令牌（钴蓝 + 纸白 + 深墨，无新增颜色/字体/外部资源），把原先密集的蓝色块收敛为分层「控制台配置单」
+  - 标题左侧新增 3px 钴蓝信号条；项目名 / 版本号 / IPv4 / IPv6 参数收入凹陷纸面托盘，版本号与 IP 统一等宽排版与表格数字对齐
+  - 语言与外观合并为桌面同行、移动端等宽双按钮的界面控制带（保留 `#settings-group-language` / `#settings-group-appearance` 与首屏可见断言）
+  - 5 项生成选项放入浅色托盘，勾选态由蓝色实框改为柔和蓝色底色；「显示全部输出规则类型」采用虚线中性主开关
+  - 12 个格式按钮由整片实心蓝改为「细蓝框 + 状态指示点」的信号格，选中/未选中区分更清晰，去掉重复长分割线
+  - 新增 `src/components/SettingsProjectFields.tsx` 承载参数字段，`SettingsForm.tsx` 保持 ≤200 行；所有语义化 id、aria 属性、16 语词条与移动端 ≥44px 触控目标保持不变
+
+### Docs
+- `docs/SPEC.md` §2 目录树补 `SettingsProjectFields.tsx`；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.47
+- `UI-SETTINGS-DESIGN-01` 归档至 `docs/tasks-done.md` §三十六
 
 ## [3.23.46] - 2026-12-27
 

@@ -1,10 +1,5 @@
-/* src/styles/settings.css v3.23.47 — 设置弹窗「控制台配置单」
-   v3.23.26 由 output.css 拆出；v3.23.35 改弹性列 + 独立滚动体；
-   v3.23.47 收敛蓝色块：参数凹槽 + 界面控制带 + 浅色选项托盘 + 格式信号格（状态点）。 */
-
-/* ============================================
-   Settings Panel（居中弹窗）
-   ============================================ */
+/* src/styles/settings.css v3.23.47 — 设置弹窗「控制台配置单」（v3.23.26 由 output.css 拆出；
+   v3.23.47 收敛蓝色块：参数凹槽 + 界面控制带 + 浅色选项托盘 + 格式信号格） */
 .settings-modal {
   @apply fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 overflow-y-auto;
   background: hsl(var(--overlay) / 0.55);
@@ -82,7 +77,7 @@
 }
 
 .theme-segment {
-  @apply inline-flex gap-1 p-1 rounded-lg border border-border;
+  @apply grid grid-cols-2 gap-1 p-1 rounded-lg border border-border sm:inline-flex;
   background: hsl(var(--muted) / 0.7);
 }
 
@@ -131,6 +126,12 @@
 
 .opt-card-inline {
   @apply mb-1 border-dashed;
+  background: hsl(var(--code-bg) / 0.45);
+}
+
+.opt-card-inline:has([data-state="checked"]) {
+  border-color: hsl(var(--border));
+  background: hsl(var(--code-bg) / 0.45);
 }
 
 .opt-card-label {

@@ -1037,3 +1037,16 @@
 - **影响范围**：`README.md`、`README.en.md`、`docs/{07-improvements,SPEC,tasks,tasks-done}.md`、`CHANGELOG.md`、`src/components/{GuideModalHeader,RuleTesterModal,ScriptGeneratorModal}.tsx` 及 24 个移除无引用导出的源文件、版本三源、`docs/openapi.yaml` 与 12 格式产物。
 - **验收标准**：README / README.en 不再出现 v3.22.12 过时状态段与重复决策表；`docs/07-improvements.md` 压缩为可检索的归档索引且 O-01~O-13 结论完整；`docs/SPEC.md` §13 不再重复 CHANGELOG 版本表；`.tmp/` 仅含约定空子目录；`tsc --noUnusedLocals --noUnusedParameters` 与全量门禁通过，评测数与 e2e 断言不变。
 - **完成摘要**：`README.md` / `README.en.md` 的「项目状态（v3.22.12）」段替换为「项目状态与边界」（已知边界 / 架构要点 / 任务与指标），删除重复的「关键决策记录」表，`README.en.md` 尾部版本行改为指向徽章；`docs/07-improvements.md` 267 行 → 32 行归档索引（保留 13 项编号、优先级、结论摘要与归档条目，方案正文以 `docs/tasks-done.md` 为准）；`docs/SPEC.md` §13 版本历史表改为指向 `CHANGELOG.md`（v2.0.0 起全量保留）；24 个源文件移除 29 处无外部引用的 `export`（类型 / 常量 / 内部函数改为文件内私有）；新增 `src/components/GuideModalHeader.tsx`（图标 + 标题 + 关闭按钮，`idPrefix` 派生原有 kebab-case id），`RuleTesterModal.tsx` 165 → 148 行、`ScriptGeneratorModal.tsx` 142 → 127 行；`node scripts/manage-tmp.mjs --clean` 清空 `.tmp/` 下扫描脚本与缓存目录；`docs/SPEC.md` §2 目录树补 `GuideModalHeader.tsx`，`docs/tasks.md` 组件统计更新为顶层 22 个 `.tsx` + `ui/` 9 个；版本升至 v3.23.46，同步展示位、活跃文档头元数据与 12 格式产物。
+
+## 三十六、UI-SETTINGS-DESIGN-01 设置弹窗 UI 优化归档（v3.23.47，2026-12-28）
+
+> 用户基于 v3.23.46 设置弹窗截图要求优化 UI，并选择「控制台配置单，收敛蓝色块」方向与「直接实现并升版推送」节奏；`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：UI-SETTINGS-DESIGN-01
+- **目标**：消除设置窗口蓝色块过密、分组层级弱、参数输入框视觉误导的问题，在不新增颜色/字体/外部资源、不增改 16 语词条的前提下提升可读性与视觉一致性。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-28
+- **实际完成时间**：2026-12-28
+- **影响范围**：`src/components/{SettingsForm,SettingsProjectFields}.tsx`、`src/styles/settings.css`、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
+- **验收标准**：浅/深双态与移动端实际截图自查通过；所有既有语义化 id、aria 属性、e2e 首屏可见断言与移动端 ≥44px 触控目标保持；`verify:local --full` 与全部静态门禁通过；86 套件 / 535 用例基线不变。
+- **完成摘要**：沿用「信号控制台」令牌，标题新增 3px 钴蓝信号条；参数字段抽至 `SettingsProjectFields.tsx` 并收入凹陷纸面托盘（版本号 / IPv4 / IPv6 等宽 + 表格数字对齐）；语言与外观合并为桌面同行、移动端等宽双按钮控制带（保留 `#settings-group-language` / `#settings-group-appearance`）；5 项生成选项置于浅色托盘、勾选态改为柔和蓝色底；「显示全部输出规则类型」用虚线中性主开关；12 个格式按钮改为「细蓝框 + 状态指示点」信号格，去掉重复长分割线；实际截图自查并微调移动端主题按钮等宽与主开关底色；`docs/SPEC.md` §2 目录树补 `SettingsProjectFields.tsx`，`docs/tasks.md` 组件统计更新为顶层 23 个 `.tsx` + `ui/` 9 个；版本升至 v3.23.47，同步展示位、活跃文档头元数据与 12 格式产物。
