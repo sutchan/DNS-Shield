@@ -5,7 +5,7 @@
 > 规则固化见 [SPEC.md §5.3 任务记录规范](./SPEC.md)。
 > **本次同步时间戳：2026-12-28T00:20:00+08:00**。历轮进度更新日志与已闭环遗留疑问/审计结论已完整归档至 [tasks-done.md](./tasks-done.md) §二十七（`UI-DOC-CLEAN-01`）；v3.23.39 的 `REL-SYNC-01` / `DOC-HEADER-01` / `TEST-TRACK-01` / `ONLINE-FOOTER-01` 归档至 §二十八；`REL-ONLINE-01`（发版后自动线上巡检）归档至 §二十九；`UI-ALIGN-01`（左右编辑框对称修复）归档至 §三十；`REVIEW-01`（项目审查整改）归档至 §三十一；`PERF-ADGUARD-01`（AdGuard 清单加载卡死修复）归档至 §三十二；`CHORE-CLEAN-01`（根目录精简与 clean 脚本）归档至 §三十三；`CHORE-ROOT-02`（验证产物重定向与 PROMPT 迁移）归档至 §三十四；`DOC-CODE-SLIM-01`（文档精简与冗余清理）归档至 §三十五；本轮 `UI-SETTINGS-DESIGN-01`（设置弹窗 UI 优化）归档至 §三十六；本文件仅保留未完成任务、实时指标与维护/发布清单，不再维护历史进度叙述。
 
-> 最后审查：2026-12-27（与 package.json v3.23.47 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.47
+> 最后审查：2026-12-27（与 package.json v3.23.48 对齐；实时指标见 §一，未完成任务见 §二，历轮详情见 [tasks-done.md](./tasks-done.md)） · 文档集版本：v3.23.48
 > 维护团队：Sut / ArcesTeam
 
 ### 当前状态速览（替代 `docs/STATE.md`，本项目不另建状态文档）
@@ -20,7 +20,7 @@
 
 | 指标 | 实测值 | 取得方式 |
 |---|---|---|
-| 应用版本 | v3.23.47 | `package.json` version（权威源），2026-12-27 三源同步 |
+| 应用版本 | v3.23.48 | `package.json` version（权威源），2026-12-27 三源同步 |
 | 输出格式数 | 12 种 | `src/types/formats.ts` 的 `ALL_FORMATS` |
 | i18n 语言 / 键数 | 16 种 / 递归合计 **218** 键（`check:locales` 与 `scripts/locale-baseline.json` keyCount 口径） | `node scripts/checks/check-locales.mjs` 实跑「218 键」；早期 209 / 212 / 213 已过时 |
 | 测试套件 / 用例 | **86 套件 / 535 用例**（2026-12-27 `vitest run --pool=vmForks` 实跑全绿，535/535） | `vitest run` 为权威计数，由 `scripts/checks/check-doc-facts.mjs` 从 `.tmp/vitest.json` 自动读取；本机 forks worker 异常时用 `--pool=vmForks` 等价复验；86/535（当前）+ e2e Playwright 20 条；85/525、83/521、83/513、82/504、80/494、80/490、76/471、68/446、67/439、67/433、66/426、66/425、65/422、61/381、59/376、57/364、54/349 为历史快照 |

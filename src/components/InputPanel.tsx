@@ -1,4 +1,4 @@
-// src/components/InputPanel.tsx v3.23.36
+// src/components/InputPanel.tsx v3.23.48
 'use client';
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -111,8 +111,9 @@ const InputPanel: React.FC<InputPanelProps> = ({
         />
       )}
 
-      {/* 统计信息：彩色圆点 + 纯文本（v3.17.0 由胶囊 Badge 简化，对齐原型 .stat-dot）
-          首屏加载中（isLoading）以占位符替代 0，避免数字从 0 跳变到真实值（v3.23.14） */}
+      {/* 统计信息：前 3 项语义读数（带信号格）+ 细分隔线 + 后 3 项辅助读数（注释/无效行/总行数）
+          首屏加载中（isLoading）以占位符替代 0，避免数字从 0 跳变到真实值（v3.23.14）
+          v3.23.48：主/辅分组与字重层级重排，保持各 #stat-* 数值节点文本为纯数字 */}
       <div
         className={`stats-compact${isLoading ? ' is-loading' : ''}`}
         id="stats-bar"
@@ -121,21 +122,24 @@ const InputPanel: React.FC<InputPanelProps> = ({
         aria-live="polite"
         aria-busy={isLoading}
       >
-        {STAT_ITEMS.map(({ id, key, labelKey, dot }) => (
-          <span key={id} className="stat-badge">
-            {dot && <span className={`stat-dot ${dot}`} aria-hidden="true" />}
-            <span className="stat-value" id={id}>
-              {isLoading ? (
-                <>
-                  <span className="skeleton-bar stat-skeleton" aria-hidden="true" />
-                  <span className="sr-only">—</span>
-                </>
-              ) : (
-                stats[key]
-              )}
+        {STAT_ITEMS.map(({ id, key, labelKey, dot }, index) => (
+          <React.Fragment key={id}>
+            {index === 3 && <span className="stats-divider" id="stats-divider" aria-hidden="true" />}
+            <span className={`stat-badge ${dot ? 'primary' : 'secondary'}`}>
+              {dot && <span className={`stat-dot ${dot}`} aria-hidden="true" />}
+              <span className="stat-value" id={id}>
+                {isLoading ? (
+                  <>
+                    <span className="skeleton-bar stat-skeleton" aria-hidden="true" />
+                    <span className="sr-only">—</span>
+                  </>
+                ) : (
+                  stats[key]
+                )}
+              </span>
+              <span className="stat-label">{String(t[labelKey])}</span>
             </span>
-            <span className="stat-label">{String(t[labelKey])}</span>
-          </span>
+          </React.Fragment>
         ))}
         {isLoading && (
           <span className="stats-loading sr-only" id="stats-loading" role="status">

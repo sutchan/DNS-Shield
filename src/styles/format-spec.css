@@ -1,0 +1,57 @@
+/* src/styles/format-spec.css v3.23.48 — 右栏格式说明带
+   口径：占用 .preview-stats 上方弹性留白；桌面 margin-top:auto 由本带承接，
+   保证 #output-preview-area 与 #editor-container 仍同顶同底同宽（e2e/symmetry.spec.ts）。 */
+
+.format-spec-band {
+  @apply flex items-center gap-2.5 flex-nowrap min-w-0;
+  min-height: 2.125rem;
+  margin-bottom: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px dashed hsl(var(--border));
+  border-left: 3px solid hsl(var(--primary) / 0.55);
+  border-radius: var(--radius-md);
+  background: hsl(var(--muted) / 0.35);
+  font-size: var(--fs-caption);
+  color: hsl(var(--muted-foreground));
+}
+
+.format-spec-name {
+  @apply flex-shrink-0 font-semibold;
+  color: hsl(var(--foreground));
+  font-size: var(--fs-secondary);
+}
+
+.format-spec-syntax {
+  @apply truncate;
+  min-width: 0;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-sm);
+  background: hsl(var(--card));
+  color: hsl(var(--primary));
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.format-spec-deploy {
+  @apply ml-auto truncate min-w-0;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (min-width: 768px) {
+  /* 弹性留白整体上移至说明带，统计条紧随其后，底部位置与对称关系不变 */
+  .format-spec-band {
+    margin-top: auto;
+  }
+
+  .preview-stats {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .format-spec-deploy {
+    display: none;
+  }
+}

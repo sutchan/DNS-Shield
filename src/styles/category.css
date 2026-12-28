@@ -1,6 +1,6 @@
-/* src/styles/category.css v3.23.42 — 域名分类筛选（v3.23.42 自 input.css 拆出以控制单文件 ≤200 行）
+/* src/styles/category.css v3.23.48 — 域名分类筛选（v3.23.42 自 input.css 拆出以控制单文件 ≤200 行）
    口径：分类芯片与预设标签同为 6px 圆角、30px 高（桌面 26px 紧凑），计数 12px 等宽数字；
-   窄屏（≤767px）触控目标 ≥44px。导入顺序位于 input.css 之后。 */
+   零计数来源由组件层收敛不渲染；「清空」为文字操作，窄屏触控目标 ≥44px。导入顺序位于 input.css 之后。 */
 
 /* ============================================
    Category Filter（域名分类筛选）
@@ -34,9 +34,19 @@
   font-weight: 600;
 }
 
-.category-chip.clear {
-  border-style: dashed;
+/* 「清空」文字操作：移出芯片流，弱化为可点击文本，避免与来源芯片争视觉权重 */
+.category-clear-btn {
+  @apply inline-flex items-center text-xs cursor-pointer underline-offset-4;
+  min-height: 1.875rem;
+  padding: 0 0.25rem;
   color: hsl(var(--muted-foreground));
+  font-size: var(--fs-secondary);
+  transition: color 150ms ease;
+}
+
+.category-clear-btn:hover {
+  color: hsl(var(--primary));
+  text-decoration: underline;
 }
 
 .category-chip-count {
@@ -59,14 +69,15 @@
   @apply w-full text-[0.8125rem] text-muted-foreground;
 }
 
-.category-chip-count.zero {
-  opacity: 0.7;
-}
-
 @media (max-width: 767px) {
   .category-chip {
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
+  }
+
+  .category-clear-btn {
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
   }
 }
 

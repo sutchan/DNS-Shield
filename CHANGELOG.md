@@ -5,7 +5,19 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-27（与 package.json v3.23.47 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-28（与 package.json v3.23.48 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.48] - 2026-12-28
+
+### Changed
+- 首页 UI 三项优化（`UI-P0-DESIGN-01`）：
+  - **右栏格式说明带**：新增 `FormatSpecBand` 与 `src/styles/format-spec.css`，占用 `.preview-stats` 上方弹性留白，展示当前格式名称、与 `ruleLines.ts` 产出逐格式一致的单行语法样例及复用既有 16 语的部署提示；桌面 `margin-top: auto` 由说明带承接，左右编辑框仍保持同顶同底同宽（`e2e/symmetry.spec.ts`），不新增 i18n 键
+  - **分类零计数收敛**：`CategoryFilter.tsx` 默认只渲染命中数 >0 或已选中的来源芯片（零计数来源不占位，已选中的零计数来源保留以便取消）；「清空」由虚线芯片改为文字操作 `.category-clear-btn`，窄屏保持 ≥44px 触控目标
+  - **输入统计栏层级重排**：前 3 项语义读数（黑名单 / 白名单 / 改道，粗体 15px）与后 3 项辅助读数（注释 / 无效行 / 总行数，13px/600）之间加入细分隔线 `#stats-divider`，辅助标签降至 12px；窄屏仍为 3 列网格且隐藏分隔线，`#stat-domains` 等数值节点文本与统计口径断言不变
+- 根目录 P0 缓存清理：执行 `npm run clean` 删除 70M `.next/` 构建缓存，`npm run tmp:clean` 清空并重建 `.tmp/` 约定子目录；根目录 31 个 Git 跟踪条目按工具链/文档/规范约束全部保留，`check:root-clean` 通过
+
+### Docs
+- `docs/SPEC.md` §2 目录树补 `src/styles/format-spec.css`；`UI-P0-DESIGN-01` 归档至 `docs/tasks-done.md` §三十七；版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.48
 
 ## [3.23.47] - 2026-12-27
 

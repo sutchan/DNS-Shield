@@ -1,4 +1,4 @@
-// src/components/__tests__/InputPanel.loading.test.ts v3.23.36
+// src/components/__tests__/InputPanel.loading.test.ts v3.23.48
 // 首屏加载态契约：加载中统计区以占位符「—」替代 0，并展示加载提示，编辑器显示加载遮罩；
 // 加载完成后恢复真实统计、移除加载提示与遮罩。防止「先显示 0 再跳变为真实值」的闪变回归。
 // @vitest-environment jsdom
@@ -109,6 +109,10 @@ describe('InputPanel · 首屏加载态', () => {
     expect(host.querySelector('#stats-loading')).toBeNull();
     expect(host.querySelector('#editor-loading')).toBeNull();
     expect(host.querySelector('#source-editor')?.getAttribute('aria-busy')).toBe('false');
+    // v3.23.48 层级重排：前 3 项主读数 / 后 3 项辅助读数 / 细分隔线
+    expect(host.querySelectorAll('#stats-bar .stat-badge.primary').length).toBe(3);
+    expect(host.querySelectorAll('#stats-bar .stat-badge.secondary').length).toBe(3);
+    expect(host.querySelector('#stats-divider')).not.toBeNull();
     unmount();
   });
 });
@@ -156,7 +160,7 @@ describe('InputPanel · URL 错误常驻与分类说明（v3.23.35）', () => {
     empty.unmount();
   });
 
-  it('分类筛选渲染口径说明并对 0 计数做弱化标记', () => {
+  it('分类筛选渲染口径说明并收敛零计数来源', () => {
     const index = new Map([['a.example.com', new Set(['curated' as const])]]);
     const { host, unmount } = renderPanel(makeProps({
       categoryAvailable: true,
@@ -166,8 +170,18 @@ describe('InputPanel · URL 错误常驻与分类说明（v3.23.35）', () => {
     expect(group.getAttribute('aria-label')).toContain('上游来源');
     expect(group.getAttribute('aria-describedby')).toBe('category-filter-hint');
     expect(host.querySelector('#category-filter-hint')?.textContent).toContain('命中数');
-    expect(host.querySelector('#category-adguard-btn .category-chip-count')?.className).toContain('zero');
-    expect(host.querySelector('#category-curated-btn .category-chip-count')?.className).not.toContain('zero');
+    expect(host.querySelector('#category-adguard-btn')).toBeNull();
+    expect(host.querySelector('#category-curated-btn .category-chip-count')?.textContent).toBe('1');
     unmount();
+
+    // 已选中的零计数来源保留芯片以便取消选中，并显示「清空」文字操作
+    const selectedZero = renderPanel(makeProps({
+      categoryAvailable: true,
+      categoryIndex: index,
+      selectedCategories: new Set(['adguard' as const])
+    }));
+    expect(selectedZero.host.querySelector('#category-adguard-btn')).not.toBeNull();
+    expect(selectedZero.host.querySelector('#category-clear-btn')?.className).toContain('category-clear-btn');
+    selectedZero.unmount();
   });
 });

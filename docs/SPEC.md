@@ -1,6 +1,6 @@
 # DNS Shield 项目规范
 
-> 最后审查：2026-12-27（与 package.json v3.23.47 对齐） · 文档集版本：v3.23.47
+> 最后审查：2026-12-27（与 package.json v3.23.48 对齐） · 文档集版本：v3.23.48
 > 权威级别：规范（约束定义唯一权威） · 事实源：代码与脚本实算；任务状态见 `docs/tasks.md`，变更历史见 `CHANGELOG.md`。
 > 冻结快照（`archive/prototype/`、`archive/brand-colors.md`、`archive/STRUCTURE-REVIEW.md`、`docs/tasks-done.md`）按各自声明保留，不作当前指标。
 > 本轮同步（2026-11-27，v3.22.6）：Vercel 配置治理完成——部署令牌仅经环境变量注入、GA4 按平台分源、`.vercel/` 纳入 gitignore、陈旧配置与白名单清理；版本因配置同步升至 v3.22.6，活跃文档展示位与规则产物头同步校准。
@@ -48,7 +48,7 @@
 | 项目地址（主页/治理） | https://github.com/sutchan/DNS_Shield（以 `git remote -v` 为准；`ArcesTeam` 为历史维护团队名，非仓库地址） |
 | 运行时数据源 | 默认同源内置 `public/domains.txt`（`/domains.txt`）；GitHub 仓库用于托管源码，预设源地址见 §9.3 |
 | 演示地址 | https://dns.appti.cn/ |
-| 当前版本 | v3.23.47 |
+| 当前版本 | v3.23.48 |
 | 拦截域名 | **877 条**（黑名单 645 + 白名单 232），2026-12-19 从 `316bebb` 恢复后 `node scripts/generators/count-domains.mjs` 实算；白名单按子域继承豁免后实际拦截 495（以 `npm run build:formats` 产物为准）；历史 127188 条（`af976b8` 聚合态）与 644 条（回退态）均已失效，`origin/auto/aggregate-upstream` 上 7fac633 的 129348 条未合入（T-DATA-01）。永远以实算为准，禁止手写数字 |
 | 技术栈 | Next.js 16（Turbopack 默认）+ React 19 + TypeScript 5 + Tailwind CSS 3.4 |
 | UI 框架 | shadcn/ui + Radix UI + Lucide Icons |
@@ -146,14 +146,14 @@ dns-shield/
 │   │   ├── InputPanel.types.ts     # 输入面板 props 接口与统计常量（v3.13.6 拆分）
 │   │   ├── OutputPanel.tsx        # 输出面板（规则预览 + 设置）
 │   │   ├── OutputPanel.formatSelect.tsx # 单一「格式」下拉（v3.15.5）
-│   │   ├── OutputPanel.derived.ts  # 输出面板派生状态（useMemo 聚合）
-│   │   ├── OutputPanel.parts.tsx   # 输出面板拆分子组件
+│   │   ├── OutputPanel.derived.ts  # 输出面板派生状态（格式标签 / 语法样例 / 部署提示映射 / 可见格式，v3.23.48）
+│   │   ├── OutputPanel.parts.tsx   # 输出面板拆分子组件（含格式说明带 FormatSpecBand，v3.23.48）
 │   │   ├── OutputPreview.tsx       # 规则预览窗（虚拟滚动）
 │   │   ├── SettingsPanel.tsx       # 设置面板子组件
 │   │   ├── SettingsForm.tsx        # 设置表单控件（控制台配置单布局，v3.23.47）
 │   │   ├── SettingsProjectFields.tsx # 参数区字段（项目名 / 版本 / IPv4 / IPv6，v3.23.47）
 │   │   ├── UrlSection.tsx          # URL 导入区域子组件
-│   │   ├── CategoryFilter.tsx      # 上游分类筛选（T-P2-01/05）
+│   │   ├── CategoryFilter.tsx      # 上游分类筛选（零计数来源收敛，v3.23.48）
 │   │   ├── RuleTesterModal.tsx    # 域名匹配测试弹窗
 │   │   ├── ScriptGeneratorModal.tsx # 路由器同步脚本弹窗
 │   │   ├── GuideModalHeader.tsx    # 弹窗头部公共组件（图标 + 标题 + 关闭按钮，v3.23.46）
@@ -214,16 +214,17 @@ dns-shield/
 │   │   ├── hi.json, id.json, it.json, nl.json
 │   │   ├── pl.json, ru.json, sv.json, th.json
 │   │   ├── tr.json, vi.json, zh-cn.json, zh-tw.json
-│   ├── styles/                     # 设计系统样式模块（15 个，按职责拆分）
+│   ├── styles/                     # 设计系统样式模块（16 个，按职责拆分）
 │   │   ├── tokens.css              # design tokens（:root 浅色 / .dark 深色，未分层，含 --fs-* 字号阶梯）
 │   │   ├── layout.css              # 布局骨架与面板容器
-│   │   ├── stats.css               # 统计胶囊与 Worker 进度条
+│   │   ├── stats.css               # 统计读数（主/辅分组 + 分隔线）与 Worker 进度条（v3.23.48）
 │   │   ├── skeleton.css            # 加载骨架屏（统计条 / 读数带 / 预览区，v3.23.36）
 │   │   ├── input.css               # URL 导入区 / 预设标签
 │   │   ├── category.css            # 域名分类筛选芯片与计数（v3.23.42 自 input.css 拆出）
 │   │   ├── editor.css              # 输入编辑器 / 预览空态与操作按钮
 │   │   ├── preview.css             # 规则预览滚动提示 / 焦点环 / 打印静态副本（v3.23.35）
 │   │   ├── output.css              # 输出面板工具栏与产物读数带
+│   │   ├── format-spec.css         # 右栏格式说明带（占用读数带上方弹性留白，v3.23.48）
 │   │   ├── settings.css            # 设置弹窗 / 主题分段 / 格式栅格
 │   │   ├── footer.css              # 页脚与使用指南
 │   │   ├── feedback.css            # 加载态 / 弹窗 / 可访问性工具类
@@ -379,7 +380,7 @@ dns-shield/
 | 设置项 | 默认值 |
 |--------|--------|
 | 项目名称 | DNS Shield |
-| 版本号 | 3.23.47 |
+| 版本号 | 3.23.48 |
 | IPv4 目标 IP | 127.0.0.1 |
 | IPv6 目标 IP | :: |
 | 添加头部注释 | 开启 |

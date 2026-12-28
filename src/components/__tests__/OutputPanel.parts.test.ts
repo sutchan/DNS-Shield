@@ -1,12 +1,15 @@
-// src/components/__tests__/OutputPanel.parts.test.ts v3.23.36
+// src/components/__tests__/OutputPanel.parts.test.ts v3.23.48
 // 输出读数带与加载骨架契约：加载中显示骨架条（aria-busy），完成后显示真实读数；
 // 域名合计带口径拆分 title 与读屏说明（黑名单 + 白名单 + 改道），避免与「唯一域名」混淆。
+// v3.23.48：新增格式说明带（语法样例 + 复用既有词条的部署提示，不新增 i18n 键）。
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
 import { createRoot } from 'react-dom/client';
 import { act, createElement } from 'react';
-import { PreviewStats, PreviewSkeleton } from '../OutputPanel.parts';
+import { FormatSpecBand, PreviewStats, PreviewSkeleton } from '../OutputPanel.parts';
+import { FORMAT_SYNTAX_SAMPLE } from '../OutputPanel.derived';
 import { ALL_FORMATS } from '../../types/formats';
+import { getTranslation } from '../../utils/i18n';
 import type { FormatType } from '../../types';
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
@@ -84,5 +87,35 @@ describe('OutputPanel · 读数带与加载骨架（v3.23.36）', () => {
     expect(skeleton.textContent).toContain('加载中...');
     expect(skeleton.querySelectorAll('.preview-skeleton-line').length).toBe(6);
     unmount();
+  });
+
+  it('格式说明带：全部格式有语法样例，部署提示复用既有词条', () => {
+    const realT = getTranslation('zh-cn');
+    for (const format of ALL_FORMATS) {
+      expect(FORMAT_SYNTAX_SAMPLE[format].length).toBeGreaterThan(0);
+    }
+    const dnsmasq = render(
+      createElement(FormatSpecBand, {
+        currentFormat: 'dnsmasq',
+        formatLabel,
+        t: realT,
+      })
+    );
+    const band = dnsmasq.host.querySelector('#format-spec-band')!;
+    expect(band.querySelector('.format-spec-name')?.textContent).toBe('label-dnsmasq');
+    expect(band.querySelector('.format-spec-syntax')?.textContent).toBe('address=/example.com/0.0.0.0');
+    expect(band.querySelector('.format-spec-deploy')?.textContent).toBe(realT.deployDnsmasq);
+    dnsmasq.unmount();
+
+    const mosdns = render(
+      createElement(FormatSpecBand, {
+        currentFormat: 'mosdns',
+        formatLabel,
+        t: realT,
+      })
+    );
+    expect(mosdns.host.querySelector('.format-spec-syntax')?.textContent).toBe('domain:example.com');
+    expect(mosdns.host.querySelector('.format-spec-deploy')).toBeNull();
+    mosdns.unmount();
   });
 });

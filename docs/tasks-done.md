@@ -1050,3 +1050,18 @@
 - **影响范围**：`src/components/{SettingsForm,SettingsProjectFields}.tsx`、`src/styles/settings.css`、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
 - **验收标准**：浅/深双态与移动端实际截图自查通过；所有既有语义化 id、aria 属性、e2e 首屏可见断言与移动端 ≥44px 触控目标保持；`verify:local --full` 与全部静态门禁通过；86 套件 / 535 用例基线不变。
 - **完成摘要**：沿用「信号控制台」令牌，标题新增 3px 钴蓝信号条；参数字段抽至 `SettingsProjectFields.tsx` 并收入凹陷纸面托盘（版本号 / IPv4 / IPv6 等宽 + 表格数字对齐）；语言与外观合并为桌面同行、移动端等宽双按钮控制带（保留 `#settings-group-language` / `#settings-group-appearance`）；5 项生成选项置于浅色托盘、勾选态改为柔和蓝色底；「显示全部输出规则类型」用虚线中性主开关；12 个格式按钮改为「细蓝框 + 状态指示点」信号格，去掉重复长分割线；实际截图自查并微调移动端主题按钮等宽与主开关底色；`docs/SPEC.md` §2 目录树补 `SettingsProjectFields.tsx`，`docs/tasks.md` 组件统计更新为顶层 23 个 `.tsx` + `ui/` 9 个；版本升至 v3.23.47，同步展示位、活跃文档头元数据与 12 格式产物。
+
+---
+
+## 三十七、UI-P0-DESIGN-01 首页 UI 三项优化与根目录缓存清理归档（v3.23.48，2026-12-28）
+
+> 用户基于首页截图采纳 `frontend-design` 审查的 P0 三项（右栏格式说明带 / 分类零计数收敛 / 输入统计栏层级重排）；同时在根目录治理方案中选择「仅执行 P0 缓存清理」并「继续完成 UI 三项、升版 v3.23.48」。`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：UI-P0-DESIGN-01
+- **目标**：利用右栏读数带上方弹性留白呈现格式语法与部署提示；收敛零计数分类芯片；建立输入统计栏主/辅读数层级。约束：不新增 i18n 键（218 键基线不变）、不破坏左右编辑框对称与统计口径 e2e。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-28
+- **实际完成时间**：2026-12-28
+- **影响范围**：`src/components/{OutputPanel.tsx,OutputPanel.parts.tsx,OutputPanel.derived.ts,CategoryFilter.tsx,InputPanel.tsx}`、`src/styles/{format-spec.css,stats.css,category.css}`、`src/app/layout.tsx`、两处组件单测、`docs/SPEC.md`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
+- **验收标准**：全部单测 / e2e / 静态门禁与 `verify:local --full` 通过；`e2e/symmetry.spec.ts` 与 `#preview-stat-domains` 口径断言保持；无新增 i18n 键。
+- **完成摘要**：① 新增 `FormatSpecBand`（`#format-spec-band`）与 `format-spec.css`，展示当前格式名、与 `ruleLines.ts` 逐格式一致的单行语法样例、复用 16 语既有词条的部署提示；桌面由说明带承接 `margin-top:auto`，统计条与编辑框位置不变。② `CategoryFilter` 只渲染命中数 >0 或已选中的来源芯片，「清空」改为文字按钮 `.category-clear-btn`（窄屏 ≥44px）。③ 统计栏前 3 项主读数（700/15px）与后 3 项辅助读数（600/13px）之间加 `#stats-divider` 细分隔线，辅助标签 12px，窄屏仍为 3 列网格。④ 根目录执行 `npm run clean` 删除 70M `.next/`、`npm run tmp:clean` 重建 `.tmp/` 子目录；31 个 Git 跟踪根条目按约束全部保留，`check:root-clean` 通过。⑤ 版本升至 v3.23.48，同步 12 处展示位、活跃文档头元数据与 12 格式产物。

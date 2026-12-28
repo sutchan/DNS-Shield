@@ -1,4 +1,4 @@
-# DNS Shield OpenAPI 3.1 端点契约 · 文档集版本 v3.23.47 · 最后审查 2026-12-27
+# DNS Shield OpenAPI 3.1 端点契约 · 文档集版本 v3.23.48 · 最后审查 2026-12-27
 # 权威源：docs/04-api.md（文字说明）；版本由 scripts/sync-facts.mjs 守护
 openapi: 3.1.0
 info:

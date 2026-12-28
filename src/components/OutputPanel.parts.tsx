@@ -1,5 +1,5 @@
-// src/components/OutputPanel.parts.tsx v3.23.42
-// OutputPanel 的纯展示子组件：预览统计条、工具栏与操作按钮。
+// src/components/OutputPanel.parts.tsx v3.23.48
+// OutputPanel 的纯展示子组件：格式说明带、预览统计条、工具栏与操作按钮。
 // 格式切换控件已抽离至 OutputPanel.formatSelect.tsx（单一「格式」下拉），此处仅 re-export 保持导出契约。
 // 派生逻辑（格式标签映射 / 可见格式计算）已抽离至 OutputPanel.derived.ts。
 // v3.17.2 移除工具栏设置按钮：设置面板保留 Header 入口（#settings-btn），避免双入口冗余。
@@ -9,9 +9,29 @@ import { Button } from './ui/Button';
 import { SearchCheck, Terminal, RefreshCw, Download, Copy } from 'lucide-react';
 import { FormatType } from '../types';
 import type { Translation } from '../types/translation';
+import { FORMAT_DEPLOY_KEY, FORMAT_SYNTAX_SAMPLE } from './OutputPanel.derived';
 
 export type { FormatSelectProps } from './OutputPanel.formatSelect';
 export { FormatSelect } from './OutputPanel.formatSelect';
+
+interface FormatSpecBandProps {
+  currentFormat: FormatType;
+  formatLabel: Record<FormatType, string>;
+  t: Translation;
+}
+
+// 格式说明带：填充右栏读数带上方留白，展示当前格式的真实单行语法与既有 16 语部署提示。
+// 语法样例与 ruleLines.ts 产出 1:1，部署提示复用 GuideModal 同口径词条，不新增 i18n 键。
+export const FormatSpecBand: FC<FormatSpecBandProps> = ({ currentFormat, formatLabel, t }) => {
+  const deployKey = FORMAT_DEPLOY_KEY[currentFormat];
+  return (
+    <div className="format-spec-band" id="format-spec-band" aria-label={t.psFormat}>
+      <span className="format-spec-name">{formatLabel[currentFormat]}</span>
+      <code className="format-spec-syntax">{FORMAT_SYNTAX_SAMPLE[currentFormat]}</code>
+      {deployKey && <span className="format-spec-deploy">{t[deployKey]}</span>}
+    </div>
+  );
+};
 
 interface PreviewStatsProps {
   currentFormat: FormatType;

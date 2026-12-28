@@ -1,4 +1,4 @@
-// src/components/OutputPanel.tsx v3.23.36
+// src/components/OutputPanel.tsx v3.23.48
 // 输出面板：编排格式切换 / 设置弹窗 / 规则测试 / 路由器脚本 / 预览 / 操作按钮。
 // v3.15.5：格式切换控件改为单一「格式」下拉（FormatSelect），覆盖全部可见格式。
 // v3.17.2：工具栏移除设置按钮（保留 Header 入口 #settings-btn），onOpenSettings 随之移除。
@@ -18,6 +18,7 @@ const RuleTesterModal = dynamic(() => import('./RuleTesterModal'), { ssr: false 
 const ScriptGeneratorModal = dynamic(() => import('./ScriptGeneratorModal'), { ssr: false });
 import {
   FormatSelect,
+  FormatSpecBand,
   PreviewStats,
   PreviewSkeleton,
   OutputToolbar,
@@ -133,6 +134,9 @@ const OutputPanel: React.FC<OutputPanelProps> = React.memo(({
         {/* 统计口径：输入区 #stats-bar 展示「输入解析结果」，此处只展示「产物统计」。
             原 #merge-info 与输入区重复呈现黑名单/白名单/改道，且两处「行」标签口径不同
             （输入行 vs 规则行），极易误读，v3.19.0 移除（T-UI-05）。 */}
+        {/* 格式说明带：占用右栏弹性留白，不破坏左右编辑框对称 */}
+        <FormatSpecBand currentFormat={currentFormat} formatLabel={formatLabel} t={t} />
+
         {/* 输出预览统计条 */}
         <PreviewStats
           currentFormat={currentFormat}
