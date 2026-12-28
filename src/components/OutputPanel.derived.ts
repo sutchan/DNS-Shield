@@ -1,5 +1,5 @@
-// src/components/OutputPanel.derived.ts v3.13.0
-// OutputPanel 的纯逻辑派生：格式标签映射与可见格式计算（与 JSX 展示组件分离）。
+// src/components/OutputPanel.derived.ts v3.23.48
+// OutputPanel 的纯逻辑派生：格式标签、语法样例、部署提示映射与可见格式计算（与 JSX 展示组件分离）。
 // 从 OutputPanel.parts.tsx 抽离以保持该文件 ≤200 行，逻辑与展示单一职责。
 // 惰性生成（T-P1-06）后不再持有全量 OutputContent，可见格式改由输入数据推导：
 // 各规则段实际会产出内容的格式集合须与 formatGenerators.ts 的 build* 语义 1:1。
@@ -27,6 +27,41 @@ export function buildFormatLabel(t: Translation): Record<FormatType, string> {
     coredns: t.corednsFormat ?? t.hostsFormat,
   };
 }
+
+// 格式说明带的单行语法样例：与 ruleLines.ts / formatGenerators.single.ts 真实产出逐格式对齐，
+// 属纯技术语法（不含自然语言），16 语共用且无需新增 i18n 键。
+export const FORMAT_SYNTAX_SAMPLE: Record<FormatType, string> = {
+  dnsmasq: 'address=/example.com/0.0.0.0',
+  hosts: '0.0.0.0 example.com',
+  adguard: '||example.com^',
+  whitelist: '@@||example.com^',
+  unbound: 'local-zone: "example.com" refuse',
+  pihole: '0.0.0.0 example.com',
+  domains: 'example.com',
+  bind: 'example.com CNAME .',
+  smartdns: 'address /example.com/#',
+  mosdns: 'domain:example.com',
+  clash: 'DOMAIN-SUFFIX,example.com,reject',
+  coredns: '0.0.0.0 example.com',
+};
+
+/** 复用既有 16 语部署提示键（与 GuideModal 的分组口径一致），无对应精确文案的格式留空 */
+export type DeployHintKey =
+  | 'deployDnsmasq'
+  | 'deployHosts'
+  | 'deployAdguardPihole'
+  | 'deployUnboundBindSmartdns';
+
+export const FORMAT_DEPLOY_KEY: Partial<Record<FormatType, DeployHintKey>> = {
+  dnsmasq: 'deployDnsmasq',
+  hosts: 'deployHosts',
+  adguard: 'deployAdguardPihole',
+  pihole: 'deployAdguardPihole',
+  whitelist: 'deployAdguardPihole',
+  unbound: 'deployUnboundBindSmartdns',
+  bind: 'deployUnboundBindSmartdns',
+  smartdns: 'deployUnboundBindSmartdns',
+};
 
 // 黑名单段产出的格式（buildBlockedRules：除 whitelist 外全部）
 const BLOCKED_FORMATS: ReadonlySet<FormatType> = new Set<FormatType>([
