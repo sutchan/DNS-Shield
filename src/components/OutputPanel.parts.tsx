@@ -1,7 +1,6 @@
 // src/components/OutputPanel.parts.tsx v3.23.48
 // OutputPanel 的纯展示子组件：格式说明带、预览统计条、工具栏与操作按钮。
-// 格式切换控件已抽离至 OutputPanel.formatSelect.tsx（单一「格式」下拉），此处仅 re-export 保持导出契约。
-// 派生逻辑（格式标签映射 / 可见格式计算）已抽离至 OutputPanel.derived.ts。
+// 格式切换已抽离至 OutputPanel.formatSelect.tsx（此处仅 re-export）；派生逻辑见 OutputPanel.derived.ts。
 // v3.17.2 移除工具栏设置按钮：设置面板保留 Header 入口（#settings-btn），避免双入口冗余。
 
 import type { FC, ReactNode } from 'react';
