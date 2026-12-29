@@ -56,7 +56,6 @@ export function buildCustomDnsRules(
 /** 白名单域名的 9 格式规则；addHeader 为真时附带白名单段标题注释 */
 export function buildWhitelistRules(
   filteredWhitelist: string[],
-  settings: Settings,
   t: Translation,
   addHeader: boolean
 ): Contents {
@@ -67,9 +66,6 @@ export function buildWhitelistRules(
     // hosts 原生不支持白名单语法：注明限制，但逐行列出已排除的域名供参考
     out.hosts += `\n# ${t.whitelist.title}\n`;
     out.hosts += `# ${t.whitelist.hostsNote ?? ''}\n`;
-    if (settings.adguardIncludeWhitelist) {
-      out.adguard += `\n! ${t.whitelist.title}\n`;
-    }
     out.whitelist += `# ${t.whitelist.title}\n`;
     out.unbound += `\n# ${t.whitelist.title}\n`;
     out.domains += `\n# ${t.whitelist.title}\n`;
@@ -81,11 +77,7 @@ export function buildWhitelistRules(
   filteredWhitelist.forEach((domain) => {
     out.dnsmasq += `server=/${domain}/\n`;
     out.hosts += `# ${t.whitelist.label} ${domain}\n`;
-    // ADGuard 黑名单是否附带白名单豁免规则由开关控制：关闭时仅生成拦截规则，
-    // 保留纯黑名单语义（白名单仍可在独立“ADGuard 白名单”清单中单独导出）。
-    if (settings.adguardIncludeWhitelist) {
-      out.adguard += `@@||${domain}^\n`;
-    }
+    // AdGuard 黑名单不附带白名单豁免规则：白名单仅在独立“AdGuard 白名单”清单输出。
     out.whitelist += `@@||${domain}^\n`;
     // Unbound 白名单：transparent 恢复常规解析
     out.unbound += `local-zone: "${domain}" transparent\n`;

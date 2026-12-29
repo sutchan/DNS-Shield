@@ -18,7 +18,6 @@ export const baseSettings: Settings = {
   blockIPv6: false,
   dedupDomains: true,
   removeWildcard: true,
-  adguardIncludeWhitelist: true,
   showAllFormats: true,
   visibleFormats: [],
   dnsmasqFilename: 'dnsmasq.conf',

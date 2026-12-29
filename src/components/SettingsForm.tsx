@@ -66,7 +66,7 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
         </div>
       </div>
 
-      {/* 生成选项：浅色托盘内的 2 列 checkbox 矩阵，末项跨列 */}
+      {/* 生成选项：浅色托盘内的 2 列 checkbox 矩阵 */}
       <div className="settings-group settings-tray" id="settings-group-options">
         <div className="opt-grid" id="settings-options-grid">
           <label className="opt-card" id="settings-option-addheader">
@@ -100,14 +100,6 @@ const SettingsForm: React.FC<SettingsFormProps> = ({
               onCheckedChange={(checked) => setSettings((prev) => ({ ...prev, removeWildcard: checked === true }))}
             />
             <span className="opt-card-label">{t.removeWildcard}</span>
-          </label>
-          <label className="opt-card opt-card-wide" id="settings-option-adguard-include-whitelist">
-            <Checkbox
-              id="adguard-include-whitelist"
-              checked={settings.adguardIncludeWhitelist}
-              onCheckedChange={(checked) => setSettings((prev) => ({ ...prev, adguardIncludeWhitelist: checked === true }))}
-            />
-            <span className="opt-card-label">{t.adguardIncludeWhitelist}</span>
           </label>
         </div>
       </div>

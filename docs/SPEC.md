@@ -529,7 +529,7 @@ dns-shield/
 ```bash
 node scripts/checks/check-root-clean.mjs      # 根目录临时文件洁净度
 node scripts/sync-facts.mjs --check    # 12 处文档版本展示位 + 活跃文档头元数据（文档集版本/对齐版本）
-npm run check:locales                     # 16 语 / 218 键一致
+npm run check:locales                     # 16 语 / 217 键一致
 npm run check:container-ids            # 容器与交互元素语义化 id
 npm run check:prototype-ids            # 原型 id 重复 / kebab-case / 引用有效性
 npm run check:category-index           # 分类索引覆盖全部黑名单域名（改动 domains.txt 或索引生成逻辑时必跑）

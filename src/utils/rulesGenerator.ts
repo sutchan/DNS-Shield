@@ -108,7 +108,7 @@ export const generateRules = (
     buildBlockedRules(blockedDomains, settings),
     buildCustomDnsRules(filteredCustomDns, t),
     buildRegexRules(regexRules),
-    buildWhitelistRules(filteredWhitelist, settings, t, addHeader)
+    buildWhitelistRules(filteredWhitelist, t, addHeader)
   );
 
   return contents;

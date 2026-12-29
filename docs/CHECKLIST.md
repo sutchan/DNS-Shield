@@ -26,7 +26,7 @@
 node scripts/checks/check-root-clean.mjs      # 根目录洁净度
 node scripts/sync-facts.mjs --check    # 12 处版本展示位 + 活跃文档头元数据
 npm run check:doc-facts                # 套件/用例、键数、域名数、展示位、超行数、格式数
-npm run check:locales                  # 16 语 / 218 递归键
+npm run check:locales                  # 16 语 / 217 递归键
 npm run check:container-ids            # 容器与交互元素语义化 id
 npm run check:category-index           # 分类索引覆盖全部黑名单域名
 npm run check:task-drift               # 任务型表述 / 第二份任务清单巡检

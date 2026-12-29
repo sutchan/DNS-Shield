@@ -33,7 +33,6 @@
   "blockIPv6": "Bloquear IPv6",
   "dedup": "Eliminación automática de duplicados",
   "removeWildcard": "Eliminar caracteres comodín",
-  "adguardIncludeWhitelist": "Incluir lista blanca en AdGuard Blacklist",
   "lightMode": "Modo claro",
   "darkMode": "Modo oscuro",
   "inputHelp": "Ingrese lista de dominios, uno por línea",

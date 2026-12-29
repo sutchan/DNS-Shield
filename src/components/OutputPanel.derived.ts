@@ -72,9 +72,9 @@ const BLOCKED_FORMATS: ReadonlySet<FormatType> = new Set<FormatType>([
 const CUSTOM_DNS_FORMATS: ReadonlySet<FormatType> = new Set<FormatType>([
   'dnsmasq', 'hosts', 'adguard', 'pihole', 'smartdns', 'coredns'
 ]);
-// 白名单段产出的格式（buildWhitelistRules；adguard 另受 adguardIncludeWhitelist 开关控制）
+// 白名单段产出的格式（buildWhitelistRules；adguard 黑名单不含白名单豁免规则）
 const WHITELIST_FORMATS: ReadonlySet<FormatType> = new Set<FormatType>([
-  'dnsmasq', 'hosts', 'adguard', 'whitelist', 'unbound',
+  'dnsmasq', 'hosts', 'whitelist', 'unbound',
   'domains', 'smartdns', 'mosdns', 'clash', 'coredns'
 ]);
 // 正则段产出的格式（buildRegexRules：仅 adguard / pihole）
@@ -99,15 +99,12 @@ export function useVisibleFormats(
       settings
     );
     const hasRegex = (parsedData.regexRules?.length ?? 0) > 0;
-    const whitelistInAdguard = settings.adguardIncludeWhitelist;
 
     return filtered.filter(
       (f) =>
         (blockedDomains.length > 0 && BLOCKED_FORMATS.has(f)) ||
         (customDns.length > 0 && CUSTOM_DNS_FORMATS.has(f)) ||
-        (filteredWhitelist.length > 0 &&
-          WHITELIST_FORMATS.has(f) &&
-          !(f === 'adguard' && !whitelistInAdguard)) ||
+        (filteredWhitelist.length > 0 && WHITELIST_FORMATS.has(f)) ||
         (hasRegex && REGEX_FORMATS.has(f))
     );
   }, [

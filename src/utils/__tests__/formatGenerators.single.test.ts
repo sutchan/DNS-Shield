@@ -21,7 +21,6 @@ const baseSettings: Settings = {
   blockIPv6: false,
   dedupDomains: true,
   removeWildcard: true,
-  adguardIncludeWhitelist: true,
   showAllFormats: true,
   visibleFormats: [],
   dnsmasqFilename: 'dnsmasq.conf',
@@ -78,9 +77,9 @@ const cases: Case[] = [
     regexRules
   },
   {
-    name: 'AdGuard 不含白名单豁免',
-    settings: { ...baseSettings, adguardIncludeWhitelist: false },
-    domains: ['ad.example.com'],
+    name: '仅白名单（AdGuard 黑名单不含豁免，白名单仅入独立格式）',
+    settings: baseSettings,
+    domains: [],
     whitelist: ['api.example.com'],
     customDns: [],
     regexRules: []
@@ -138,5 +137,16 @@ describe('generateSingleFormat 与 generateRules 一致性', () => {
     expect(single).toBe(full.dnsmasq);
     expect(single).not.toContain('address=/api.example.com/');
     expect(single).toContain('server=/api.example.com/');
+  });
+
+  it('AdGuard 黑名单不输出白名单豁免，白名单仅在独立 whitelist 格式输出', () => {
+    const domains = ['ad.example.com'];
+    const whitelist = ['api.example.com'];
+    const full = generateRules(domains, whitelist, [], baseSettings, t);
+    expect(full.adguard).not.toContain('@@||');
+    expect(full.adguard).not.toContain(`! ${t.whitelist.title}`);
+    expect(full.whitelist).toContain('@@||api.example.com^');
+    const single = generateSingleFormat('adguard', domains, whitelist, [], baseSettings, t);
+    expect(single).toBe(full.adguard);
   });
 });

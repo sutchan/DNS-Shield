@@ -33,7 +33,6 @@
   "blockIPv6": "Blokkeer IPv6",
   "dedup": "Automatisch dubbels verwijderen",
   "removeWildcard": "Jokertekens verwijderen",
-  "adguardIncludeWhitelist": "Whitelist opnemen in AdGuard Blacklist",
   "lightMode": "Lichte modus",
   "darkMode": "Donkere modus",
   "inputHelp": "Voer domeinlijst in, één per regel",

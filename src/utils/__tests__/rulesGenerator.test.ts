@@ -17,11 +17,11 @@ describe('generateRules', () => {
     expect(out.adguard).toContain('||ad.example.com^');
   });
 
-  it('白名单生成 server=/domain/ 与 @@||domain^ 规则', () => {
+  it('白名单生成 server=/domain/ 与独立 @@||domain^ 规则，不写入 AdGuard 黑名单', () => {
     const out = generateRules([], ['api.example.com'], [], baseSettings, t);
     expect(out.dnsmasq).toContain('server=/api.example.com/');
     expect(out.hosts).toContain('# 已白名单: api.example.com');
-    expect(out.adguard).toContain('@@||api.example.com^');
+    expect(out.adguard).not.toContain('@@||');
     expect(out.whitelist).toContain('@@||api.example.com^');
   });
 
@@ -99,7 +99,7 @@ describe('generateRules', () => {
     const out = generateRules(data.domains, data.whitelist, data.customDns, baseSettings, t);
     expect(data.whitelist).toEqual(['api.example.com', 'b.api.example.com']);
     expect(out.dnsmasq).toContain('server=/api.example.com/');
-    expect(out.adguard).toContain('@@||api.example.com^');
+    expect(out.adguard).not.toContain('@@||');
     expect(out.whitelist).toContain('@@||b.api.example.com^');
     // 白名单域名不应出现在黑名单中
     expect(out.hosts).not.toContain('127.0.0.1 api.example.com');

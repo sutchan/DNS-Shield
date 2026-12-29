@@ -9,20 +9,19 @@ import { toAdGuardRegex, toPiHoleRegex } from './regexRules';
 import { blockedRuleLines, customDnsRuleLine } from './ruleLines';
 
 /** 白名单段标题注释（仅 addHeader 为真时生成，与 buildWhitelistRules 一致） */
-function whitelistHeader(format: FormatType, settings: Settings, t: Translation): string {
+function whitelistHeader(format: FormatType, t: Translation): string {
   switch (format) {
     case 'dnsmasq':
       return `\n# ${t.whitelist.title}\n`;
     case 'hosts':
       // hosts 原生不支持白名单语法：注明限制，逐行列出已排除的域名供参考
       return `\n# ${t.whitelist.title}\n# ${t.whitelist.hostsNote ?? ''}\n`;
-    case 'adguard':
-      return settings.adguardIncludeWhitelist ? `\n! ${t.whitelist.title}\n` : '';
     case 'whitelist':
       return `# ${t.whitelist.title}\n`;
+    case 'adguard':
     case 'pihole':
     case 'bind':
-      // Pi-hole / Bind RPZ 原生不支持白名单语法：与 buildWhitelistRules 一致，不输出段标题
+      // AdGuard 黑名单不含白名单段（白名单另见 whitelist）；Pi-hole / Bind RPZ 无白名单语法
       return '';
     default:
       // unbound / domains / smartdns / mosdns / clash / coredns
@@ -31,15 +30,15 @@ function whitelistHeader(format: FormatType, settings: Settings, t: Translation)
 }
 
 /** 白名单域名在指定格式下的规则行（与 buildWhitelistRules 逐格式一致） */
-function whitelistRuleLines(format: FormatType, domain: string, settings: Settings, t: Translation): string {
+function whitelistRuleLines(format: FormatType, domain: string, t: Translation): string {
   switch (format) {
     case 'dnsmasq':
       return `server=/${domain}/\n`;
     case 'hosts':
       return `# ${t.whitelist.label} ${domain}\n`;
     case 'adguard':
-      // 关闭开关时仅生成拦截规则，保留纯黑名单语义
-      return settings.adguardIncludeWhitelist ? `@@||${domain}^\n` : '';
+      // AdGuard 黑名单只输出拦截规则，白名单仅写入独立 whitelist 格式
+      return '';
     case 'whitelist':
       return `@@||${domain}^\n`;
     case 'unbound':
@@ -120,10 +119,10 @@ export function generateSingleFormat(
 
   if (filteredWhitelist.length > 0) {
     if (settings.addHeader) {
-      out += whitelistHeader(format, settings, t);
+      out += whitelistHeader(format, t);
     }
     filteredWhitelist.forEach((domain) => {
-      out += whitelistRuleLines(format, domain, settings, t);
+      out += whitelistRuleLines(format, domain, t);
     });
   }
 

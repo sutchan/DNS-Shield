@@ -273,7 +273,7 @@ CI 中的漂移检测是**硬门禁**（产物与数据源不一致即 `exit 1` 
 node scripts/generators/gen-format-files.mjs   # 重新生成（版本号取自 package.json，禁止硬编码）
 node scripts/generators/count-domains.mjs       # 核对计数
 node scripts/sync-facts.mjs --check  # 12 处文档版本展示位一致性
-node scripts/checks/check-locales.mjs       # 16 语 / 218 递归键一致性
+node scripts/checks/check-locales.mjs       # 16 语 / 217 递归键一致性
 node scripts/checks/check-root-clean.mjs    # 根目录临时文件洁净度（CI rootclean job 同款）
 npm run tmp:clean                       # 一键清空 .tmp/（会话收尾）
 git add public && git commit -m "chore: 同步生成规则文件"

@@ -34,7 +34,7 @@ function customDnsRules(format, items) {
 }
 
 /** 白名单段：仅对支持白名单语义的格式输出豁免规则，其余以注释标注 */
-function whitelistSection(format, domains, settings) {
+function whitelistSection(format, domains) {
   if (domains.length === 0) return [];
   const out = [];
   const title = WHITELIST_TITLE;
@@ -50,10 +50,7 @@ function whitelistSection(format, domains, settings) {
       domains.forEach((d) => out.push(`# ${title} ${d}`));
       break;
     case 'adguard':
-      if (settings.adguardIncludeWhitelist) {
-        out.push(`\n! ${title}`);
-        domains.forEach((d) => out.push(`@@||${d}^`));
-      }
+      // AdGuard 黑名单不包含白名单豁免规则，白名单仅在独立 whitelist 文件输出
       break;
     case 'unbound':
       out.push(`\n# ${title}`);
@@ -89,6 +86,6 @@ export function generateRules(format, data, settings) {
   return [
     ...blockedRules(format, data.blockedDomains, settings),
     ...customDnsRules(format, data.customDns),
-    ...whitelistSection(format, data.whitelist, settings),
+    ...whitelistSection(format, data.whitelist),
   ];
 }

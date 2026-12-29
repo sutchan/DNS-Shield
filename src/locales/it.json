@@ -33,7 +33,6 @@
   "blockIPv6": "Blocca IPv6",
   "dedup": "Rimuovi Duplicati Automaticamente",
   "removeWildcard": "Rimuovi Caratteri Jolly",
-  "adguardIncludeWhitelist": "Includi whitelist in AdGuard Blacklist",
   "lightMode": "Modalità Chiara",
   "darkMode": "Modalità Scura",
   "inputHelp": "Inserisci lista domini, uno per riga",
