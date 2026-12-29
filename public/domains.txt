@@ -1,8 +1,8 @@
-# DNS Shield 域名数据源（单一来源：scripts/generators/gen-format-files.mjs 据此生成 11 种格式产物）
-# 语法：纯域名 = 黑名单；+域名 = 白名单；@域名=IP = 自定义 DNS；# 开头 = 注释
-# 维护：改动后运行 node scripts/generators/gen-format-files.mjs 重建 public/ 产物
-# 统计：黑名单 / 白名单条数与分类以 node scripts/generators/count-domains.mjs 实算为准
-# 补充来源：小米 / Mitv 追踪域名（来自 dev 分支合并补充）已并入黑名单字典序区
+# DNS Shield 域名数据源（单一来源）
+# 生成：npm run build:formats
+# 统计：npm run count:domains
+# 语法：纯域名=拦截 +域名=放行 @域名=IP 改道
+# 注释：# 开头；小米 / Mitv 追踪并入黑名单
 
 # ========== 黑名单（字典序） ==========
 2o7.net

@@ -5,7 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
-> 最后审查：2026-12-28（与 package.json v3.23.49 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+> 最后审查：2026-12-28（与 package.json v3.23.50 对齐）。**冻结快照约定**：带版本号的历史小节按当时状态保留，不回填后续数字或配置；当前权威实况见 `docs/SPEC.md` / `docs/tasks.md` / `docs/README.md`。
+
+## [3.23.50] - 2026-12-28
+
+### Changed
+- 内置数据源头注瘦身（`DATA-NOTE-01`）：`public/domains.txt` 前 5 行注释由 77–99 显示列压至 29–44 列，窄屏输入编辑器不再折行；生成 / 统计命令改用 `npm run build:formats` / `npm run count:domains`，语法与注释说明合并为两行，数据行与文件总行数（912 行）不变
+
+### Docs
+- 版本三源、`docs/openapi.yaml`、12 处文档展示位、活跃文档头元数据与 12 格式产物统一升至 v3.23.50
 
 ## [3.23.49] - 2026-12-28
 

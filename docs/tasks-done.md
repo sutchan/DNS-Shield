@@ -1080,3 +1080,18 @@
 - **影响范围**：`openwrt-package/luasrc/controller/dnsshield.lua`、`openwrt-package/Makefile`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
 - **验收标准**：`valid_url` 拒绝单引号等 shell 元字符；`action=refresh` 仅同源 POST 可触发（否则 405）；下载内容须含合法 hosts 行（否则 422）；全部静态门禁、`tsc`、lint、单测、构建与 API 契约通过；e2e / 视觉无行为变化。
 - **完成摘要**：① 审查确认 Web 端护栏完整：`next.config.js` 8 项安全头 + 由 `fetchHosts.ts` 派生的 `connect-src`；`fetchGuards.ts` 的 https-only / host 白名单 / 同源路径校验 / 32MB 与 5 次重定向上限；`domainFetch.ts` 10MB + 10s；`fileUtils.ts` 批量 50MB 上限；`logger.ts` 生产静默；无 `any` / `@ts-ignore` / TODO 漂移。② 发现并修复 `dnsshield.lua`：`^https?://[^%s]+$` 放行单引号（实测可通过校验）而 URL 直接拼入单引号包裹的 `os.execute`，改为 RFC 3986 字符集白名单（≤2048 字符，拒绝 `' " \` $ \` 与空白）；`action=refresh` 原为任意 GET 可触发且无 CSRF 校验，改为同源 POST（`REQUEST_METHOD=POST` 且 `Origin`/`Referer` 主机与 `Host` 一致）否则 405；新增下载内容 hosts 规则行校验（失败 422）与 `fs.rename` 失败处理（500）。③ `openwrt-package/Makefile` 的 `PKG_VERSION` 由 3.11.0 校准为 3.23.49。④ 未采纳的 P2（CSP `'unsafe-inline'`、`dev`/`start` 绑定 `0.0.0.0`、7 个贴 200 行上限的源文件）仅保留审查结论，未改动。
+
+---
+
+## 三十九、DATA-NOTE-01 内置数据源头注瘦身归档（v3.23.50，2026-12-28）
+
+> 用户附输入区截图反馈 `public/domains.txt` 头注在编辑器中折行，要求优化注释行长度避免换行；`docs/tasks.md` 未完成任务为 **0 项**。
+
+- **任务编号**：DATA-NOTE-01
+- **目标**：压缩 `public/domains.txt` 前 5 行注释的显示宽度，使窄屏编辑器单行显示不折行，同时保留生成 / 统计 / 语法 / 注释说明且不改动数据行。
+- **责任人**：Sut / ArcesTeam
+- **计划完成时间**：2026-12-28
+- **实际完成时间**：2026-12-28
+- **影响范围**：`public/domains.txt`、`CHANGELOG.md`、`docs/tasks.md`、`docs/tasks-done.md`、版本三源、`docs/openapi.yaml` 与 12 格式产物。
+- **验收标准**：5 行头注显示宽度由 77–99 列压至 ≤44 列；保持 5 行注释与 1 行空行（总行数仍为 912）；解析结果仍为黑名单 645 / 白名单 232 / 自定义 DNS 0，生效 495；版本与门禁同步通过。
+- **完成摘要**：头注改为 5 行 29–44 显示列（`# DNS Shield 域名数据源（单一来源）`、`# 生成：npm run build:formats`、`# 统计：npm run count:domains`、`# 语法：纯域名=拦截 +域名=放行 @域名=IP 改道`、`# 注释：# 开头；小米 / Mitv 追踪并入黑名单`），生成 / 统计命令改用 package.json 脚本名；数据行零改动、`domains.txt` 仅 5 行替换；版本升至 v3.23.50 并同步 12 处展示位、活跃文档头元数据与 12 格式产物。
